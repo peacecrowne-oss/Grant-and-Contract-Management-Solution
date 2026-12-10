@@ -1,0 +1,1181 @@
+{
+  "schema_version": 2,
+  "project": "TxDOT Grant and Contract Management Solution",
+  "totals": {
+    "stories_total": 30,
+    "stories_verified": 0,
+    "stories_submitted": 0,
+    "stories_in_progress": 0,
+    "stories_not_started": 30,
+    "criteria_total": 95,
+    "criteria_passed": 0,
+    "points_awarded": 0
+  },
+  "stories": [
+    {
+      "id": "STORY-000",
+      "release": null,
+      "acceptance_total": 5,
+      "criteria": [
+        {
+          "text": "Given the Command Center, when it is opened, then every tab is reachable and every card drills down one level.",
+          "passed": false
+        },
+        {
+          "text": "Given sample mode, when any tab is shown, then the sample data is visibly labelled as sample.",
+          "passed": false
+        },
+        {
+          "text": "Given the Command Center, when any tab renders, then .colaberry/plan.json and .colaberry/progress.json are both committed in this repo and every tab reads its content from them at runtime rather than from hard-coded values.",
+          "passed": false
+        },
+        {
+          "text": "Given the Command Center, when any tab is shown, then .colaberry/manifest.json is committed in this repo and every tab shows how old that data is and warns when the age exceeds a week.",
+          "passed": false
+        },
+        {
+          "text": "Trust — no tab shows a number, a connection or a result the project has not actually produced.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 5,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": [
+          "Given the Command Center, when it is opened, then every tab is reachable and every card drills down one level.",
+          "Given sample mode, when any tab is shown, then the sample data is visibly labelled as sample.",
+          "Given the Command Center, when any tab renders, then .colaberry/plan.json and .colaberry/progress.json are both committed in this repo and every tab reads its content from them at runtime rather than from hard-coded values.",
+          "Given the Command Center, when any tab is shown, then .colaberry/manifest.json is committed in this repo and every tab shows how old that data is and warns when the age exceeds a week.",
+          "Trust — no tab shows a number, a connection or a result the project has not actually produced."
+        ]
+      }
+    },
+    {
+      "id": "STORY-001",
+      "release": "r0",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given a user, when searching for documents, then the system returns relevant results.",
+          "passed": false
+        },
+        {
+          "text": "Given a user, when initiating a document, then the system allows creation of the document.",
+          "passed": false
+        },
+        {
+          "text": "Trust: The system logs all search and initiation actions with user details.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": [
+          "Given a user, when searching for documents, then the system returns relevant results.",
+          "Given a user, when initiating a document, then the system allows creation of the document.",
+          "Trust: The system logs all search and initiation actions with user details."
+        ]
+      }
+    },
+    {
+      "id": "STORY-002",
+      "release": "r0",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given a document type, when a workflow is initiated, then the system follows the unique workflow.",
+          "passed": false
+        },
+        {
+          "text": "Given a document, when approval is required, then the system routes it correctly.",
+          "passed": false
+        },
+        {
+          "text": "Trust: The system logs all workflow actions with timestamps.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": [
+          "Given a document type, when a workflow is initiated, then the system follows the unique workflow.",
+          "Given a document, when approval is required, then the system routes it correctly.",
+          "Trust: The system logs all workflow actions with timestamps."
+        ]
+      }
+    },
+    {
+      "id": "STORY-003",
+      "release": "r0",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given a document, when reviews are initiated, then multiple users can review concurrently.",
+          "passed": false
+        },
+        {
+          "text": "Given a document, when a tiered review is required, then the system supports it.",
+          "passed": false
+        },
+        {
+          "text": "Trust: The system logs all review actions with user details.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": [
+          "Given a document, when reviews are initiated, then multiple users can review concurrently.",
+          "Given a document, when a tiered review is required, then the system supports it.",
+          "Trust: The system logs all review actions with user details."
+        ]
+      }
+    },
+    {
+      "id": "STORY-004",
+      "release": "r0",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given a document, when a task is created, then it can be assigned to another user.",
+          "passed": false
+        },
+        {
+          "text": "Given a task, when it is assigned, then the assignee is notified.",
+          "passed": false
+        },
+        {
+          "text": "Trust: The system logs all task assignments with timestamps.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": [
+          "Given a document, when a task is created, then it can be assigned to another user.",
+          "Given a task, when it is assigned, then the assignee is notified.",
+          "Trust: The system logs all task assignments with timestamps."
+        ]
+      }
+    },
+    {
+      "id": "STORY-005",
+      "release": "r2",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given a document, when signature is required, then it is routed for electronic signature.",
+          "passed": false
+        },
+        {
+          "text": "Given a document, when signed, then the system updates the status.",
+          "passed": false
+        },
+        {
+          "text": "Trust: The system logs all signature actions with user details.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": [
+          "Given a document, when signature is required, then it is routed for electronic signature.",
+          "Given a document, when signed, then the system updates the status.",
+          "Trust: The system logs all signature actions with user details."
+        ]
+      }
+    },
+    {
+      "id": "STORY-006",
+      "release": "r2",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given a document template, when generation is initiated, then the system creates the document.",
+          "passed": false
+        },
+        {
+          "text": "Given a generated document, when edited, then changes are saved.",
+          "passed": false
+        },
+        {
+          "text": "Trust: The system logs all generation actions with timestamps.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": [
+          "Given a document template, when generation is initiated, then the system creates the document.",
+          "Given a generated document, when edited, then changes are saved.",
+          "Trust: The system logs all generation actions with timestamps."
+        ]
+      }
+    },
+    {
+      "id": "STORY-007",
+      "release": "r2",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given an application form, when submitted, then the system processes it.",
+          "passed": false
+        },
+        {
+          "text": "Given a saved application, when resumed, then the system restores it.",
+          "passed": false
+        },
+        {
+          "text": "Trust: The system logs all submission actions with user details.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": [
+          "Given an application form, when submitted, then the system processes it.",
+          "Given a saved application, when resumed, then the system restores it.",
+          "Trust: The system logs all submission actions with user details."
+        ]
+      }
+    },
+    {
+      "id": "STORY-008",
+      "release": "r2",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given an application form, when a note is added, then it is visible to collaborators.",
+          "passed": false
+        },
+        {
+          "text": "Given a note, when edited, then changes are saved.",
+          "passed": false
+        },
+        {
+          "text": "Trust: The system logs all note actions with user details.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": [
+          "Given an application form, when a note is added, then it is visible to collaborators.",
+          "Given a note, when edited, then changes are saved.",
+          "Trust: The system logs all note actions with user details."
+        ]
+      }
+    },
+    {
+      "id": "STORY-009",
+      "release": "r2",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given a message, when created, then it can be sent as an alert or notification.",
+          "passed": false
+        },
+        {
+          "text": "Given a notification, when received, then the user is informed.",
+          "passed": false
+        },
+        {
+          "text": "Trust: The system logs all communication actions with timestamps.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": [
+          "Given a message, when created, then it can be sent as an alert or notification.",
+          "Given a notification, when received, then the user is informed.",
+          "Trust: The system logs all communication actions with timestamps."
+        ]
+      }
+    },
+    {
+      "id": "STORY-010",
+      "release": "r2",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given a report query, when executed, then the system generates the report.",
+          "passed": false
+        },
+        {
+          "text": "Given a report, when customized, then changes are saved.",
+          "passed": false
+        },
+        {
+          "text": "Trust: The system logs all reporting actions with user details.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": [
+          "Given a report query, when executed, then the system generates the report.",
+          "Given a report, when customized, then changes are saved.",
+          "Trust: The system logs all reporting actions with user details."
+        ]
+      }
+    },
+    {
+      "id": "STORY-011",
+      "release": "r2",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given a user role, when accessing the dashboard, then relevant information is displayed.",
+          "passed": false
+        },
+        {
+          "text": "Given a dashboard, when customized, then changes are saved.",
+          "passed": false
+        },
+        {
+          "text": "Trust: The system logs all dashboard actions with user details.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": [
+          "Given a user role, when accessing the dashboard, then relevant information is displayed.",
+          "Given a dashboard, when customized, then changes are saved.",
+          "Trust: The system logs all dashboard actions with user details."
+        ]
+      }
+    },
+    {
+      "id": "STORY-012",
+      "release": "r2",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given a valid payment request, when the finance officer submits it, then it should be processed via PeopleSoft.",
+          "passed": false
+        },
+        {
+          "text": "Given an invalid payment request, when the finance officer submits it, then an error message should be displayed.",
+          "passed": false
+        },
+        {
+          "text": "Trust: The system must log the submission and processing of each payment request with a timestamp.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": [
+          "Given a valid payment request, when the finance officer submits it, then it should be processed via PeopleSoft.",
+          "Given an invalid payment request, when the finance officer submits it, then an error message should be displayed.",
+          "Trust: The system must log the submission and processing of each payment request with a timestamp."
+        ]
+      }
+    },
+    {
+      "id": "STORY-013",
+      "release": "r2",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given a data structure, when defined, then the system organizes data accordingly.",
+          "passed": false
+        },
+        {
+          "text": "Given a data query, when executed, then results respect the segregation rules.",
+          "passed": false
+        },
+        {
+          "text": "Trust: The system logs all data segregation actions with user details.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": [
+          "Given a data structure, when defined, then the system organizes data accordingly.",
+          "Given a data query, when executed, then results respect the segregation rules.",
+          "Trust: The system logs all data segregation actions with user details."
+        ]
+      }
+    },
+    {
+      "id": "STORY-014",
+      "release": "r0",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given existing information, when a document is generated, then all information should be carried forward.",
+          "passed": false
+        },
+        {
+          "text": "Given missing information, when a document is generated, then a warning should be displayed.",
+          "passed": false
+        },
+        {
+          "text": "Trust: The system must log each document generation event with a timestamp and user details.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": [
+          "Given existing information, when a document is generated, then all information should be carried forward.",
+          "Given missing information, when a document is generated, then a warning should be displayed.",
+          "Trust: The system must log each document generation event with a timestamp and user details."
+        ]
+      }
+    },
+    {
+      "id": "STORY-015",
+      "release": "r2",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given a project application form, when a budget summary is added, then it should be saved with the form.",
+          "passed": false
+        },
+        {
+          "text": "Given an invalid budget summary, when it is added, then an error message should be displayed.",
+          "passed": false
+        },
+        {
+          "text": "Trust: The system must log each addition of a budget summary with a timestamp and user details.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": [
+          "Given a project application form, when a budget summary is added, then it should be saved with the form.",
+          "Given an invalid budget summary, when it is added, then an error message should be displayed.",
+          "Trust: The system must log each addition of a budget summary with a timestamp and user details."
+        ]
+      }
+    },
+    {
+      "id": "STORY-016",
+      "release": "r2",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given an application form, when a supporting document is uploaded, then it should be attached to the form.",
+          "passed": false
+        },
+        {
+          "text": "Given an unsupported file type, when a document is uploaded, then an error message should be displayed.",
+          "passed": false
+        },
+        {
+          "text": "Trust: The system must log each document upload with a timestamp and user details.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": [
+          "Given an application form, when a supporting document is uploaded, then it should be attached to the form.",
+          "Given an unsupported file type, when a document is uploaded, then an error message should be displayed.",
+          "Trust: The system must log each document upload with a timestamp and user details."
+        ]
+      }
+    },
+    {
+      "id": "STORY-017",
+      "release": "r2",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given an agreement, when an amendment is made, then it should be saved and reflected in the system.",
+          "passed": false
+        },
+        {
+          "text": "Given an invalid amendment, when it is submitted, then an error message should be displayed.",
+          "passed": false
+        },
+        {
+          "text": "Trust: The system must log each amendment with a timestamp and user details.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": [
+          "Given an agreement, when an amendment is made, then it should be saved and reflected in the system.",
+          "Given an invalid amendment, when it is submitted, then an error message should be displayed.",
+          "Trust: The system must log each amendment with a timestamp and user details."
+        ]
+      }
+    },
+    {
+      "id": "STORY-018",
+      "release": "r2",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given billing information, when an invoice is generated, then it should be exportable in the desired format.",
+          "passed": false
+        },
+        {
+          "text": "Given incomplete billing information, when an invoice is generated, then an error message should be displayed.",
+          "passed": false
+        },
+        {
+          "text": "Trust: The system must log each invoice generation and export with a timestamp and user details.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": [
+          "Given billing information, when an invoice is generated, then it should be exportable in the desired format.",
+          "Given incomplete billing information, when an invoice is generated, then an error message should be displayed.",
+          "Trust: The system must log each invoice generation and export with a timestamp and user details."
+        ]
+      }
+    },
+    {
+      "id": "STORY-019",
+      "release": "r2",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given an admin user, when defining a new security role, then the role should have field-level permissions.",
+          "passed": false
+        },
+        {
+          "text": "Given a user with a specific role, when accessing a restricted field, then access should be denied.",
+          "passed": false
+        },
+        {
+          "text": "Trust: Every change to security roles must be logged with timestamp and admin ID.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": [
+          "Given an admin user, when defining a new security role, then the role should have field-level permissions.",
+          "Given a user with a specific role, when accessing a restricted field, then access should be denied.",
+          "Trust: Every change to security roles must be logged with timestamp and admin ID."
+        ]
+      }
+    },
+    {
+      "id": "STORY-020",
+      "release": "r2",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given an external user, when accessing a document, then only limited statuses should be available.",
+          "passed": false
+        },
+        {
+          "text": "Given an admin, when configuring statuses, then they should be able to restrict statuses for external users.",
+          "passed": false
+        },
+        {
+          "text": "Trust: Changes to status configurations must be logged with admin ID and timestamp.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": [
+          "Given an external user, when accessing a document, then only limited statuses should be available.",
+          "Given an admin, when configuring statuses, then they should be able to restrict statuses for external users.",
+          "Trust: Changes to status configurations must be logged with admin ID and timestamp."
+        ]
+      }
+    },
+    {
+      "id": "STORY-021",
+      "release": "r2",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given a document, when a modification is made, then the history should be updated with details.",
+          "passed": false
+        },
+        {
+          "text": "Given a new version of a document, when it is created, then the version history should be updated.",
+          "passed": false
+        },
+        {
+          "text": "Trust: The system must log each modification and version creation with a timestamp and user details.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": [
+          "Given a document, when a modification is made, then the history should be updated with details.",
+          "Given a new version of a document, when it is created, then the version history should be updated.",
+          "Trust: The system must log each modification and version creation with a timestamp and user details."
+        ]
+      }
+    },
+    {
+      "id": "STORY-022",
+      "release": "r2",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given a document type, when a time frame is set up, then it should be enforced in the system.",
+          "passed": false
+        },
+        {
+          "text": "Given an invalid time frame, when it is set up, then an error message should be displayed.",
+          "passed": false
+        },
+        {
+          "text": "Trust: The system must log each time frame setup with a timestamp and user details.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": [
+          "Given a document type, when a time frame is set up, then it should be enforced in the system.",
+          "Given an invalid time frame, when it is set up, then an error message should be displayed.",
+          "Trust: The system must log each time frame setup with a timestamp and user details."
+        ]
+      }
+    },
+    {
+      "id": "STORY-023",
+      "release": "r2",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given a required document is missing, when the deadline approaches, then an alert should be sent to the user.",
+          "passed": false
+        },
+        {
+          "text": "Given all required documents are submitted, when the deadline approaches, then no alert should be sent.",
+          "passed": false
+        },
+        {
+          "text": "Trust: The system must log each alert sent with a timestamp and user details.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": [
+          "Given a required document is missing, when the deadline approaches, then an alert should be sent to the user.",
+          "Given all required documents are submitted, when the deadline approaches, then no alert should be sent.",
+          "Trust: The system must log each alert sent with a timestamp and user details."
+        ]
+      }
+    },
+    {
+      "id": "STORY-024",
+      "release": "r2",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given a payment is processed, when it is tracked, then it should be recorded without duplication.",
+          "passed": false
+        },
+        {
+          "text": "Given a duplicate payment attempt, when it is detected, then an error message should be displayed.",
+          "passed": false
+        },
+        {
+          "text": "Trust: The system must log each payment, reimbursement, and refund with a timestamp and user details.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": [
+          "Given a payment is processed, when it is tracked, then it should be recorded without duplication.",
+          "Given a duplicate payment attempt, when it is detected, then an error message should be displayed.",
+          "Trust: The system must log each payment, reimbursement, and refund with a timestamp and user details."
+        ]
+      }
+    },
+    {
+      "id": "STORY-025",
+      "release": "r2",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given data is available, when a report is generated, then it should reflect real-time insights.",
+          "passed": false
+        },
+        {
+          "text": "Given outdated data, when a report is generated, then a warning should be displayed.",
+          "passed": false
+        },
+        {
+          "text": "Trust: The system must log each report generation with a timestamp and user details.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": [
+          "Given data is available, when a report is generated, then it should reflect real-time insights.",
+          "Given outdated data, when a report is generated, then a warning should be displayed.",
+          "Trust: The system must log each report generation with a timestamp and user details."
+        ]
+      }
+    },
+    {
+      "id": "STORY-026",
+      "release": "r2",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given data is available, when a custom report is generated, then it should be exportable in multiple formats.",
+          "passed": false
+        },
+        {
+          "text": "Given an unsupported export format, when it is selected, then an error message should be displayed.",
+          "passed": false
+        },
+        {
+          "text": "Trust: The system must log each custom report generation and export with a timestamp and user details.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": [
+          "Given data is available, when a custom report is generated, then it should be exportable in multiple formats.",
+          "Given an unsupported export format, when it is selected, then an error message should be displayed.",
+          "Trust: The system must log each custom report generation and export with a timestamp and user details."
+        ]
+      }
+    },
+    {
+      "id": "STORY-027",
+      "release": "r2",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given a new feature requirement, when it is proposed, then the system should accommodate it without major redesign.",
+          "passed": false
+        },
+        {
+          "text": "Given a modification of fields, when it is required, then it should be implemented smoothly.",
+          "passed": false
+        },
+        {
+          "text": "Trust: The system must log each enhancement proposal with a timestamp and architect details.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": [
+          "Given a new feature requirement, when it is proposed, then the system should accommodate it without major redesign.",
+          "Given a modification of fields, when it is required, then it should be implemented smoothly.",
+          "Trust: The system must log each enhancement proposal with a timestamp and architect details."
+        ]
+      }
+    },
+    {
+      "id": "STORY-028",
+      "release": "r0",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given a system administrator, when they define roles and permissions, then the system should restrict access to sensitive actions based on these roles.",
+          "passed": false
+        },
+        {
+          "text": "Given a user without the necessary role, when they attempt to perform a sensitive action, then the system should deny access.",
+          "passed": false
+        },
+        {
+          "text": "Trust: All role assignments and access attempts must be logged for audit purposes.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": [
+          "Given a system administrator, when they define roles and permissions, then the system should restrict access to sensitive actions based on these roles.",
+          "Given a user without the necessary role, when they attempt to perform a sensitive action, then the system should deny access.",
+          "Trust: All role assignments and access attempts must be logged for audit purposes."
+        ]
+      }
+    },
+    {
+      "id": "STORY-900",
+      "release": null,
+      "acceptance_total": 6,
+      "criteria": [
+        {
+          "text": "Given the demo, when demo/index.html is opened, then every screen in its navigation is reachable and every record opens one level down.",
+          "passed": false
+        },
+        {
+          "text": "Given any demo screen, when it is shown, then a permanent banner says the data is sample data and names the plan version the demo was built from.",
+          "passed": false
+        },
+        {
+          "text": "Given the demo, when any screen renders, then demo/demo-spec.json is committed in this repo and every screen, row and count comes from that file rather than from values typed into the page.",
+          "passed": false
+        },
+        {
+          "text": "Given .colaberry/plan.json, when the demo is built, then every story with a workspace has a screen or a stated reason for having none, and every agent and every guardrail in the plan appears in the demo.",
+          "passed": false
+        },
+        {
+          "text": "Given the Command Center, when it is opened, then it links to the demo and shows none of the demo's sample values as its own.",
+          "passed": false
+        },
+        {
+          "text": "Trust — no sample row breaks a guardrail in the plan, and no restricted field holds a value.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 6,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": [
+          "Given the demo, when demo/index.html is opened, then every screen in its navigation is reachable and every record opens one level down.",
+          "Given any demo screen, when it is shown, then a permanent banner says the data is sample data and names the plan version the demo was built from.",
+          "Given the demo, when any screen renders, then demo/demo-spec.json is committed in this repo and every screen, row and count comes from that file rather than from values typed into the page.",
+          "Given .colaberry/plan.json, when the demo is built, then every story with a workspace has a screen or a stated reason for having none, and every agent and every guardrail in the plan appears in the demo.",
+          "Given the Command Center, when it is opened, then it links to the demo and shows none of the demo's sample values as its own.",
+          "Trust — no sample row breaks a guardrail in the plan, and no restricted field holds a value."
+        ]
+      }
+    }
+  ]
+}

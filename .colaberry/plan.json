@@ -1,0 +1,1482 @@
+{
+  "schema_version": 2,
+  "project_name": "TxDOT Grant and Contract Management Solution",
+  "descriptor": "A system to streamline the management of grants, contracts, and related documents for TxDOT.",
+  "requirements": [
+    {
+      "id": "REQ-009",
+      "kind": "FUNC",
+      "cluster": "Search and Document Management",
+      "priority": "must",
+      "statement": "The system must allow users to search for various documents such as applications, grants, payments, and reports using appropriate filters.",
+      "from_dimensions": [
+        "desired_outcome"
+      ],
+      "fulfilled_by": [
+        "STORY-001"
+      ]
+    },
+    {
+      "id": "REQ-010",
+      "kind": "FUNC",
+      "cluster": "Search and Document Management",
+      "priority": "must",
+      "statement": "The system must allow users to initiate and manage different types of documents including project programming, grants, RFQs, RFPs, contracts, and compliance documents.",
+      "from_dimensions": [
+        "desired_outcome"
+      ],
+      "fulfilled_by": [
+        "STORY-001"
+      ]
+    },
+    {
+      "id": "REQ-011",
+      "kind": "FUNC",
+      "cluster": "Workflow and Approval Processes",
+      "priority": "must",
+      "statement": "The system must allow for unique workflow and approval processes for each document type.",
+      "from_dimensions": [
+        "desired_outcome"
+      ],
+      "fulfilled_by": [
+        "STORY-002"
+      ]
+    },
+    {
+      "id": "REQ-012",
+      "kind": "FUNC",
+      "cluster": "Search and Document Management",
+      "priority": "must",
+      "statement": "The system must allow for concurrent and multi-tier reviews of documents.",
+      "from_dimensions": [
+        "desired_outcome"
+      ],
+      "fulfilled_by": [
+        "STORY-003"
+      ]
+    },
+    {
+      "id": "REQ-013",
+      "kind": "FUNC",
+      "cluster": "Search and Document Management",
+      "priority": "must",
+      "statement": "The system must allow users to create tasks for document building and assign them to others.",
+      "from_dimensions": [
+        "desired_outcome"
+      ],
+      "fulfilled_by": [
+        "STORY-004"
+      ]
+    },
+    {
+      "id": "REQ-014",
+      "kind": "FUNC",
+      "cluster": "Workflow and Approval Processes",
+      "priority": "must",
+      "statement": "The system must route documents for electronic signatures.",
+      "from_dimensions": [
+        "desired_outcome"
+      ],
+      "fulfilled_by": [
+        "STORY-005"
+      ]
+    },
+    {
+      "id": "REQ-015",
+      "kind": "FUNC",
+      "cluster": "Workflow and Approval Processes",
+      "priority": "must",
+      "statement": "The system must ensure all existing information is carried forward into generated documents.",
+      "from_dimensions": [
+        "desired_outcome"
+      ],
+      "fulfilled_by": [
+        "STORY-014"
+      ]
+    },
+    {
+      "id": "REQ-017",
+      "kind": "FUNC",
+      "cluster": "Workflow and Approval Processes",
+      "priority": "must",
+      "statement": "The system must allow automated document generation with editable content areas for user adjustments.",
+      "from_dimensions": [
+        "desired_outcome"
+      ],
+      "fulfilled_by": [
+        "STORY-006"
+      ]
+    },
+    {
+      "id": "REQ-019",
+      "kind": "FUNC",
+      "cluster": "Document Submission and Tracking",
+      "priority": "must",
+      "statement": "The system must allow users to submit application forms for projects.",
+      "from_dimensions": [
+        "desired_outcome"
+      ],
+      "fulfilled_by": [
+        "STORY-007"
+      ]
+    },
+    {
+      "id": "REQ-020",
+      "kind": "FUNC",
+      "cluster": "Document Submission and Tracking",
+      "priority": "should",
+      "statement": "The system should allow users to resume saved application forms.",
+      "from_dimensions": [
+        "desired_outcome"
+      ],
+      "fulfilled_by": []
+    },
+    {
+      "id": "REQ-021",
+      "kind": "FUNC",
+      "cluster": "Document Submission and Tracking",
+      "priority": "must",
+      "statement": "The system must allow users to add budget summaries to project application forms.",
+      "from_dimensions": [
+        "desired_outcome"
+      ],
+      "fulfilled_by": [
+        "STORY-015"
+      ]
+    },
+    {
+      "id": "REQ-022",
+      "kind": "FUNC",
+      "cluster": "Document Submission and Tracking",
+      "priority": "must",
+      "statement": "The system must allow users to upload and attach supporting documents to application forms.",
+      "from_dimensions": [
+        "desired_outcome"
+      ],
+      "fulfilled_by": [
+        "STORY-016"
+      ]
+    },
+    {
+      "id": "REQ-023",
+      "kind": "FUNC",
+      "cluster": "Document Submission and Tracking",
+      "priority": "must",
+      "statement": "The system must capture the date and time stamp of when documents are uploaded.",
+      "from_dimensions": [
+        "desired_outcome"
+      ],
+      "fulfilled_by": [
+        "STORY-016"
+      ]
+    },
+    {
+      "id": "REQ-024",
+      "kind": "FUNC",
+      "cluster": "Collaboration and Communication",
+      "priority": "must",
+      "statement": "The system must allow users to add notes to application forms for collaboration.",
+      "from_dimensions": [
+        "desired_outcome"
+      ],
+      "fulfilled_by": [
+        "STORY-008"
+      ]
+    },
+    {
+      "id": "REQ-026",
+      "kind": "FUNC",
+      "cluster": "Workflow and Approval Processes",
+      "priority": "must",
+      "statement": "The system must allow for amendment processes of agreements/contracts wherever applicable.",
+      "from_dimensions": [
+        "desired_outcome"
+      ],
+      "fulfilled_by": [
+        "STORY-017"
+      ]
+    },
+    {
+      "id": "REQ-028",
+      "kind": "FUNC",
+      "cluster": "Payment Management",
+      "priority": "must",
+      "statement": "The system must allow users to initiate payment requests for projects, work authorizations, contracts, and RAMP agreements.",
+      "from_dimensions": [
+        "desired_outcome"
+      ],
+      "fulfilled_by": [
+        "STORY-012"
+      ]
+    },
+    {
+      "id": "REQ-029",
+      "kind": "FUNC",
+      "cluster": "Payment Management",
+      "priority": "must",
+      "statement": "The system must allow users to generate and export invoice forms.",
+      "from_dimensions": [
+        "desired_outcome"
+      ],
+      "fulfilled_by": [
+        "STORY-018"
+      ]
+    },
+    {
+      "id": "REQ-032",
+      "kind": "FUNC",
+      "cluster": "Collaboration and Communication",
+      "priority": "must",
+      "statement": "The system must include a communication tool for alerts and notifications, allowing users to create and send custom messages.",
+      "from_dimensions": [
+        "desired_outcome"
+      ],
+      "fulfilled_by": [
+        "STORY-009"
+      ]
+    },
+    {
+      "id": "REQ-036",
+      "kind": "FUNC",
+      "cluster": "Role-Based Access and Security",
+      "priority": "must",
+      "statement": "The system must define security roles with field-level permissions.",
+      "from_dimensions": [
+        "desired_outcome"
+      ],
+      "fulfilled_by": [
+        "STORY-019"
+      ]
+    },
+    {
+      "id": "REQ-038",
+      "kind": "FUNC",
+      "cluster": "Role-Based Access and Security",
+      "priority": "must",
+      "statement": "The system must limit available statuses for external users based on workflows.",
+      "from_dimensions": [
+        "desired_outcome"
+      ],
+      "fulfilled_by": [
+        "STORY-020"
+      ]
+    },
+    {
+      "id": "REQ-042",
+      "kind": "FUNC",
+      "cluster": "Workflow and Approval Processes",
+      "priority": "must",
+      "statement": "The system must record the history of document modifications with date, time, and user details.",
+      "from_dimensions": [
+        "desired_outcome"
+      ],
+      "fulfilled_by": [
+        "STORY-021"
+      ]
+    },
+    {
+      "id": "REQ-043",
+      "kind": "FUNC",
+      "cluster": "Workflow and Approval Processes",
+      "priority": "must",
+      "statement": "The system must record the history of document versions with updates, date, time, and user details.",
+      "from_dimensions": [
+        "desired_outcome"
+      ],
+      "fulfilled_by": [
+        "STORY-021"
+      ]
+    },
+    {
+      "id": "REQ-045",
+      "kind": "FUNC",
+      "cluster": "Document Submission and Tracking",
+      "priority": "must",
+      "statement": "The system must allow internal users to manually set up time frames to submit certain required documents.",
+      "from_dimensions": [
+        "desired_outcome"
+      ],
+      "fulfilled_by": [
+        "STORY-022"
+      ]
+    },
+    {
+      "id": "REQ-046",
+      "kind": "FUNC",
+      "cluster": "Document Submission and Tracking",
+      "priority": "must",
+      "statement": "The system must send alerts to appropriate users for missing documents.",
+      "from_dimensions": [
+        "desired_outcome"
+      ],
+      "fulfilled_by": [
+        "STORY-023"
+      ]
+    },
+    {
+      "id": "REQ-051",
+      "kind": "FUNC",
+      "cluster": "Role-Based Access and Security",
+      "priority": "must",
+      "statement": "The system must support role-based access control for sensitive actions.",
+      "from_dimensions": [
+        "desired_outcome"
+      ],
+      "fulfilled_by": [
+        "STORY-028"
+      ]
+    },
+    {
+      "id": "REQ-064",
+      "kind": "FUNC",
+      "cluster": "Payment Management",
+      "priority": "must",
+      "statement": "The system must track payments, reimbursements, and refunds to avoid duplicates and over-payments.",
+      "from_dimensions": [
+        "desired_outcome"
+      ],
+      "fulfilled_by": [
+        "STORY-024"
+      ]
+    },
+    {
+      "id": "REQ-083",
+      "kind": "NFR",
+      "cluster": "Future Enhancements",
+      "priority": "must",
+      "statement": "The system must be designed to accommodate future enhancements, including the addition of electronic data entry forms and modifications of fields and attributes.",
+      "from_dimensions": [
+        "desired_outcome"
+      ],
+      "fulfilled_by": [
+        "STORY-027"
+      ]
+    },
+    {
+      "id": "REQ-096",
+      "kind": "CONSTRAINT",
+      "cluster": "Payment Management",
+      "priority": "must",
+      "statement": "The system must integrate with PeopleSoft through MuleSoft for payment processing.",
+      "from_dimensions": [
+        "integrations"
+      ],
+      "fulfilled_by": [
+        "STORY-012"
+      ]
+    },
+    {
+      "id": "REQ-103",
+      "kind": "FUNC",
+      "cluster": "Future Enhancements",
+      "priority": "must",
+      "statement": "The system must support data segregation based on TxDOT-defined structures.",
+      "from_dimensions": [
+        "desired_outcome"
+      ],
+      "fulfilled_by": [
+        "STORY-013"
+      ]
+    },
+    {
+      "id": "REQ-105",
+      "kind": "FUNC",
+      "cluster": "Reporting and Analytics",
+      "priority": "must",
+      "statement": "The system must provide dynamic reporting capabilities with query-building options.",
+      "from_dimensions": [
+        "desired_outcome"
+      ],
+      "fulfilled_by": [
+        "STORY-010"
+      ]
+    },
+    {
+      "id": "REQ-108",
+      "kind": "FUNC",
+      "cluster": "Reporting and Analytics",
+      "priority": "must",
+      "statement": "The system must provide options for real-time insights and visual reports.",
+      "from_dimensions": [
+        "desired_outcome"
+      ],
+      "fulfilled_by": [
+        "STORY-025"
+      ]
+    },
+    {
+      "id": "REQ-113",
+      "kind": "FUNC",
+      "cluster": "Reporting and Analytics",
+      "priority": "must",
+      "statement": "The system must enable users to generate custom reports and export data in multiple formats.",
+      "from_dimensions": [
+        "desired_outcome"
+      ],
+      "fulfilled_by": [
+        "STORY-026"
+      ]
+    },
+    {
+      "id": "REQ-119",
+      "kind": "FUNC",
+      "cluster": "Reporting and Analytics",
+      "priority": "must",
+      "statement": "The system must have dashboards tailored to user roles for quick access to relevant information.",
+      "from_dimensions": [
+        "desired_outcome"
+      ],
+      "fulfilled_by": [
+        "STORY-011"
+      ]
+    }
+  ],
+  "releases": [
+    {
+      "key": "r0",
+      "demo": "A running Command Center and a connected demo of the system.",
+      "goal": "The walking skeleton. A running Command Center, a connected demo, and the trust spine, proven end to end.",
+      "name": "Foundation",
+      "week_end": 1,
+      "week_start": 1,
+      "story_ids": [
+        "STORY-001",
+        "STORY-002",
+        "STORY-003",
+        "STORY-004",
+        "STORY-014",
+        "STORY-028"
+      ],
+      "starts_on": "2026-12-03",
+      "ends_on": "2026-12-10",
+      "is_demo_target": false,
+      "is_roadmap": false
+    },
+    {
+      "key": "r1",
+      "demo": "A complete, human-reviewed proposal package ready to submit.",
+      "goal": "Produce the submission-ready proposal for this solicitation.",
+      "name": "Proposal",
+      "week_end": 5,
+      "week_start": 5,
+      "story_ids": [],
+      "starts_on": null,
+      "ends_on": null,
+      "is_demo_target": false,
+      "is_roadmap": false
+    },
+    {
+      "key": "r2",
+      "demo": "The delivered system meeting every requirement.",
+      "goal": "The full system build, delivered after the proposal is submitted.",
+      "name": "Full build-out",
+      "week_end": 2,
+      "week_start": 1,
+      "story_ids": [
+        "STORY-005",
+        "STORY-006",
+        "STORY-007",
+        "STORY-008",
+        "STORY-009",
+        "STORY-010",
+        "STORY-011",
+        "STORY-012",
+        "STORY-013",
+        "STORY-015",
+        "STORY-016",
+        "STORY-017",
+        "STORY-018",
+        "STORY-019",
+        "STORY-020",
+        "STORY-021",
+        "STORY-022",
+        "STORY-023",
+        "STORY-024",
+        "STORY-025",
+        "STORY-026",
+        "STORY-027"
+      ],
+      "starts_on": "2026-12-06",
+      "ends_on": "2026-12-14",
+      "is_demo_target": true,
+      "is_roadmap": false
+    }
+  ],
+  "stories": [
+    {
+      "id": "STORY-001",
+      "title": "Search and Initiate Documents",
+      "release": "r0",
+      "fulfills": [
+        "REQ-009",
+        "REQ-010"
+      ],
+      "narrative": "As a TxDOT user, I want to search and initiate documents so that I can manage them efficiently.",
+      "workspace": {
+        "ref": "Document Management",
+        "kind": "workspace",
+        "action": "search and initiate"
+      },
+      "acceptance": [
+        "Given a user, when searching for documents, then the system returns relevant results.",
+        "Given a user, when initiating a document, then the system allows creation of the document.",
+        "Trust: The system logs all search and initiation actions with user details."
+      ],
+      "blocked_by": [],
+      "owner_agent": "TxDOT User",
+      "failure_paths": [
+        "Search returns no results",
+        "Document initiation fails",
+        "User lacks permission to initiate"
+      ],
+      "task_guidance": "Implement search filters and document initiation forms.",
+      "due_on": "2026-12-03",
+      "due_baseline_on": "2026-12-03"
+    },
+    {
+      "id": "STORY-002",
+      "title": "Implement Document Workflows",
+      "release": "r0",
+      "fulfills": [
+        "REQ-011"
+      ],
+      "narrative": "As a TxDOT user, I want unique workflows for each document type so that approvals are streamlined.",
+      "workspace": {
+        "ref": "Workflow Management",
+        "kind": "workspace",
+        "action": "manage workflows"
+      },
+      "acceptance": [
+        "Given a document type, when a workflow is initiated, then the system follows the unique workflow.",
+        "Given a document, when approval is required, then the system routes it correctly.",
+        "Trust: The system logs all workflow actions with timestamps."
+      ],
+      "blocked_by": [],
+      "owner_agent": "TxDOT User",
+      "failure_paths": [
+        "Workflow does not trigger",
+        "Approval routing fails",
+        "User lacks workflow permissions"
+      ],
+      "task_guidance": "Define workflows for each document type.",
+      "due_on": "2026-12-03",
+      "due_baseline_on": "2026-12-03"
+    },
+    {
+      "id": "STORY-003",
+      "title": "Concurrent and Multi-Tier Reviews",
+      "release": "r0",
+      "fulfills": [
+        "REQ-012"
+      ],
+      "narrative": "As a TxDOT user, I want to conduct concurrent and multi-tier reviews so that document reviews are efficient.",
+      "workspace": {
+        "ref": "Review Management",
+        "kind": "workspace",
+        "action": "conduct reviews"
+      },
+      "acceptance": [
+        "Given a document, when reviews are initiated, then multiple users can review concurrently.",
+        "Given a document, when a tiered review is required, then the system supports it.",
+        "Trust: The system logs all review actions with user details."
+      ],
+      "blocked_by": [],
+      "owner_agent": "TxDOT User",
+      "failure_paths": [
+        "Concurrent review fails",
+        "Tiered review does not progress",
+        "Review logs are incomplete"
+      ],
+      "task_guidance": "Enable concurrent and tiered review processes.",
+      "due_on": "2026-12-04",
+      "due_baseline_on": "2026-12-03"
+    },
+    {
+      "id": "STORY-004",
+      "title": "Task Assignment for Document Building",
+      "release": "r0",
+      "fulfills": [
+        "REQ-013"
+      ],
+      "narrative": "As a TxDOT user, I want to assign tasks for document building so that responsibilities are clear.",
+      "workspace": {
+        "ref": "Task Management",
+        "kind": "workspace",
+        "action": "assign tasks"
+      },
+      "acceptance": [
+        "Given a document, when a task is created, then it can be assigned to another user.",
+        "Given a task, when it is assigned, then the assignee is notified.",
+        "Trust: The system logs all task assignments with timestamps."
+      ],
+      "blocked_by": [],
+      "owner_agent": "TxDOT User",
+      "failure_paths": [
+        "Task creation fails",
+        "Assignment notification not sent",
+        "Task logs are incomplete"
+      ],
+      "task_guidance": "Implement task creation and assignment features.",
+      "due_on": "2026-12-05",
+      "due_baseline_on": "2026-12-04"
+    },
+    {
+      "id": "STORY-005",
+      "title": "Electronic Signature Routing",
+      "release": "r2",
+      "fulfills": [
+        "REQ-014"
+      ],
+      "narrative": "As a TxDOT user, I want documents routed for electronic signatures so that approvals are efficient.",
+      "workspace": {
+        "ref": "Signature Management",
+        "kind": "workspace",
+        "action": "route for signature"
+      },
+      "acceptance": [
+        "Given a document, when signature is required, then it is routed for electronic signature.",
+        "Given a document, when signed, then the system updates the status.",
+        "Trust: The system logs all signature actions with user details."
+      ],
+      "blocked_by": [
+        "STORY-004"
+      ],
+      "owner_agent": "TxDOT User",
+      "failure_paths": [
+        "Signature routing fails",
+        "Document status not updated",
+        "Signature logs are incomplete"
+      ],
+      "task_guidance": "Integrate electronic signature routing.",
+      "due_on": "2026-12-06",
+      "due_baseline_on": "2026-12-05"
+    },
+    {
+      "id": "STORY-006",
+      "title": "Automated Document Generation",
+      "release": "r2",
+      "fulfills": [
+        "REQ-017"
+      ],
+      "narrative": "As a TxDOT user, I want automated document generation so that I can reduce manual effort.",
+      "workspace": {
+        "ref": "Document Generation",
+        "kind": "workspace",
+        "action": "generate documents"
+      },
+      "acceptance": [
+        "Given a document template, when generation is initiated, then the system creates the document.",
+        "Given a generated document, when edited, then changes are saved.",
+        "Trust: The system logs all generation actions with timestamps."
+      ],
+      "blocked_by": [
+        "STORY-004"
+      ],
+      "owner_agent": "TxDOT User",
+      "failure_paths": [
+        "Document generation fails",
+        "Changes not saved",
+        "Generation logs are incomplete"
+      ],
+      "task_guidance": "Implement automated document generation with editable areas.",
+      "due_on": "2026-12-06",
+      "due_baseline_on": "2026-12-06"
+    },
+    {
+      "id": "STORY-007",
+      "title": "Submit Application Forms",
+      "release": "r2",
+      "fulfills": [
+        "REQ-019"
+      ],
+      "narrative": "As a TxDOT user, I want to submit application forms so that project applications are processed.",
+      "workspace": {
+        "ref": "Application Management",
+        "kind": "workspace",
+        "action": "submit forms"
+      },
+      "acceptance": [
+        "Given an application form, when submitted, then the system processes it.",
+        "Given a saved application, when resumed, then the system restores it.",
+        "Trust: The system logs all submission actions with user details."
+      ],
+      "blocked_by": [
+        "STORY-004"
+      ],
+      "owner_agent": "TxDOT User",
+      "failure_paths": [
+        "Form submission fails",
+        "Saved form not restored",
+        "Submission logs are incomplete"
+      ],
+      "task_guidance": "Implement form submission and resumption features.",
+      "due_on": "2026-12-07",
+      "due_baseline_on": "2026-12-06"
+    },
+    {
+      "id": "STORY-008",
+      "title": "Add Notes for Collaboration",
+      "release": "r2",
+      "fulfills": [
+        "REQ-024"
+      ],
+      "narrative": "As a TxDOT user, I want to add notes to application forms for collaboration so that communication is enhanced.",
+      "workspace": {
+        "ref": "Collaboration Management",
+        "kind": "workspace",
+        "action": "add notes"
+      },
+      "acceptance": [
+        "Given an application form, when a note is added, then it is visible to collaborators.",
+        "Given a note, when edited, then changes are saved.",
+        "Trust: The system logs all note actions with user details."
+      ],
+      "blocked_by": [
+        "STORY-007"
+      ],
+      "owner_agent": "TxDOT User",
+      "failure_paths": [
+        "Note addition fails",
+        "Changes not saved",
+        "Note logs are incomplete"
+      ],
+      "task_guidance": "Implement note addition and editing features.",
+      "due_on": "2026-12-07",
+      "due_baseline_on": "2026-12-06"
+    },
+    {
+      "id": "STORY-009",
+      "title": "Communication Tool for Alerts and Notifications",
+      "release": "r2",
+      "fulfills": [
+        "REQ-032"
+      ],
+      "narrative": "As a TxDOT user, I want a communication tool for alerts and notifications so that I stay informed.",
+      "workspace": {
+        "ref": "Communication Management",
+        "kind": "workspace",
+        "action": "send alerts"
+      },
+      "acceptance": [
+        "Given a message, when created, then it can be sent as an alert or notification.",
+        "Given a notification, when received, then the user is informed.",
+        "Trust: The system logs all communication actions with timestamps."
+      ],
+      "blocked_by": [
+        "STORY-008"
+      ],
+      "owner_agent": "TxDOT User",
+      "failure_paths": [
+        "Message creation fails",
+        "Notification not received",
+        "Communication logs are incomplete"
+      ],
+      "task_guidance": "Implement communication tool for alerts and notifications.",
+      "due_on": "2026-12-08",
+      "due_baseline_on": "2026-12-07"
+    },
+    {
+      "id": "STORY-010",
+      "title": "Dynamic Reporting Capabilities",
+      "release": "r2",
+      "fulfills": [
+        "REQ-105"
+      ],
+      "narrative": "As a TxDOT user, I want dynamic reporting capabilities so that I can generate insights.",
+      "workspace": {
+        "ref": "Reporting Management",
+        "kind": "workspace",
+        "action": "generate reports"
+      },
+      "acceptance": [
+        "Given a report query, when executed, then the system generates the report.",
+        "Given a report, when customized, then changes are saved.",
+        "Trust: The system logs all reporting actions with user details."
+      ],
+      "blocked_by": [
+        "STORY-009"
+      ],
+      "owner_agent": "TxDOT User",
+      "failure_paths": [
+        "Report generation fails",
+        "Customization not saved",
+        "Reporting logs are incomplete"
+      ],
+      "task_guidance": "Implement dynamic reporting features with query options.",
+      "due_on": "2026-12-08",
+      "due_baseline_on": "2026-12-07"
+    },
+    {
+      "id": "STORY-011",
+      "title": "Role-Based Dashboards",
+      "release": "r2",
+      "fulfills": [
+        "REQ-119"
+      ],
+      "narrative": "As a TxDOT user, I want dashboards tailored to my role so that I access relevant information quickly.",
+      "workspace": {
+        "ref": "Dashboard Management",
+        "kind": "workspace",
+        "action": "view dashboard"
+      },
+      "acceptance": [
+        "Given a user role, when accessing the dashboard, then relevant information is displayed.",
+        "Given a dashboard, when customized, then changes are saved.",
+        "Trust: The system logs all dashboard actions with user details."
+      ],
+      "blocked_by": [
+        "STORY-010"
+      ],
+      "owner_agent": "TxDOT User",
+      "failure_paths": [
+        "Dashboard access fails",
+        "Customization not saved",
+        "Dashboard logs are incomplete"
+      ],
+      "task_guidance": "Implement role-based dashboard features.",
+      "due_on": "2026-12-09",
+      "due_baseline_on": "2026-12-08"
+    },
+    {
+      "id": "STORY-012",
+      "title": "Process Payment Requests via PeopleSoft",
+      "release": "r2",
+      "fulfills": [
+        "REQ-028",
+        "REQ-096"
+      ],
+      "narrative": "As a finance officer, I want to process payment requests via PeopleSoft, so that payments are handled efficiently and accurately.",
+      "workspace": {
+        "ref": "Payment Processing",
+        "kind": "workspace",
+        "action": "process"
+      },
+      "acceptance": [
+        "Given a valid payment request, when the finance officer submits it, then it should be processed via PeopleSoft.",
+        "Given an invalid payment request, when the finance officer submits it, then an error message should be displayed.",
+        "Trust: The system must log the submission and processing of each payment request with a timestamp."
+      ],
+      "blocked_by": [
+        "STORY-011"
+      ],
+      "owner_agent": "Finance Officer",
+      "failure_paths": [
+        "Invalid payment request format",
+        "PeopleSoft service unavailable",
+        "Duplicate payment request",
+        "Unauthorized access attempt",
+        "Data mismatch between systems"
+      ],
+      "task_guidance": "Implement the integration with PeopleSoft to handle payment requests. Ensure that the system logs each transaction with a timestamp for auditing purposes.",
+      "due_on": "2026-12-09",
+      "due_baseline_on": "2026-12-08"
+    },
+    {
+      "id": "STORY-013",
+      "title": "Support Data Segregation",
+      "release": "r2",
+      "fulfills": [
+        "REQ-103"
+      ],
+      "narrative": "As a TxDOT user, I want the system to support data segregation so that information is organized by TxDOT-defined structures.",
+      "workspace": {
+        "ref": "Data Management",
+        "kind": "headless",
+        "action": null
+      },
+      "acceptance": [
+        "Given a data structure, when defined, then the system organizes data accordingly.",
+        "Given a data query, when executed, then results respect the segregation rules.",
+        "Trust: The system logs all data segregation actions with user details."
+      ],
+      "blocked_by": [
+        "STORY-012"
+      ],
+      "owner_agent": "TxDOT User",
+      "failure_paths": [
+        "Data segregation fails",
+        "Query results incorrect",
+        "Segregation logs are incomplete"
+      ],
+      "task_guidance": "Implement data segregation features based on TxDOT structures.",
+      "due_on": "2026-12-08",
+      "due_baseline_on": "2026-12-08"
+    },
+    {
+      "id": "STORY-014",
+      "title": "Ensure Information Carry Forward in Document Generation",
+      "release": "r0",
+      "fulfills": [
+        "REQ-015"
+      ],
+      "narrative": "As a user, I want all existing information to be carried forward into generated documents, so that I do not have to re-enter data.",
+      "workspace": {
+        "ref": "Document Generation",
+        "kind": "workspace",
+        "action": "generate"
+      },
+      "acceptance": [
+        "Given existing information, when a document is generated, then all information should be carried forward.",
+        "Given missing information, when a document is generated, then a warning should be displayed.",
+        "Trust: The system must log each document generation event with a timestamp and user details."
+      ],
+      "blocked_by": [],
+      "owner_agent": "User",
+      "failure_paths": [
+        "Missing information",
+        "Data corruption during generation",
+        "Unauthorized access",
+        "System crash during generation",
+        "Incorrect data format"
+      ],
+      "task_guidance": "Ensure that the document generation process includes all existing information from the database. Implement logging for each generation event.",
+      "due_on": "2026-12-10",
+      "due_baseline_on": "2026-12-04"
+    },
+    {
+      "id": "STORY-015",
+      "title": "Add Budget Summaries to Project Application Forms",
+      "release": "r2",
+      "fulfills": [
+        "REQ-021"
+      ],
+      "narrative": "As a project manager, I want to add budget summaries to project application forms, so that financial details are included in submissions.",
+      "workspace": {
+        "ref": "Project Application",
+        "kind": "workspace",
+        "action": "add_budget_summary"
+      },
+      "acceptance": [
+        "Given a project application form, when a budget summary is added, then it should be saved with the form.",
+        "Given an invalid budget summary, when it is added, then an error message should be displayed.",
+        "Trust: The system must log each addition of a budget summary with a timestamp and user details."
+      ],
+      "blocked_by": [
+        "STORY-006"
+      ],
+      "owner_agent": "Project Manager",
+      "failure_paths": [
+        "Invalid budget summary format",
+        "Database save error",
+        "Unauthorized access",
+        "Network failure during submission",
+        "Data mismatch"
+      ],
+      "task_guidance": "Implement the functionality to add and save budget summaries within project application forms. Ensure logging for each addition.",
+      "due_on": "2026-12-10",
+      "due_baseline_on": "2026-12-09"
+    },
+    {
+      "id": "STORY-016",
+      "title": "Upload and Attach Supporting Documents to Application Forms",
+      "release": "r2",
+      "fulfills": [
+        "REQ-022",
+        "REQ-023"
+      ],
+      "narrative": "As a user, I want to upload and attach supporting documents to application forms, so that all necessary information is included.",
+      "workspace": {
+        "ref": "Application Form",
+        "kind": "workspace",
+        "action": "upload_document"
+      },
+      "acceptance": [
+        "Given an application form, when a supporting document is uploaded, then it should be attached to the form.",
+        "Given an unsupported file type, when a document is uploaded, then an error message should be displayed.",
+        "Trust: The system must log each document upload with a timestamp and user details."
+      ],
+      "blocked_by": [
+        "STORY-007"
+      ],
+      "owner_agent": "User",
+      "failure_paths": [
+        "Unsupported file type",
+        "File size exceeds limit",
+        "Network failure during upload",
+        "Unauthorized access",
+        "File corruption"
+      ],
+      "task_guidance": "Implement the upload functionality for supporting documents and ensure they are attached to the correct application forms. Log each upload event.",
+      "due_on": "2026-12-11",
+      "due_baseline_on": "2026-12-09"
+    },
+    {
+      "id": "STORY-017",
+      "title": "Amend Agreements and Contracts",
+      "release": "r2",
+      "fulfills": [
+        "REQ-026"
+      ],
+      "narrative": "As a legal officer, I want to amend agreements and contracts, so that updates can be made as necessary.",
+      "workspace": {
+        "ref": "Agreement Management",
+        "kind": "workspace",
+        "action": "amend"
+      },
+      "acceptance": [
+        "Given an agreement, when an amendment is made, then it should be saved and reflected in the system.",
+        "Given an invalid amendment, when it is submitted, then an error message should be displayed.",
+        "Trust: The system must log each amendment with a timestamp and user details."
+      ],
+      "blocked_by": [
+        "STORY-006"
+      ],
+      "owner_agent": "Legal Officer",
+      "failure_paths": [
+        "Invalid amendment format",
+        "Database save error",
+        "Unauthorized access",
+        "Network failure during amendment",
+        "Data mismatch"
+      ],
+      "task_guidance": "Implement the functionality to amend agreements and contracts. Ensure that each amendment is logged with details.",
+      "due_on": "2026-12-11",
+      "due_baseline_on": "2026-12-10"
+    },
+    {
+      "id": "STORY-018",
+      "title": "Generate and Export Invoice Forms",
+      "release": "r2",
+      "fulfills": [
+        "REQ-029"
+      ],
+      "narrative": "As a finance officer, I want to generate and export invoice forms, so that billing can be processed efficiently.",
+      "workspace": {
+        "ref": "Invoice Management",
+        "kind": "workspace",
+        "action": "generate_export"
+      },
+      "acceptance": [
+        "Given billing information, when an invoice is generated, then it should be exportable in the desired format.",
+        "Given incomplete billing information, when an invoice is generated, then an error message should be displayed.",
+        "Trust: The system must log each invoice generation and export with a timestamp and user details."
+      ],
+      "blocked_by": [
+        "STORY-012"
+      ],
+      "owner_agent": "Finance Officer",
+      "failure_paths": [
+        "Incomplete billing information",
+        "Unsupported export format",
+        "Unauthorized access",
+        "Network failure during export",
+        "Data mismatch"
+      ],
+      "task_guidance": "Implement the functionality to generate and export invoice forms based on billing information. Ensure logging for each generation and export event.",
+      "due_on": "2026-12-12",
+      "due_baseline_on": "2026-12-10"
+    },
+    {
+      "id": "STORY-019",
+      "title": "Define Security Roles with Field-Level Permissions",
+      "release": "r2",
+      "fulfills": [
+        "REQ-036"
+      ],
+      "narrative": "As an admin, I want to define security roles with field-level permissions, so that user access is appropriately restricted.",
+      "workspace": {
+        "ref": "Admin dashboard",
+        "kind": "workspace",
+        "action": "define security roles"
+      },
+      "acceptance": [
+        "Given an admin user, when defining a new security role, then the role should have field-level permissions.",
+        "Given a user with a specific role, when accessing a restricted field, then access should be denied.",
+        "Trust: Every change to security roles must be logged with timestamp and admin ID."
+      ],
+      "blocked_by": [
+        "STORY-009"
+      ],
+      "owner_agent": "Admin",
+      "failure_paths": [
+        "Role not saved due to validation error",
+        "Field-level permissions not applied correctly",
+        "Audit log not recording changes"
+      ],
+      "task_guidance": "Implement role definitions in the security module, ensuring field-level permissions are configurable.",
+      "due_on": "2026-12-12",
+      "due_baseline_on": "2026-12-10"
+    },
+    {
+      "id": "STORY-020",
+      "title": "Limit Available Statuses for External Users",
+      "release": "r2",
+      "fulfills": [
+        "REQ-038"
+      ],
+      "narrative": "As a system admin, I want to limit available statuses for external users, so that workflow integrity is maintained.",
+      "workspace": {
+        "ref": "Admin dashboard",
+        "kind": "workspace",
+        "action": "configure statuses"
+      },
+      "acceptance": [
+        "Given an external user, when accessing a document, then only limited statuses should be available.",
+        "Given an admin, when configuring statuses, then they should be able to restrict statuses for external users.",
+        "Trust: Changes to status configurations must be logged with admin ID and timestamp."
+      ],
+      "blocked_by": [
+        "STORY-019"
+      ],
+      "owner_agent": "System Admin",
+      "failure_paths": [
+        "Status not restricted for external users",
+        "Configuration changes not saved",
+        "Audit log not capturing changes"
+      ],
+      "task_guidance": "Modify the status configuration module to allow restrictions based on user roles.",
+      "due_on": "2026-12-13",
+      "due_baseline_on": "2026-12-11"
+    },
+    {
+      "id": "STORY-021",
+      "title": "Record History of Document Modifications and Versions",
+      "release": "r2",
+      "fulfills": [
+        "REQ-042",
+        "REQ-043"
+      ],
+      "narrative": "As a compliance officer, I want to record the history of document modifications and versions, so that changes are tracked for auditing.",
+      "workspace": {
+        "ref": "Document History",
+        "kind": "workspace",
+        "action": "record_history"
+      },
+      "acceptance": [
+        "Given a document, when a modification is made, then the history should be updated with details.",
+        "Given a new version of a document, when it is created, then the version history should be updated.",
+        "Trust: The system must log each modification and version creation with a timestamp and user details."
+      ],
+      "blocked_by": [
+        "STORY-006"
+      ],
+      "owner_agent": "Compliance Officer",
+      "failure_paths": [
+        "Unauthorized modification",
+        "Database save error",
+        "Unauthorized access",
+        "Network failure during modification",
+        "Data mismatch"
+      ],
+      "task_guidance": "Implement the functionality to record and display the history of document modifications and versions. Ensure logging for each change.",
+      "due_on": "2026-12-14",
+      "due_baseline_on": "2026-12-11"
+    },
+    {
+      "id": "STORY-022",
+      "title": "Manually Set Up Time Frames for Document Submission",
+      "release": "r2",
+      "fulfills": [
+        "REQ-045"
+      ],
+      "narrative": "As an internal user, I want to manually set up time frames for document submission, so that deadlines are managed effectively.",
+      "workspace": {
+        "ref": "Document Submission",
+        "kind": "workspace",
+        "action": "set_time_frame"
+      },
+      "acceptance": [
+        "Given a document type, when a time frame is set up, then it should be enforced in the system.",
+        "Given an invalid time frame, when it is set up, then an error message should be displayed.",
+        "Trust: The system must log each time frame setup with a timestamp and user details."
+      ],
+      "blocked_by": [
+        "STORY-006"
+      ],
+      "owner_agent": "Internal User",
+      "failure_paths": [
+        "Invalid time frame",
+        "Database save error",
+        "Unauthorized access",
+        "Network failure during setup",
+        "Data mismatch"
+      ],
+      "task_guidance": "Implement the functionality to manually set up and enforce time frames for document submissions. Ensure logging for each setup.",
+      "due_on": "2026-12-12",
+      "due_baseline_on": "2026-12-12"
+    },
+    {
+      "id": "STORY-023",
+      "title": "Send Alerts for Missing Documents",
+      "release": "r2",
+      "fulfills": [
+        "REQ-046"
+      ],
+      "narrative": "As a system user, I want to receive alerts for missing documents, so that I can ensure all required documents are submitted.",
+      "workspace": {
+        "ref": "Alerts Management",
+        "kind": "workspace",
+        "action": "send_alerts"
+      },
+      "acceptance": [
+        "Given a required document is missing, when the deadline approaches, then an alert should be sent to the user.",
+        "Given all required documents are submitted, when the deadline approaches, then no alert should be sent.",
+        "Trust: The system must log each alert sent with a timestamp and user details."
+      ],
+      "blocked_by": [
+        "STORY-022"
+      ],
+      "owner_agent": "System User",
+      "failure_paths": [
+        "Alert not sent",
+        "Database error",
+        "Unauthorized access",
+        "Network failure during alert sending",
+        "Data mismatch"
+      ],
+      "task_guidance": "Implement the functionality to send alerts for missing documents based on predefined criteria. Ensure logging for each alert sent.",
+      "due_on": "2026-12-12",
+      "due_baseline_on": "2026-12-12"
+    },
+    {
+      "id": "STORY-024",
+      "title": "Track Payments, Reimbursements, and Refunds",
+      "release": "r2",
+      "fulfills": [
+        "REQ-064"
+      ],
+      "narrative": "As a finance officer, I want to track payments, reimbursements, and refunds, so that duplicates and over-payments are avoided.",
+      "workspace": {
+        "ref": "Payment Tracking",
+        "kind": "workspace",
+        "action": "track"
+      },
+      "acceptance": [
+        "Given a payment is processed, when it is tracked, then it should be recorded without duplication.",
+        "Given a duplicate payment attempt, when it is detected, then an error message should be displayed.",
+        "Trust: The system must log each payment, reimbursement, and refund with a timestamp and user details."
+      ],
+      "blocked_by": [
+        "STORY-018"
+      ],
+      "owner_agent": "Finance Officer",
+      "failure_paths": [
+        "Duplicate payment",
+        "Database error",
+        "Unauthorized access",
+        "Network failure during tracking",
+        "Data mismatch"
+      ],
+      "task_guidance": "Implement the functionality to track and log payments, reimbursements, and refunds. Ensure that duplicates are detected and prevented.",
+      "due_on": "2026-12-12",
+      "due_baseline_on": "2026-12-12"
+    },
+    {
+      "id": "STORY-025",
+      "title": "Provide Real-Time Insights and Visual Reports",
+      "release": "r2",
+      "fulfills": [
+        "REQ-108"
+      ],
+      "narrative": "As a data analyst, I want to access real-time insights and visual reports, so that I can make informed decisions.",
+      "workspace": {
+        "ref": "Reporting Dashboard",
+        "kind": "workspace",
+        "action": "generate_insights"
+      },
+      "acceptance": [
+        "Given data is available, when a report is generated, then it should reflect real-time insights.",
+        "Given outdated data, when a report is generated, then a warning should be displayed.",
+        "Trust: The system must log each report generation with a timestamp and user details."
+      ],
+      "blocked_by": [
+        "STORY-010"
+      ],
+      "owner_agent": "Data Analyst",
+      "failure_paths": [
+        "Outdated data",
+        "Database error",
+        "Unauthorized access",
+        "Network failure during report generation",
+        "Data mismatch"
+      ],
+      "task_guidance": "Implement the functionality to generate real-time insights and visual reports. Ensure logging for each report generation.",
+      "due_on": "2026-12-13",
+      "due_baseline_on": "2026-12-13"
+    },
+    {
+      "id": "STORY-026",
+      "title": "Generate Custom Reports and Export Data",
+      "release": "r2",
+      "fulfills": [
+        "REQ-113"
+      ],
+      "narrative": "As a business analyst, I want to generate custom reports and export data in multiple formats, so that I can analyze data effectively.",
+      "workspace": {
+        "ref": "Custom Reports",
+        "kind": "workspace",
+        "action": "generate_export"
+      },
+      "acceptance": [
+        "Given data is available, when a custom report is generated, then it should be exportable in multiple formats.",
+        "Given an unsupported export format, when it is selected, then an error message should be displayed.",
+        "Trust: The system must log each custom report generation and export with a timestamp and user details."
+      ],
+      "blocked_by": [
+        "STORY-025"
+      ],
+      "owner_agent": "Business Analyst",
+      "failure_paths": [
+        "Unsupported export format",
+        "Database error",
+        "Unauthorized access",
+        "Network failure during export",
+        "Data mismatch"
+      ],
+      "task_guidance": "Implement the functionality to generate and export custom reports in multiple formats. Ensure logging for each generation and export event.",
+      "due_on": "2026-12-13",
+      "due_baseline_on": "2026-12-13"
+    },
+    {
+      "id": "STORY-027",
+      "title": "Design System for Future Enhancements",
+      "release": "r2",
+      "fulfills": [
+        "REQ-083"
+      ],
+      "narrative": "As a system architect, I want the system to be designed for future enhancements, so that it can accommodate new features easily.",
+      "workspace": {
+        "ref": "System Architecture",
+        "kind": "headless",
+        "action": null
+      },
+      "acceptance": [
+        "Given a new feature requirement, when it is proposed, then the system should accommodate it without major redesign.",
+        "Given a modification of fields, when it is required, then it should be implemented smoothly.",
+        "Trust: The system must log each enhancement proposal with a timestamp and architect details."
+      ],
+      "blocked_by": [
+        "STORY-026"
+      ],
+      "owner_agent": "System Architect",
+      "failure_paths": [
+        "Incompatible enhancement",
+        "Database error",
+        "Unauthorized access",
+        "Network failure during enhancement",
+        "Data mismatch"
+      ],
+      "task_guidance": "Ensure the system architecture supports future enhancements and modifications. Implement logging for each enhancement proposal.",
+      "due_on": "2026-12-14",
+      "due_baseline_on": "2026-12-14"
+    },
+    {
+      "id": "STORY-028",
+      "title": "Implement Role-Based Access Control",
+      "release": "r0",
+      "fulfills": [
+        "REQ-051"
+      ],
+      "narrative": "As a system administrator, I want to define and manage role-based access control, so that sensitive actions are restricted to authorized users.",
+      "workspace": {
+        "ref": "Admin Dashboard",
+        "kind": "workspace",
+        "action": "Manage Roles"
+      },
+      "acceptance": [
+        "Given a system administrator, when they define roles and permissions, then the system should restrict access to sensitive actions based on these roles.",
+        "Given a user without the necessary role, when they attempt to perform a sensitive action, then the system should deny access.",
+        "Trust: All role assignments and access attempts must be logged for audit purposes."
+      ],
+      "blocked_by": [],
+      "owner_agent": "System Administrator",
+      "failure_paths": [
+        "Unauthorized access attempt",
+        "Role assignment failure",
+        "Audit log failure"
+      ],
+      "task_guidance": "Implement RBAC using the existing user management module. Ensure that role assignments and access attempts are logged in the audit trail.",
+      "due_on": "2026-12-04",
+      "due_baseline_on": "2026-12-04"
+    }
+  ],
+  "agents": [],
+  "project": {
+    "name": "TxDOT Grant and Contract Management Solution",
+    "descriptor": "A system to streamline the management of grants, contracts, and related documents for TxDOT.",
+    "repo_url": "https://github.com/peacecrowne-oss/Grant-and-Contract-Management-Solution",
+    "plan_version": 1,
+    "plan_sha256": "fed7fcff7a590693f5dc8a6d40dcbe5038661fc8a66b9a90be6afec9b0cd8c1d"
+  },
+  "schedule": {
+    "build_start": "2026-12-03",
+    "build_end": "2026-12-14",
+    "demo_day": "2026-12-14",
+    "build_weeks": 2,
+    "demo_release_key": "r2",
+    "roadmap_release_keys": [],
+    "prep": [
+      {
+        "key": "PREP-1",
+        "title": "Record Your Project Introduction",
+        "due_on": "2026-12-14"
+      },
+      {
+        "key": "PREP-2",
+        "title": "Record Your Working-System Demo",
+        "due_on": "2026-12-14"
+      },
+      {
+        "key": "PREP-3",
+        "title": "Record Your AI Visual Presentation",
+        "due_on": "2026-12-14"
+      },
+      {
+        "key": "PREP-4",
+        "title": "Record Your Stakeholder Update",
+        "due_on": "2026-12-14"
+      },
+      {
+        "key": "PREP-5",
+        "title": "Record Your Final Showcase",
+        "due_on": "2026-12-14"
+      },
+      {
+        "key": "PREP-6",
+        "title": "Present at Demo Day",
+        "due_on": "2026-12-14"
+      }
+    ]
+  },
+  "derived": {
+    "measures": [],
+    "guardrails": [],
+    "systems": [
+      "PeopleSoft",
+      "MuleSoft"
+    ],
+    "roles": [
+      "TxDOT user",
+      "finance officer",
+      "user",
+      "project manager",
+      "legal officer",
+      "admin",
+      "system admin",
+      "compliance officer",
+      "internal user",
+      "system user",
+      "data analyst",
+      "business analyst"
+    ],
+    "counts": {
+      "requirements_total": 33,
+      "requirements_by_kind": {
+        "CONSTRAINT": 1,
+        "FUNC": 31,
+        "NFR": 1
+      },
+      "stories_total": 28,
+      "releases_total": 3,
+      "agents_total": 0,
+      "failure_paths_total": 78,
+      "agents_by_autonomy": {}
+    },
+    "understanding": {
+      "entries": [],
+      "unanswered": []
+    },
+    "handoffs": [],
+    "artifacts": []
+  }
+}
