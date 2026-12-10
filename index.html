@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Command Center</title>
+  <link rel="stylesheet" href="./command-center/styles.css">
+</head>
+<body>
+  <div id="sample-banner" class="sample-banner" hidden>
+    SAMPLE DATA: made-up values to show the shape of the page. Nothing on this screen was produced by your project.
+    Switch to <strong>Real</strong> before you demo.
+  </div>
+  <header class="topbar">
+    <div class="topbar-row">
+      <a class="brand" href="#/overview" id="brand">Command Center</a>
+      <div class="topbar-right">
+        <div id="freshness" class="freshness" role="status">Loading data…</div>
+        <div class="mode-switch" role="group" aria-label="Data mode">
+          <button type="button" data-mode="real" id="mode-real">Real</button>
+          <button type="button" data-mode="sample" id="mode-sample">Sample</button>
+        </div>
+      </div>
+    </div>
+    <nav id="tabs" class="tabs" aria-label="Command Center tabs"></nav>
+  </header>
+  <main id="app" class="app">
+    <p class="muted">Loading…</p>
+  </main>
+  <footer class="footer muted" id="footer"></footer>
+  <script src="./command-center/app.js"></script>
+  <script src="./command-center/tabs.js"></script>
+</body>
+</html>

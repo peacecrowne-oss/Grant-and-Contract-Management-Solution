@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "1",
+  "projectId": "a3d6b33a-9379-407a-a863-b67810b228fa",
+  "storyId": "STORY-000",
+  "projectTruthBaseRevision": 0,
+  "observedAt": "2026-12-10T03:05:00Z",
+  "sourceCommitSha": "78290cc1cd938e8a8bca3fabc8caf793e56c6764",
+  "factProposals": [
+    {
+      "dimension": "unknowns",
+      "value": "The plan records no intake statements (derived.understanding is empty), no measures, no SAFE guardrails and no scoped AI agents; the Command Center shows each of these as an empty state.",
+      "evidence": ".colaberry/plan.json"
+    },
+    {
+      "dimension": "unknowns",
+      "value": "REQ-020 (resume saved application forms, priority should) is fulfilled by no story.",
+      "evidence": ".colaberry/plan.json"
+    },
+    {
+      "dimension": "data",
+      "value": "A first data model of 22 entities is proposed, not built, including an idempotency key on payment transactions so a payment cannot be sent to PeopleSoft twice.",
+      "evidence": "command-center/data-model.json"
+    }
+  ],
+  "decisions": [
+    {
+      "statement": "The Command Center is a static page that fetches .colaberry/*.json at runtime, with one hash route per tab and per detail view.",
+      "rationale": "A static page cannot hold a secret, and the files are rewritten on every sync, so nothing from the plan is copied into the code.",
+      "evidence": "command-center/app.js"
+    },
+    {
+      "statement": "Because the plan has no agents, the AI agents tab shows story owners as roles, not as agents, and draws no hand-off arrows.",
+      "rationale": "Presenting a job title as an AI agent would show something the project has not produced.",
+      "evidence": "command-center/tabs.js"
+    },
+    {
+      "statement": "Every ROI input starts empty unless the intake stated it; no rate, volume or duration is pre-filled.",
+      "rationale": "The intake recorded no volume and no time per item.",
+      "evidence": "command-center/tabs.js"
+    }
+  ],
+  "limitations": [
+    {
+      "statement": "Data is as of the last sync; system connection indicators stay grey because nothing in the repo can reach PeopleSoft or MuleSoft.",
+      "evidence": "command-center/tabs.js"
+    },
+    {
+      "statement": "The page must be served over HTTP; opened directly as a file, the browser blocks it from reading the data files.",
+      "evidence": "command-center/app.js"
+    },
+    {
+      "statement": "The Knowledge base question box is a local keyword search over the loaded files, not a language model.",
+      "evidence": "command-center/tabs.js"
+    }
+  ],
+  "demonstrationEvidence": [
+    { "kind": "file", "ref": "index.html" },
+    { "kind": "file", "ref": "command-center/app.js" },
+    { "kind": "file", "ref": "command-center/tabs.js" }
+  ],
+  "measurementEvents": []
+}
