@@ -6,6 +6,45 @@ As a builder, I want one page that shows what I am building and how far along it
 **Owner:** you, with Claude Code
 **Blocked by:** nothing — this is the first thing you build
 
+## What the platform understands about this project
+
+Built from revision 1 of what you confirmed. If you correct
+something later, this section is regenerated and the plan records the newer revision.
+
+### Found in your build, not yet confirmed by you
+
+- **The data it works on.** A first data model of 22 entities is proposed, not built, including an idempotency key on payment transactions so a payment cannot be sent to PeopleSoft twice.
+- **What it has to live with.** The Command Center is a static page that fetches .colaberry/*.json at runtime, with one hash route per tab and per detail view. (because A static page cannot hold a secret, and the files are rewritten on every sync, so nothing from the p...
+- **What it has to live with.** Because the plan has no agents, the AI agents tab shows story owners as roles, not as agents, and draws no hand-off arrows. (because Presenting a job title as an AI agent would show something the project has not produced.)
+- **What it has to live with.** Every ROI input starts empty unless the intake stated it; no rate, volume or duration is pre-filled. (because The intake recorded no volume and no time per item.)
+- **What it has to live with.** Data is as of the last sync; system connection indicators stay grey because nothing in the repo can reach PeopleSoft or MuleSoft.
+- **What it has to live with.** The page must be served over HTTP; opened directly as a file, the browser blocks it from reading the data files.
+- **What it has to live with.** The Knowledge base question box is a local keyword search over the loaded files, not a language model.
+
+### Still unanswered
+
+None of these blocks the build, and none of them is a mistake. They are listed
+because a gap you can see on day one is cheaper than the same gap found by a
+story in week six.
+
+- nobody has said what a person should check before this acts
+- the systems it must read from and write to are not settled
+- what it does when it is uncertain is undecided
+- there is no baseline, so nothing can be measured against it later
+- what it would take to let this run on its own is unstated
+- the call being handed over has not been described
+- who actually uses this is unrecorded
+- what starts it, and how often, is unknown
+- no one has said what would make this impressive
+- the one-sentence purpose is not written down
+
+Forward repair, not backfill: if the plan or the repository already answers one of
+these, record it in `.colaberry/enrichment/STORY-000.json` with the file or commit that
+shows it, and the platform files it against the right question on your next push. Do
+not invent an answer; an honest gap is worth more than a plausible one.
+
+---
+
 ## The requirement this satisfies
 
 None of yours, and that is deliberate. The Command Center is the window onto your

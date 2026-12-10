@@ -1473,8 +1473,62 @@
       "agents_by_autonomy": {}
     },
     "understanding": {
-      "entries": [],
-      "unanswered": []
+      "entries": [
+        {
+          "dimension": "constraints",
+          "heading": "What it has to live with",
+          "statement": "Because the plan has no agents, the AI agents tab shows story owners as roles, not as agents, and draws no hand-off arrows. (because Presenting a job title as an AI agent would show something the project has not produced.)",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "constraints",
+          "heading": "What it has to live with",
+          "statement": "Data is as of the last sync; system connection indicators stay grey because nothing in the repo can reach PeopleSoft or MuleSoft.",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "constraints",
+          "heading": "What it has to live with",
+          "statement": "Every ROI input starts empty unless the intake stated it; no rate, volume or duration is pre-filled. (because The intake recorded no volume and no time per item.)",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "constraints",
+          "heading": "What it has to live with",
+          "statement": "The Command Center is a static page that fetches .colaberry/*.json at runtime, with one hash route per tab and per detail view. (because A static page cannot hold a secret, and the files are rewritten on every sync, so nothing from the plan is copied into the code.)",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "constraints",
+          "heading": "What it has to live with",
+          "statement": "The Knowledge base question box is a local keyword search over the loaded files, not a language model.",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "constraints",
+          "heading": "What it has to live with",
+          "statement": "The page must be served over HTTP; opened directly as a file, the browser blocks it from reading the data files.",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "data",
+          "heading": "The data it works on",
+          "statement": "A first data model of 22 entities is proposed, not built, including an idempotency key on payment transactions so a payment cannot be sent to PeopleSoft twice.",
+          "standing": "from_build"
+        }
+      ],
+      "unanswered": [
+        "no one has said what would make this impressive",
+        "nobody has said what a person should check before this acts",
+        "the call being handed over has not been described",
+        "the one-sentence purpose is not written down",
+        "the systems it must read from and write to are not settled",
+        "there is no baseline, so nothing can be measured against it later",
+        "what it does when it is uncertain is undecided",
+        "what it would take to let this run on its own is unstated",
+        "what starts it, and how often, is unknown",
+        "who actually uses this is unrecorded"
+      ]
     },
     "handoffs": [],
     "artifacts": []
