@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "1",
+  "projectId": "a3d6b33a-9379-407a-a863-b67810b228fa",
+  "storyId": "STORY-900",
+  "projectTruthBaseRevision": 0,
+  "observedAt": "2026-12-10T03:40:00Z",
+  "sourceCommitSha": "e107f25517509faae9d6ec74f50af54e15edad47",
+  "factProposals": [
+    {
+      "dimension": "users",
+      "value": "The demo follows one grants coordinator in a district office through one morning: reviews converge on her, she releases a grant for signature, and payments wait for a finance officer before PeopleSoft.",
+      "evidence": "demo/demo-spec.json"
+    },
+    {
+      "dimension": "operating_model",
+      "value": "The system's shape is a pipeline: every document moves from draft through review and signature to execution, and the daily question is which documents are stuck and at which step.",
+      "evidence": "command-center/operating-model.json"
+    }
+  ],
+  "decisions": [
+    {
+      "statement": "STORY-013 (data segregation) and STORY-027 (design system for future enhancements) have no demo screen.",
+      "rationale": "Segregation runs behind every query and shows as the District column; the design-system story is architecture with nothing a person opens.",
+      "evidence": "demo/demo-spec.json"
+    },
+    {
+      "statement": "The Command Center links to the demo and never reads demo/demo-spec.json.",
+      "rationale": "Sample values must not appear as project data.",
+      "evidence": "command-center/app.js"
+    }
+  ],
+  "limitations": [
+    {
+      "statement": "Every row in the demo is fictional sample data; nothing in it was produced by the real system, and the banner says so on every screen.",
+      "evidence": "demo/index.html"
+    },
+    {
+      "statement": "The plan names no agents and no guardrails, so the demo shows system actions as the system and has no guardrail rules to illustrate.",
+      "evidence": ".colaberry/plan.json"
+    }
+  ],
+  "demonstrationEvidence": [
+    { "kind": "file", "ref": "demo/index.html" },
+    { "kind": "file", "ref": "demo/demo-spec.json" },
+    { "kind": "file", "ref": "demo/standalone.html" }
+  ],
+  "measurementEvents": []
+}

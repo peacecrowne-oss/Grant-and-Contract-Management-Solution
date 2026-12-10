@@ -565,16 +565,36 @@
   function loadDataModel() {
     if (dataModel !== undefined || dataModelError) return;
     dataModel = null;
-    CC.fetchWithTimeout(CC.DATA_SOURCE.dataModel).then((d) => { dataModel = d; CC.rerender(); })
+    CC.fetchWithTimeout(CC.DATA_SOURCE.dataModel).then((d) => { dataModel = normalizeModel(d); CC.rerender(); })
       .catch((err) => { console.error(err); dataModelError = err.message; CC.rerender(); });
   }
+  // data-model.json lists tables with typed fields (the format the demo scaffold reads).
+  // Relationships are not typed twice: each ref field IS one, from the table it points at.
+  function normalizeModel(d) {
+    const tables = d.tables || [];
+    const names = tables.map((t) => t.name);
+    const target = (f) => names.find((n) => String(f.note || '').split(/[\s,]/)[0] === n) ||
+      names.filter((n) => f.name.includes(n)).sort((a, b) => b.length - a.length)[0];
+    const entities = tables.map((t, i) => ({
+      name: t.name, col: t.col ?? i % 5, row: t.row ?? Math.floor(i / 5), description: t.purpose || '',
+      fields: (t.fields || []).filter((f) => f.type !== 'id').map((f) => f.name),
+      typed: (t.fields || []).filter((f) => f.type !== 'id'),
+      requirements: t.derived_from || [],
+    }));
+    const relationships = [];
+    tables.forEach((t) => (t.fields || []).filter((f) => f.type === 'ref').forEach((f) => {
+      const to = target(f);
+      if (to) relationships.push({ from: to, to: t.name, cardinality: /null/i.test(f.note || '') ? '0..*' : '1..*', via: f.name });
+    }));
+    return { entities, relationships, external: d.external || [] };
+  }
   function erd(dm) {
-    const bw = 190, fh = 14, gx = 60, gy = 26, padL = 170, top = 10;
+    const bw = 158, fh = 14, gx = 32, gy = 26, padL = 130, top = 10;
     const ents = dm.entities || [];
     const rowsH = {}; ents.forEach((e) => { const h = 24 + Math.min(5, e.fields.length) * fh + 8; rowsH[e.row] = Math.max(rowsH[e.row] || 0, h); });
     const rowY = {}; let acc = top; Object.keys(rowsH).map(Number).sort((a, b) => a - b).forEach((r) => { rowY[r] = acc; acc += rowsH[r] + gy; });
     const maxCol = Math.max(...ents.map((e) => e.col));
-    const W = padL + (maxCol + 1) * (bw + gx) + 170, H = acc;
+    const W = padL + (maxCol + 1) * (bw + gx) + 20, H = acc;
     const box = {}; ents.forEach((e) => { box[e.name] = { x: padL + e.col * (bw + gx), y: rowY[e.row], w: bw, h: 24 + Math.min(5, e.fields.length) * fh + 8 }; });
     let s = '<svg class="diagram-svg erd" style="min-width:' + W + 'px" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Proposed entity-relationship diagram">';
     (dm.relationships || []).forEach((r) => { const a = box[r.from], b = box[r.to]; if (!a || !b) return;
@@ -607,9 +627,10 @@
       let h = crumbs([['#/data-model', 'Data model'], [null, parts[1]]]);
       if (!e) return h + '<p>No entity ' + esc(parts[1]) + ' in the proposed model.</p>';
       h += '<h1>' + esc(e.name) + ' <span class="pill">proposed, not built</span></h1><p>' + esc(e.description || '') + '</p>';
-      h += '<h2>Fields</h2><ul class="plain">' + e.fields.map((f) => '<li><code>' + esc(f) + '</code></li>').join('') + '</ul>';
+      h += '<h2>Fields</h2><div class="table-scroll"><table><thead><tr><th>Field</th><th>Type</th><th>Note</th></tr></thead><tbody>' +
+        (e.typed || e.fields.map((f) => ({ name: f }))).map((f) => '<tr><td><code>' + esc(f.name) + '</code></td><td>' + esc(f.type || '') + '</td><td>' + esc(f.note || '') + '</td></tr>').join('') + '</tbody></table></div>';
       const rel = (dm.relationships || []).filter((r) => r.from === e.name || r.to === e.name);
-      h += '<h2>Relationships</h2><ul class="plain">' + (rel.map((r) => '<li>' + esc(r.from) + ' → ' + esc(r.to) + ' (' + esc(r.cardinality) + ')</li>').join('') || '<li class="muted">none</li>') + '</ul>';
+      h += '<h2>Relationships</h2><ul class="plain">' + (rel.map((r) => '<li>One ' + esc(r.from) + ' has ' + esc(r.cardinality) + ' ' + esc(r.to) + (r.via ? ' (via <code>' + esc(r.via) + '</code>)' : '') + '</li>').join('') || '<li class="muted">none</li>') + '</ul>';
       const ext = (dm.external || []).filter((x) => x.connects_to === e.name);
       if (ext.length) h += '<h2>Crosses the edge</h2><ul class="plain">' + ext.map((x) => '<li>' + esc(x.direction === 'in' ? 'Comes in from ' : 'Goes out to ') + esc(x.name) + '</li>').join('') + '</ul>';
       h += '<h2>Requirements it serves</h2><ul class="plain">' + e.requirements.map((id) => { const r = m.reqById.get(id);

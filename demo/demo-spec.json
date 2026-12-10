@@ -1,0 +1,3718 @@
+{
+  "schema_version": 2,
+  "environment": "demo",
+  "events": [
+    {
+      "trace_id": "trace-d101",
+      "parent_event_id": null,
+      "risk_level": "low",
+      "autonomy_tier": "A0",
+      "evidence_refs": [
+        "at101"
+      ],
+      "policy_refs": [
+        "REQ-019",
+        "REQ-022"
+      ],
+      "approval": {
+        "required": false,
+        "status": "not_required",
+        "assigned_to": null
+      },
+      "side_effects": [
+        "application ap101 submitted"
+      ],
+      "reversible": true,
+      "recovery_ref": null,
+      "environment": "demo",
+      "status": "succeeded",
+      "event_id": "e01",
+      "occurred_at": "2026-12-07T08:15:00.000Z",
+      "work_id": "d101",
+      "actor": {
+        "type": "human",
+        "id": "au107",
+        "label": "Imani Flores",
+        "verified": false
+      },
+      "human_owner_id": "au101",
+      "action": "Submitted the application with the county resolution",
+      "reason_summary": "The county applied for safety improvement funds."
+    },
+    {
+      "trace_id": "trace-d101",
+      "parent_event_id": "e01",
+      "risk_level": "low",
+      "autonomy_tier": "A2",
+      "evidence_refs": [
+        "dv101"
+      ],
+      "policy_refs": [
+        "REQ-015",
+        "REQ-017"
+      ],
+      "approval": {
+        "required": false,
+        "status": "not_required",
+        "assigned_to": null
+      },
+      "side_effects": [
+        "version 2 created"
+      ],
+      "reversible": true,
+      "recovery_ref": "dv101",
+      "environment": "demo",
+      "status": "succeeded",
+      "event_id": "e02",
+      "occurred_at": "2026-12-07T10:15:00.000Z",
+      "work_id": "d101",
+      "actor": {
+        "type": "system",
+        "id": "system",
+        "label": "Grant and contract system (simulated)",
+        "verified": false
+      },
+      "human_owner_id": "au101",
+      "action": "Generated the grant agreement draft, carrying forward applicant, budget and match",
+      "reason_summary": "Application fields map onto the grant template."
+    },
+    {
+      "trace_id": "trace-pt105",
+      "parent_event_id": null,
+      "risk_level": "low",
+      "autonomy_tier": "A0",
+      "evidence_refs": [],
+      "policy_refs": [
+        "REQ-028"
+      ],
+      "approval": {
+        "required": false,
+        "status": "not_required",
+        "assigned_to": null
+      },
+      "side_effects": [],
+      "reversible": true,
+      "recovery_ref": null,
+      "environment": "demo",
+      "status": "succeeded",
+      "event_id": "e13",
+      "occurred_at": "2026-12-09T13:09:00.000Z",
+      "work_id": "pt105",
+      "actor": {
+        "type": "human",
+        "id": "au106",
+        "label": "Marcus Bell",
+        "verified": false
+      },
+      "human_owner_id": "au106",
+      "action": "Submitted a WA-05 progress payment",
+      "reason_summary": "Resubmitted from an old invoice."
+    },
+    {
+      "trace_id": "trace-pt105",
+      "parent_event_id": "e13",
+      "risk_level": "high",
+      "autonomy_tier": "A2",
+      "evidence_refs": [
+        "pt102"
+      ],
+      "policy_refs": [
+        "REQ-064"
+      ],
+      "approval": {
+        "required": false,
+        "status": "not_required",
+        "assigned_to": null
+      },
+      "side_effects": [],
+      "reversible": true,
+      "recovery_ref": "pt102",
+      "environment": "demo",
+      "status": "failed",
+      "event_id": "e14",
+      "occurred_at": "2026-12-09T13:10:00.000Z",
+      "work_id": "pt105",
+      "actor": {
+        "type": "system",
+        "id": "system",
+        "label": "Grant and contract system (simulated)",
+        "verified": false
+      },
+      "human_owner_id": "au103",
+      "action": "Refused the payment: same duplicate-check key as paid payment PS-7731042",
+      "reason_summary": "A second send with the same key would pay twice."
+    },
+    {
+      "trace_id": "trace-d102",
+      "parent_event_id": null,
+      "risk_level": "low",
+      "autonomy_tier": "A2",
+      "evidence_refs": [
+        "sr101"
+      ],
+      "policy_refs": [
+        "REQ-014"
+      ],
+      "approval": {
+        "required": false,
+        "status": "not_required",
+        "assigned_to": null
+      },
+      "side_effects": [
+        "signature request sent"
+      ],
+      "reversible": true,
+      "recovery_ref": null,
+      "environment": "demo",
+      "status": "succeeded",
+      "event_id": "e06",
+      "occurred_at": "2026-12-09T16:00:00.000Z",
+      "work_id": "d102",
+      "actor": {
+        "type": "system",
+        "id": "system",
+        "label": "Grant and contract system (simulated)",
+        "verified": false
+      },
+      "human_owner_id": "au106",
+      "action": "Routed the Loop 12 contract for electronic signature",
+      "reason_summary": "Legal and finance steps were approved."
+    },
+    {
+      "trace_id": "trace-d105",
+      "parent_event_id": null,
+      "risk_level": "low",
+      "autonomy_tier": "A2",
+      "evidence_refs": [],
+      "policy_refs": [
+        "REQ-045"
+      ],
+      "approval": {
+        "required": false,
+        "status": "not_required",
+        "assigned_to": null
+      },
+      "side_effects": [],
+      "reversible": true,
+      "recovery_ref": "e16",
+      "environment": "demo",
+      "status": "reverted",
+      "event_id": "e15",
+      "occurred_at": "2026-12-09T17:00:00.000Z",
+      "work_id": "d105",
+      "actor": {
+        "type": "system",
+        "id": "system",
+        "label": "Grant and contract system (simulated)",
+        "verified": false
+      },
+      "human_owner_id": "au106",
+      "action": "Closed the open review step when the RFP passed its due date",
+      "reason_summary": "Due date passed with the hydrology section missing."
+    },
+    {
+      "trace_id": "trace-d102",
+      "parent_event_id": "e06",
+      "risk_level": "low",
+      "autonomy_tier": "A2",
+      "evidence_refs": [],
+      "policy_refs": [
+        "REQ-032"
+      ],
+      "approval": {
+        "required": false,
+        "status": "not_required",
+        "assigned_to": null
+      },
+      "side_effects": [],
+      "reversible": true,
+      "recovery_ref": "retry queue, next attempt 11:00 AM",
+      "environment": "demo",
+      "status": "failed",
+      "event_id": "e07",
+      "occurred_at": "2026-12-10T07:00:00.000Z",
+      "work_id": "d102",
+      "actor": {
+        "type": "system",
+        "id": "system",
+        "label": "Grant and contract system (simulated)",
+        "verified": false
+      },
+      "human_owner_id": "au106",
+      "action": "Sent a signature reminder email",
+      "reason_summary": "The mail relay timed out; no reminder went out."
+    },
+    {
+      "trace_id": "trace-d105",
+      "parent_event_id": "e15",
+      "risk_level": "low",
+      "autonomy_tier": "A0",
+      "evidence_refs": [],
+      "policy_refs": [
+        "REQ-045"
+      ],
+      "approval": {
+        "required": false,
+        "status": "not_required",
+        "assigned_to": null
+      },
+      "side_effects": [],
+      "reversible": true,
+      "recovery_ref": null,
+      "environment": "demo",
+      "status": "succeeded",
+      "event_id": "e16",
+      "occurred_at": "2026-12-10T07:55:00.000Z",
+      "work_id": "d105",
+      "actor": {
+        "type": "human",
+        "id": "au106",
+        "label": "Marcus Bell",
+        "verified": false
+      },
+      "human_owner_id": "au106",
+      "action": "Reopened the review step; the RFP stays open until the hydrology section arrives",
+      "reason_summary": "Closing it would lose the reviewer comments."
+    },
+    {
+      "trace_id": "trace-d105",
+      "parent_event_id": "e16",
+      "risk_level": "low",
+      "autonomy_tier": "A2",
+      "evidence_refs": [
+        "sd102",
+        "m102"
+      ],
+      "policy_refs": [
+        "REQ-046"
+      ],
+      "approval": {
+        "required": false,
+        "status": "not_required",
+        "assigned_to": null
+      },
+      "side_effects": [
+        "alert sent"
+      ],
+      "reversible": true,
+      "recovery_ref": null,
+      "environment": "demo",
+      "status": "succeeded",
+      "event_id": "e17",
+      "occurred_at": "2026-12-10T08:00:00.000Z",
+      "work_id": "d105",
+      "actor": {
+        "type": "system",
+        "id": "system",
+        "label": "Grant and contract system (simulated)",
+        "verified": false
+      },
+      "human_owner_id": "au106",
+      "action": "Sent a missing-document alert for the hydrology section",
+      "reason_summary": "A required document is past its time frame."
+    },
+    {
+      "trace_id": "trace-pt101",
+      "parent_event_id": null,
+      "risk_level": "low",
+      "autonomy_tier": "A0",
+      "evidence_refs": [
+        "in103"
+      ],
+      "policy_refs": [
+        "REQ-028"
+      ],
+      "approval": {
+        "required": false,
+        "status": "not_required",
+        "assigned_to": null
+      },
+      "side_effects": [],
+      "reversible": true,
+      "recovery_ref": null,
+      "environment": "demo",
+      "status": "succeeded",
+      "event_id": "e10",
+      "occurred_at": "2026-12-10T08:30:00.000Z",
+      "work_id": "pt101",
+      "actor": {
+        "type": "human",
+        "id": "au103",
+        "label": "Priya Nair",
+        "verified": false
+      },
+      "human_owner_id": "au103",
+      "action": "Opened the first Loop 12 progress payment",
+      "reason_summary": "Invoice INV-2026-0451 received."
+    },
+    {
+      "trace_id": "trace-pt101",
+      "parent_event_id": "e10",
+      "risk_level": "low",
+      "autonomy_tier": "A2",
+      "evidence_refs": [],
+      "policy_refs": [
+        "REQ-064"
+      ],
+      "approval": {
+        "required": false,
+        "status": "not_required",
+        "assigned_to": null
+      },
+      "side_effects": [],
+      "reversible": true,
+      "recovery_ref": null,
+      "environment": "demo",
+      "status": "succeeded",
+      "event_id": "e11",
+      "occurred_at": "2026-12-10T08:31:00.000Z",
+      "work_id": "pt101",
+      "actor": {
+        "type": "system",
+        "id": "system",
+        "label": "Grant and contract system (simulated)",
+        "verified": false
+      },
+      "human_owner_id": "au103",
+      "action": "Checked the amount against the agreement value and earlier payments",
+      "reason_summary": "No earlier payment carries this duplicate-check key."
+    },
+    {
+      "trace_id": "trace-pt101",
+      "parent_event_id": "e11",
+      "risk_level": "high",
+      "autonomy_tier": "A1",
+      "evidence_refs": [],
+      "policy_refs": [
+        "REQ-028",
+        "REQ-096"
+      ],
+      "approval": {
+        "required": true,
+        "status": "pending",
+        "assigned_to": "au103"
+      },
+      "side_effects": [],
+      "reversible": false,
+      "recovery_ref": null,
+      "environment": "demo",
+      "status": "queued",
+      "event_id": "e12",
+      "occurred_at": "2026-12-10T08:32:00.000Z",
+      "work_id": "pt101",
+      "actor": {
+        "type": "system",
+        "id": "system",
+        "label": "Grant and contract system (simulated)",
+        "verified": false
+      },
+      "human_owner_id": "au103",
+      "action": "Held the payment for finance approval before PeopleSoft",
+      "reason_summary": "Payments go to PeopleSoft only after a finance officer approves."
+    },
+    {
+      "trace_id": "trace-d101",
+      "parent_event_id": "e02",
+      "risk_level": "low",
+      "autonomy_tier": "A0",
+      "evidence_refs": [
+        "r102",
+        "n101"
+      ],
+      "policy_refs": [
+        "REQ-012"
+      ],
+      "approval": {
+        "required": false,
+        "status": "not_required",
+        "assigned_to": null
+      },
+      "side_effects": [],
+      "reversible": true,
+      "recovery_ref": null,
+      "environment": "demo",
+      "status": "succeeded",
+      "event_id": "e03",
+      "occurred_at": "2026-12-10T09:00:00.000Z",
+      "work_id": "d101",
+      "actor": {
+        "type": "human",
+        "id": "au102",
+        "label": "Daniel Okafor",
+        "verified": false
+      },
+      "human_owner_id": "au102",
+      "action": "Approved the tier 2 compliance review",
+      "reason_summary": "Resolution date matches the application."
+    },
+    {
+      "trace_id": "trace-d102",
+      "parent_event_id": "e06",
+      "risk_level": "low",
+      "autonomy_tier": "A0",
+      "evidence_refs": [
+        "sr101"
+      ],
+      "policy_refs": [
+        "REQ-014"
+      ],
+      "approval": {
+        "required": false,
+        "status": "not_required",
+        "assigned_to": null
+      },
+      "side_effects": [
+        "contract executed"
+      ],
+      "reversible": false,
+      "recovery_ref": null,
+      "environment": "demo",
+      "status": "succeeded",
+      "event_id": "e08",
+      "occurred_at": "2026-12-10T09:15:00.000Z",
+      "work_id": "d102",
+      "actor": {
+        "type": "human",
+        "id": "au108",
+        "label": "Sam Quinn",
+        "verified": false
+      },
+      "human_owner_id": "au106",
+      "action": "Signed the contract electronically",
+      "reason_summary": "Contractor signed without the reminder."
+    },
+    {
+      "trace_id": "trace-d102",
+      "parent_event_id": "e08",
+      "risk_level": "low",
+      "autonomy_tier": "A0",
+      "evidence_refs": [
+        "dv104"
+      ],
+      "policy_refs": [
+        "REQ-043"
+      ],
+      "approval": {
+        "required": false,
+        "status": "not_required",
+        "assigned_to": null
+      },
+      "side_effects": [
+        "version 4 created"
+      ],
+      "reversible": true,
+      "recovery_ref": null,
+      "environment": "demo",
+      "status": "succeeded",
+      "event_id": "e09",
+      "occurred_at": "2026-12-10T09:20:00.000Z",
+      "work_id": "d102",
+      "actor": {
+        "type": "human",
+        "id": "au104",
+        "label": "Tomas Brandt",
+        "verified": false
+      },
+      "human_owner_id": "au104",
+      "action": "Filed the executed copy as version 4",
+      "reason_summary": "Signed copy is the record of the agreement."
+    },
+    {
+      "trace_id": "trace-d101",
+      "parent_event_id": "e02",
+      "risk_level": "low",
+      "autonomy_tier": "A0",
+      "evidence_refs": [
+        "r103",
+        "n102"
+      ],
+      "policy_refs": [
+        "REQ-012"
+      ],
+      "approval": {
+        "required": false,
+        "status": "not_required",
+        "assigned_to": null
+      },
+      "side_effects": [],
+      "reversible": true,
+      "recovery_ref": null,
+      "environment": "demo",
+      "status": "succeeded",
+      "event_id": "e04",
+      "occurred_at": "2026-12-10T09:45:00.000Z",
+      "work_id": "d101",
+      "actor": {
+        "type": "human",
+        "id": "au103",
+        "label": "Priya Nair",
+        "verified": false
+      },
+      "human_owner_id": "au103",
+      "action": "Approved the tier 2 finance review",
+      "reason_summary": "Twenty percent local match confirmed."
+    },
+    {
+      "trace_id": "trace-d101",
+      "parent_event_id": "e04",
+      "risk_level": "medium",
+      "autonomy_tier": "A1",
+      "evidence_refs": [
+        "r102",
+        "r103"
+      ],
+      "policy_refs": [
+        "REQ-011",
+        "REQ-014"
+      ],
+      "approval": {
+        "required": true,
+        "status": "pending",
+        "assigned_to": "au101"
+      },
+      "side_effects": [],
+      "reversible": true,
+      "recovery_ref": null,
+      "environment": "demo",
+      "status": "queued",
+      "event_id": "e05",
+      "occurred_at": "2026-12-10T09:46:00.000Z",
+      "work_id": "d101",
+      "actor": {
+        "type": "system",
+        "id": "system",
+        "label": "Grant and contract system (simulated)",
+        "verified": false
+      },
+      "human_owner_id": "au101",
+      "action": "Held the signature request until a grants coordinator releases it",
+      "reason_summary": "Both tier 2 reviews are approved; the route requires a person to release."
+    },
+    {
+      "trace_id": "trace-d104",
+      "parent_event_id": null,
+      "risk_level": "low",
+      "autonomy_tier": "A0",
+      "evidence_refs": [
+        "t101",
+        "dv106"
+      ],
+      "policy_refs": [
+        "REQ-015"
+      ],
+      "approval": {
+        "required": false,
+        "status": "not_required",
+        "assigned_to": null
+      },
+      "side_effects": [],
+      "reversible": true,
+      "recovery_ref": null,
+      "environment": "demo",
+      "status": "succeeded",
+      "event_id": "e18",
+      "occurred_at": "2026-12-10T10:35:00.000Z",
+      "work_id": "d104",
+      "actor": {
+        "type": "human",
+        "id": "au106",
+        "label": "Marcus Bell",
+        "verified": false
+      },
+      "human_owner_id": "au106",
+      "action": "Saved a working draft of the WA-07 inspection scope",
+      "reason_summary": "Task t101: draft the scope for WA-07 by Dec 12."
+    }
+  ],
+  "source": {
+    "project": "TxDOT Grant and Contract Management Solution",
+    "plan_version": "1",
+    "plan_sha256": "fed7fcff7a590693f5dc8a6d40dcbe5038661fc8a66b9a90be6afec9b0cd8c1d",
+    "generated_at": "2026-12-10T03:00:15.883Z",
+    "seed": "4275567871",
+    "kit_version": "d1db3c54d4c2",
+    "refined": true
+  },
+  "app": {
+    "name": "TxDOT Grant and Contract Management Solution",
+    "descriptor": "A system to streamline the management of grants, contracts, and related documents for TxDOT.",
+    "accent": "#C20E1E",
+    "persona": {
+      "name": "Rosa Vega",
+      "role": "TxDOT user · Grants coordinator, Central District"
+    },
+    "clock": "Thursday, December 10, 10:40 AM",
+    "command_center_href": "../index.html",
+    "operating_model": {
+      "kind": "pipeline",
+      "why": "Every grant, contract and work authorization moves from draft through review and signature to execution, and the question each morning is which documents are stuck and at which step.",
+      "evidence": [
+        {
+          "entity": "document",
+          "field": "status"
+        },
+        {
+          "entity": "document",
+          "field": "document_type"
+        }
+      ]
+    },
+    "log": {
+      "entity": "audit_event",
+      "time": "at",
+      "actor": "actor_id",
+      "kind": "actor_kind",
+      "text": "action"
+    }
+  },
+  "nav": [
+    {
+      "group": "Today",
+      "items": [
+        {
+          "screen": "today",
+          "label": "Today",
+          "icon": "home"
+        },
+        {
+          "screen": "waiting-on-you",
+          "label": "Waiting on you",
+          "icon": "check",
+          "badge": {
+            "entity": "review",
+            "where": {
+              "decision": "pending",
+              "reviewer_id": "au101"
+            },
+            "tone": "strong"
+          }
+        },
+        {
+          "screen": "board",
+          "label": "Where every document is",
+          "icon": "flow"
+        }
+      ]
+    },
+    {
+      "group": "Documents and money",
+      "items": [
+        {
+          "screen": "documents",
+          "label": "Documents",
+          "icon": "doc"
+        },
+        {
+          "screen": "applications",
+          "label": "Applications",
+          "icon": "doc"
+        },
+        {
+          "screen": "signature-requests",
+          "label": "Signatures",
+          "icon": "check"
+        },
+        {
+          "screen": "agreements",
+          "label": "Agreements",
+          "icon": "doc"
+        },
+        {
+          "screen": "payment-transactions",
+          "label": "Payments",
+          "icon": "grid"
+        },
+        {
+          "screen": "tasks",
+          "label": "Tasks",
+          "icon": "list",
+          "badge": {
+            "entity": "task",
+            "where": {
+              "status": "overdue"
+            },
+            "tone": "attention"
+          }
+        }
+      ]
+    },
+    {
+      "group": "Follow-up",
+      "items": [
+        {
+          "screen": "submission-deadlines",
+          "label": "Deadlines",
+          "icon": "calendar"
+        },
+        {
+          "screen": "messages",
+          "label": "Alerts and messages",
+          "icon": "list"
+        },
+        {
+          "screen": "saved-reports",
+          "label": "Reports",
+          "icon": "grid"
+        },
+        {
+          "screen": "activity",
+          "label": "Activity log",
+          "icon": "list"
+        }
+      ]
+    },
+    {
+      "group": "Setup",
+      "items": [
+        {
+          "screen": "workflow-definitions",
+          "label": "Approval routes",
+          "icon": "flow"
+        },
+        {
+          "screen": "roles",
+          "label": "Roles and permissions",
+          "icon": "shield"
+        },
+        {
+          "screen": "app-users",
+          "label": "People",
+          "icon": "people"
+        }
+      ]
+    },
+    {
+      "group": "How this works",
+      "items": [
+        {
+          "screen": "who-does-what",
+          "label": "Who does what",
+          "icon": "people"
+        },
+        {
+          "screen": "rules",
+          "label": "Rules",
+          "icon": "shield"
+        }
+      ]
+    }
+  ],
+  "screens": {
+    "documents": {
+      "type": "list",
+      "title": "Documents",
+      "subtitle": "Search by status. Each document opens with its reviews, versions, notes and attachments.",
+      "entity": "document",
+      "filter": "status",
+      "from": [
+        "STORY-001",
+        "STORY-006",
+        "STORY-008",
+        "STORY-014",
+        "STORY-016"
+      ]
+    },
+    "saved-reports": {
+      "type": "list",
+      "title": "Reports",
+      "subtitle": "Saved queries, each exportable.",
+      "entity": "saved_report",
+      "filter": "export_format",
+      "from": [
+        "STORY-010",
+        "STORY-026"
+      ]
+    },
+    "payment-transactions": {
+      "type": "list",
+      "title": "Payments",
+      "subtitle": "Payments, reimbursements and refunds. A second request with the same duplicate-check key is refused before it reaches PeopleSoft.",
+      "entity": "payment_transaction",
+      "filter": "status",
+      "from": [
+        "STORY-012",
+        "STORY-018",
+        "STORY-024"
+      ]
+    },
+    "workflow-definitions": {
+      "type": "list",
+      "title": "Approval routes",
+      "subtitle": "One route per document type. Each route lists its steps, which tiers run at the same time, and which statuses external partners can see.",
+      "entity": "workflow_definition",
+      "filter": "document_type",
+      "from": [
+        "STORY-002",
+        "STORY-020"
+      ]
+    },
+    "tasks": {
+      "type": "list",
+      "title": "Tasks",
+      "subtitle": "Document-building and review work assigned to people.",
+      "entity": "task",
+      "filter": "status",
+      "from": [
+        "STORY-004"
+      ]
+    },
+    "signature-requests": {
+      "type": "list",
+      "title": "Signatures",
+      "subtitle": "Documents out for electronic signature.",
+      "entity": "signature_request",
+      "filter": "status",
+      "from": [
+        "STORY-005"
+      ]
+    },
+    "agreements": {
+      "type": "list",
+      "title": "Agreements",
+      "subtitle": "Executed grants, contracts and work authorizations. Amendments are on each agreement.",
+      "entity": "agreement",
+      "filter": "status",
+      "from": [
+        "STORY-017"
+      ]
+    },
+    "applications": {
+      "type": "list",
+      "title": "Applications",
+      "subtitle": "Project applications, with their budget summary. A saved application can be picked up and submitted later.",
+      "entity": "application",
+      "filter": "status",
+      "from": [
+        "STORY-007",
+        "STORY-015"
+      ]
+    },
+    "submission-deadlines": {
+      "type": "list",
+      "title": "Deadlines",
+      "subtitle": "Time frames staff set for required documents. A missed one sends an alert.",
+      "entity": "submission_deadline",
+      "filter": "document_type",
+      "from": [
+        "STORY-022",
+        "STORY-023"
+      ]
+    },
+    "app-users": {
+      "type": "list",
+      "title": "People",
+      "subtitle": "Everyone in this sample is fictional.",
+      "entity": "app_user",
+      "filter": "role_id",
+      "from": [
+        "STORY-019"
+      ]
+    },
+    "roles": {
+      "type": "list",
+      "title": "Roles and permissions",
+      "subtitle": "Each role opens with its field-level permissions.",
+      "entity": "role",
+      "from": [
+        "STORY-019",
+        "STORY-028"
+      ]
+    },
+    "messages": {
+      "type": "list",
+      "title": "Alerts and messages",
+      "subtitle": "Notifications, alerts for missing documents, and mass emails.",
+      "entity": "message",
+      "filter": "kind",
+      "from": [
+        "STORY-009",
+        "STORY-023"
+      ]
+    },
+    "activity": {
+      "type": "feed",
+      "title": "Activity log",
+      "subtitle": "Every change, who made it, and why where a reason was given.",
+      "entity": "audit_event",
+      "time": "at",
+      "actor": "actor_id",
+      "kind": "actor_kind",
+      "text": "action",
+      "from": [
+        "STORY-021"
+      ]
+    },
+    "who-does-what": {
+      "type": "roster",
+      "title": "Who does what",
+      "subtitle": "The plan has no AI agents scoped yet, so this shows the people who own each kind of decision. The agent team is not scoped."
+    },
+    "rules": {
+      "type": "rules",
+      "title": "Rules and connections",
+      "subtitle": "The plan has no SAFE requirement, so there are no guardrails to show yet. Connections are simulated."
+    },
+    "today": {
+      "type": "home",
+      "title": "Good morning, Rosa",
+      "subtitle": "Thursday, December 10. One grant is waiting on you, one RFP is past due, and a payment is waiting for finance.",
+      "blocks": [
+        {
+          "type": "counts",
+          "items": [
+            {
+              "label": "Waiting on you",
+              "hint": "reviews where you approve next",
+              "entity": "review",
+              "where": {
+                "decision": "pending",
+                "reviewer_id": "au101"
+              },
+              "to": "waiting-on-you",
+              "tone": "strong"
+            },
+            {
+              "label": "Documents in review",
+              "entity": "document",
+              "where": {
+                "status": "in_review"
+              },
+              "to": "board"
+            },
+            {
+              "label": "Out for signature",
+              "entity": "signature_request",
+              "where": {
+                "status": "sent"
+              },
+              "to": "signature-requests"
+            },
+            {
+              "label": "Overdue tasks",
+              "entity": "task",
+              "where": {
+                "status": "overdue"
+              },
+              "to": "tasks",
+              "tone": "attention"
+            },
+            {
+              "label": "Payments waiting for finance",
+              "entity": "payment_transaction",
+              "where": {
+                "status": "pending"
+              },
+              "to": "payment-transactions"
+            }
+          ]
+        },
+        {
+          "type": "queue",
+          "queue": "waiting-on-you",
+          "limit": 3
+        },
+        {
+          "type": "list",
+          "title": "Your documents",
+          "entity": "document",
+          "where": {
+            "owner_id": "au101"
+          },
+          "columns": [
+            "document_type",
+            "status",
+            "due_at"
+          ],
+          "limit": 5,
+          "more": "documents"
+        },
+        {
+          "type": "feed",
+          "title": "What happened this morning",
+          "feed": "activity",
+          "limit": 6
+        }
+      ],
+      "from": [
+        "STORY-011"
+      ]
+    },
+    "board": {
+      "type": "board",
+      "title": "Where every document is",
+      "subtitle": "Grants, contracts, RFPs and work authorizations, by the step they are on. Open one to see its reviews, versions, notes and attachments.",
+      "entity": "document",
+      "stages": "status",
+      "facts": [
+        "document_type",
+        "org_segment_id",
+        "due_at"
+      ],
+      "card_title": "{title}",
+      "from": [
+        "STORY-001",
+        "STORY-002",
+        "STORY-025"
+      ]
+    },
+    "waiting-on-you": {
+      "type": "queue",
+      "title": "Waiting on you",
+      "subtitle": "Reviews where you are the next approver.",
+      "entity": "review",
+      "pending": {
+        "decision": "pending",
+        "reviewer_id": "au101"
+      },
+      "card_title": "{document_id}",
+      "summary": "Both tier 2 reviews are approved. Releasing sends it to the applicant for signature.",
+      "facts": [
+        "workflow_step_id",
+        "requested_at"
+      ],
+      "actions": [
+        {
+          "label": "Release for signature",
+          "tone": "primary",
+          "when": {
+            "decision": "pending"
+          },
+          "set": {
+            "decision": "approved",
+            "decided_at": "Dec 10, 10:40 AM"
+          },
+          "also": [
+            {
+              "entity": "document",
+              "where": {
+                "id": "{document_id}"
+              },
+              "set": {
+                "status": "awaiting_signature"
+              }
+            },
+            {
+              "entity": "signature_request",
+              "where": {
+                "document_id": "{document_id}",
+                "status": "queued"
+              },
+              "set": {
+                "status": "sent",
+                "sent_at": "Dec 10, 10:40 AM"
+              }
+            }
+          ],
+          "log": "Released {document_id} for signature.",
+          "toast": "Released. The applicant has been sent the agreement to sign."
+        },
+        {
+          "label": "Return to author",
+          "when": {
+            "decision": "pending"
+          },
+          "set": {
+            "decision": "returned",
+            "decided_at": "Dec 10, 10:40 AM"
+          },
+          "also": [
+            {
+              "entity": "document",
+              "where": {
+                "id": "{document_id}"
+              },
+              "set": {
+                "status": "draft"
+              }
+            }
+          ],
+          "log": "Returned {document_id} to its author.",
+          "toast": "Returned to the author with your note."
+        }
+      ],
+      "rule": "A grant goes out for signature only after every tier 2 review is approved and a grants coordinator releases it (REQ-011, REQ-012).",
+      "columns": [
+        "document_id",
+        "decision",
+        "decided_at"
+      ],
+      "from": [
+        "STORY-003",
+        "STORY-005"
+      ]
+    }
+  },
+  "entities": {
+    "document": {
+      "label": "Document",
+      "plural": "Documents",
+      "table": "document",
+      "title": "title",
+      "status": "status",
+      "columns": [
+        "document_type",
+        "status",
+        "org_segment_id",
+        "owner_id",
+        "due_at"
+      ],
+      "fields": [
+        {
+          "key": "title",
+          "label": "Title",
+          "type": "text"
+        },
+        {
+          "key": "document_type",
+          "label": "Document type",
+          "type": "enum",
+          "values": [
+            "grant",
+            "rfq",
+            "rfp",
+            "contract",
+            "work_authorization",
+            "compliance"
+          ],
+          "tones": {},
+          "labels": {
+            "grant": "Grant",
+            "rfq": "RFQ",
+            "rfp": "RFP",
+            "contract": "Contract",
+            "work_authorization": "Work authorization",
+            "compliance": "Compliance"
+          }
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "enum",
+          "values": [
+            "draft",
+            "in_review",
+            "awaiting_signature",
+            "executed",
+            "closed",
+            "rejected"
+          ],
+          "tones": {
+            "executed": "ok",
+            "closed": "ok",
+            "rejected": "attention"
+          },
+          "labels": {
+            "draft": "Draft",
+            "in_review": "In review",
+            "awaiting_signature": "Out for signature",
+            "executed": "Executed",
+            "closed": "Closed",
+            "rejected": "Rejected"
+          }
+        },
+        {
+          "key": "workflow_definition_id",
+          "label": "Approval route",
+          "type": "ref",
+          "ref": "workflow_definition",
+          "nullable": false
+        },
+        {
+          "key": "org_segment_id",
+          "label": "District",
+          "type": "ref",
+          "ref": "org_segment",
+          "nullable": false
+        },
+        {
+          "key": "owner_id",
+          "label": "Owner",
+          "type": "ref",
+          "ref": "app_user",
+          "nullable": false
+        },
+        {
+          "key": "opened_at",
+          "label": "Opened",
+          "type": "datetime"
+        },
+        {
+          "key": "due_at",
+          "label": "Due",
+          "type": "datetime"
+        }
+      ],
+      "rows": [
+        {
+          "id": "d101",
+          "title": "Pine Hollow County safety improvement grant",
+          "document_type": "grant",
+          "status": "in_review",
+          "workflow_definition_id": "wd101",
+          "org_segment_id": "os102",
+          "owner_id": "au101",
+          "opened_at": "Dec 7, 9:00 AM",
+          "due_at": "Dec 11, 5:00 PM"
+        },
+        {
+          "id": "d102",
+          "title": "Redmesa Loop 12 resurfacing contract",
+          "document_type": "contract",
+          "status": "executed",
+          "workflow_definition_id": "wd102",
+          "org_segment_id": "os101",
+          "owner_id": "au106",
+          "opened_at": "Dec 7, 10:00 AM",
+          "due_at": "Dec 10, 5:00 PM"
+        },
+        {
+          "id": "d103",
+          "title": "Bluebonnet Transit bus shelter grant",
+          "document_type": "grant",
+          "status": "awaiting_signature",
+          "workflow_definition_id": "wd101",
+          "org_segment_id": "os102",
+          "owner_id": "au101",
+          "opened_at": "Dec 7, 11:30 AM",
+          "due_at": "Dec 11, 12:00 PM"
+        },
+        {
+          "id": "d104",
+          "title": "WA-07 bridge inspection work authorization",
+          "document_type": "work_authorization",
+          "status": "draft",
+          "workflow_definition_id": "wd103",
+          "org_segment_id": "os103",
+          "owner_id": "au101",
+          "opened_at": "Dec 9, 2:30 PM",
+          "due_at": "Dec 12, 5:00 PM"
+        },
+        {
+          "id": "d105",
+          "title": "Coastal drainage improvements RFP",
+          "document_type": "rfp",
+          "status": "in_review",
+          "workflow_definition_id": "wd104",
+          "org_segment_id": "os103",
+          "owner_id": "au106",
+          "opened_at": "Dec 7, 8:00 AM",
+          "due_at": "Dec 9, 5:00 PM"
+        },
+        {
+          "id": "d106",
+          "title": "Ridgeline bridge rehabilitation contract",
+          "document_type": "contract",
+          "status": "in_review",
+          "workflow_definition_id": "wd102",
+          "org_segment_id": "os101",
+          "owner_id": "au106",
+          "opened_at": "Dec 8, 1:00 PM",
+          "due_at": "Dec 12, 5:00 PM"
+        },
+        {
+          "id": "d107",
+          "title": "FY27 DBE compliance filing",
+          "document_type": "compliance",
+          "status": "draft",
+          "workflow_definition_id": "wd105",
+          "org_segment_id": "os102",
+          "owner_id": "au102",
+          "opened_at": "Dec 8, 9:00 AM",
+          "due_at": "Dec 12, 5:00 PM"
+        },
+        {
+          "id": "d108",
+          "title": "Old Town sidewalk grant closeout",
+          "document_type": "grant",
+          "status": "closed",
+          "workflow_definition_id": "wd101",
+          "org_segment_id": "os102",
+          "owner_id": "au101",
+          "opened_at": "Dec 7, 9:00 AM",
+          "due_at": "Dec 9, 5:00 PM"
+        },
+        {
+          "id": "d109",
+          "title": "Lakeview signal timing RFQ",
+          "document_type": "rfq",
+          "status": "rejected",
+          "workflow_definition_id": "wd106",
+          "org_segment_id": "os101",
+          "owner_id": "au106",
+          "opened_at": "Dec 7, 9:00 AM",
+          "due_at": "Dec 8, 5:00 PM"
+        },
+        {
+          "id": "d110",
+          "title": "WA-05 Riverside culvert repair work authorization",
+          "document_type": "work_authorization",
+          "status": "executed",
+          "workflow_definition_id": "wd103",
+          "org_segment_id": "os103",
+          "owner_id": "au106",
+          "opened_at": "Dec 7, 9:00 AM",
+          "due_at": "Dec 8, 12:00 PM"
+        },
+        {
+          "id": "d111",
+          "title": "Redmesa bike lane grant application",
+          "document_type": "grant",
+          "status": "draft",
+          "workflow_definition_id": "wd101",
+          "org_segment_id": "os101",
+          "owner_id": "au106",
+          "opened_at": "Dec 8, 3:00 PM",
+          "due_at": "Dec 12, 5:00 PM"
+        }
+      ],
+      "derived_from": [
+        "REQ-009",
+        "REQ-010",
+        "REQ-011",
+        "REQ-045"
+      ],
+      "window": {
+        "from": "opened_at",
+        "to": "due_at",
+        "label": "due at"
+      }
+    },
+    "document_version": {
+      "label": "Version",
+      "plural": "Versions",
+      "table": "document_version",
+      "title": "{document_id} · v{version_no}",
+      "columns": [
+        "change_summary",
+        "created_by",
+        "created_at"
+      ],
+      "fields": [
+        {
+          "key": "document_id",
+          "label": "Document",
+          "type": "ref",
+          "ref": "document",
+          "nullable": false
+        },
+        {
+          "key": "version_no",
+          "label": "Version no",
+          "type": "number"
+        },
+        {
+          "key": "change_summary",
+          "label": "Change summary",
+          "type": "text"
+        },
+        {
+          "key": "created_by",
+          "label": "Created by",
+          "type": "ref",
+          "ref": "app_user",
+          "nullable": false
+        },
+        {
+          "key": "created_at",
+          "label": "Created at",
+          "type": "datetime"
+        }
+      ],
+      "rows": [
+        {
+          "id": "dv101",
+          "document_id": "d101",
+          "version_no": 2,
+          "change_summary": "Generated grant agreement draft from the application; applicant, budget and match carried forward.",
+          "created_by": "au101",
+          "created_at": "Dec 7, 10:15 AM"
+        },
+        {
+          "id": "dv102",
+          "document_id": "d101",
+          "version_no": 3,
+          "change_summary": "Budget summary updated after the county revised its match.",
+          "created_by": "au101",
+          "created_at": "Dec 9, 4:10 PM"
+        },
+        {
+          "id": "dv103",
+          "document_id": "d103",
+          "version_no": 2,
+          "change_summary": "Generated agreement from the approved application; editable scope section rewritten.",
+          "created_by": "au101",
+          "created_at": "Dec 8, 2:00 PM"
+        },
+        {
+          "id": "dv104",
+          "document_id": "d102",
+          "version_no": 4,
+          "change_summary": "Final executed copy filed after signature.",
+          "created_by": "au104",
+          "created_at": "Dec 10, 9:20 AM"
+        },
+        {
+          "id": "dv105",
+          "document_id": "d106",
+          "version_no": 1,
+          "change_summary": "Contract generated from the RFP award.",
+          "created_by": "au106",
+          "created_at": "Dec 8, 1:00 PM"
+        },
+        {
+          "id": "dv106",
+          "document_id": "d104",
+          "version_no": 1,
+          "change_summary": "Draft generated from the work authorization template.",
+          "created_by": "au101",
+          "created_at": "Dec 9, 2:30 PM"
+        }
+      ],
+      "derived_from": [
+        "REQ-043",
+        "REQ-015",
+        "REQ-017"
+      ]
+    },
+    "attachment": {
+      "label": "Attachment",
+      "plural": "Attachments",
+      "table": "attachment",
+      "title": "file_name",
+      "status": "file_type",
+      "columns": [
+        "document_id",
+        "file_type",
+        "uploaded_by",
+        "uploaded_at"
+      ],
+      "fields": [
+        {
+          "key": "document_id",
+          "label": "Document",
+          "type": "ref",
+          "ref": "document",
+          "nullable": false
+        },
+        {
+          "key": "file_name",
+          "label": "File name",
+          "type": "text"
+        },
+        {
+          "key": "file_type",
+          "label": "File type",
+          "type": "enum",
+          "values": [
+            "pdf",
+            "docx",
+            "xlsx",
+            "image"
+          ],
+          "tones": {},
+          "labels": {
+            "pdf": "PDF",
+            "docx": "Word",
+            "xlsx": "Excel",
+            "image": "Image"
+          }
+        },
+        {
+          "key": "uploaded_by",
+          "label": "Uploaded by",
+          "type": "ref",
+          "ref": "app_user",
+          "nullable": false
+        },
+        {
+          "key": "uploaded_at",
+          "label": "Uploaded at",
+          "type": "datetime"
+        }
+      ],
+      "rows": [
+        {
+          "id": "at101",
+          "document_id": "d101",
+          "file_name": "County resolution 2026-114.pdf",
+          "file_type": "pdf",
+          "uploaded_by": "au107",
+          "uploaded_at": "Dec 7, 8:20 AM"
+        },
+        {
+          "id": "at102",
+          "document_id": "d101",
+          "file_name": "Budget detail, revised.xlsx",
+          "file_type": "xlsx",
+          "uploaded_by": "au107",
+          "uploaded_at": "Dec 9, 3:55 PM"
+        },
+        {
+          "id": "at103",
+          "document_id": "d103",
+          "file_name": "Shelter site plans.pdf",
+          "file_type": "pdf",
+          "uploaded_by": "au101",
+          "uploaded_at": "Dec 7, 11:40 AM"
+        },
+        {
+          "id": "at104",
+          "document_id": "d106",
+          "file_name": "Load rating report.pdf",
+          "file_type": "pdf",
+          "uploaded_by": "au106",
+          "uploaded_at": "Dec 8, 1:10 PM"
+        },
+        {
+          "id": "at105",
+          "document_id": "d102",
+          "file_name": "Insurance certificate.pdf",
+          "file_type": "pdf",
+          "uploaded_by": "au108",
+          "uploaded_at": "Dec 7, 10:05 AM"
+        },
+        {
+          "id": "at106",
+          "document_id": "d105",
+          "file_name": "Drainage study, draft.docx",
+          "file_type": "docx",
+          "uploaded_by": "au106",
+          "uploaded_at": "Dec 7, 8:30 AM"
+        }
+      ],
+      "derived_from": [
+        "REQ-022",
+        "REQ-023"
+      ]
+    },
+    "note": {
+      "label": "Note",
+      "plural": "Notes",
+      "table": "note",
+      "title": "{author_id} · {created_at}",
+      "columns": [
+        "document_id",
+        "body"
+      ],
+      "fields": [
+        {
+          "key": "document_id",
+          "label": "Document",
+          "type": "ref",
+          "ref": "document",
+          "nullable": false
+        },
+        {
+          "key": "author_id",
+          "label": "Author",
+          "type": "ref",
+          "ref": "app_user",
+          "nullable": false
+        },
+        {
+          "key": "body",
+          "label": "Body",
+          "type": "text"
+        },
+        {
+          "key": "created_at",
+          "label": "Created at",
+          "type": "datetime"
+        }
+      ],
+      "rows": [
+        {
+          "id": "n101",
+          "document_id": "d101",
+          "author_id": "au102",
+          "body": "Resolution date matches the application. Compliance side is clear.",
+          "created_at": "Dec 10, 8:55 AM"
+        },
+        {
+          "id": "n102",
+          "document_id": "d101",
+          "author_id": "au103",
+          "body": "Twenty percent local match confirmed in the revised budget detail.",
+          "created_at": "Dec 10, 9:40 AM"
+        },
+        {
+          "id": "n103",
+          "document_id": "d105",
+          "author_id": "au106",
+          "body": "Still waiting on the hydrology section from the district engineer; we are past the internal due date.",
+          "created_at": "Dec 10, 8:10 AM"
+        },
+        {
+          "id": "n104",
+          "document_id": "d106",
+          "author_id": "au104",
+          "body": "Indemnity clause is still with me. Expect comments by Friday.",
+          "created_at": "Dec 9, 3:00 PM"
+        },
+        {
+          "id": "n105",
+          "document_id": "d103",
+          "author_id": "au101",
+          "body": "Sent to the transit authority for signature. Their board meets Friday morning.",
+          "created_at": "Dec 9, 11:05 AM"
+        }
+      ],
+      "derived_from": [
+        "REQ-024"
+      ]
+    },
+    "workflow_definition": {
+      "label": "Approval route",
+      "plural": "Approval routes",
+      "table": "workflow_definition",
+      "title": "name",
+      "status": "document_type",
+      "columns": [
+        "document_type",
+        "is_active"
+      ],
+      "fields": [
+        {
+          "key": "name",
+          "label": "Name",
+          "type": "text"
+        },
+        {
+          "key": "document_type",
+          "label": "Document type",
+          "type": "enum",
+          "values": [
+            "grant",
+            "rfq",
+            "rfp",
+            "contract",
+            "work_authorization",
+            "compliance"
+          ],
+          "tones": {},
+          "labels": {
+            "grant": "Grant",
+            "rfq": "RFQ",
+            "rfp": "RFP",
+            "contract": "Contract",
+            "work_authorization": "Work authorization",
+            "compliance": "Compliance"
+          }
+        },
+        {
+          "key": "is_active",
+          "label": "Is active",
+          "type": "bool"
+        }
+      ],
+      "rows": [
+        {
+          "id": "wd101",
+          "name": "Grant approval route",
+          "document_type": "grant",
+          "is_active": true
+        },
+        {
+          "id": "wd102",
+          "name": "Contract execution route",
+          "document_type": "contract",
+          "is_active": true
+        },
+        {
+          "id": "wd103",
+          "name": "Work authorization route",
+          "document_type": "work_authorization",
+          "is_active": true
+        },
+        {
+          "id": "wd104",
+          "name": "RFP release route",
+          "document_type": "rfp",
+          "is_active": true
+        },
+        {
+          "id": "wd105",
+          "name": "Compliance filing route",
+          "document_type": "compliance",
+          "is_active": true
+        },
+        {
+          "id": "wd106",
+          "name": "RFQ route",
+          "document_type": "rfq",
+          "is_active": true
+        }
+      ],
+      "derived_from": [
+        "REQ-011"
+      ]
+    },
+    "workflow_step": {
+      "label": "Route step",
+      "plural": "Route steps",
+      "table": "workflow_step",
+      "title": "{workflow_definition_id} · step {step_order}",
+      "columns": [
+        "tier",
+        "approver_role_id",
+        "visible_to_external"
+      ],
+      "fields": [
+        {
+          "key": "workflow_definition_id",
+          "label": "Workflow definition",
+          "type": "ref",
+          "ref": "workflow_definition",
+          "nullable": false
+        },
+        {
+          "key": "step_order",
+          "label": "Step order",
+          "type": "number"
+        },
+        {
+          "key": "tier",
+          "label": "Tier",
+          "type": "number"
+        },
+        {
+          "key": "approver_role_id",
+          "label": "Approver role",
+          "type": "ref",
+          "ref": "role",
+          "nullable": false
+        },
+        {
+          "key": "visible_to_external",
+          "label": "External partners see this status",
+          "type": "bool"
+        }
+      ],
+      "rows": [
+        {
+          "id": "ws101",
+          "workflow_definition_id": "wd101",
+          "step_order": 1,
+          "tier": 1,
+          "approver_role_id": "ro101",
+          "visible_to_external": true
+        },
+        {
+          "id": "ws102",
+          "workflow_definition_id": "wd101",
+          "step_order": 2,
+          "tier": 2,
+          "approver_role_id": "ro102",
+          "visible_to_external": false
+        },
+        {
+          "id": "ws103",
+          "workflow_definition_id": "wd101",
+          "step_order": 3,
+          "tier": 2,
+          "approver_role_id": "ro103",
+          "visible_to_external": false
+        },
+        {
+          "id": "ws104",
+          "workflow_definition_id": "wd101",
+          "step_order": 4,
+          "tier": 3,
+          "approver_role_id": "ro101",
+          "visible_to_external": true
+        },
+        {
+          "id": "ws105",
+          "workflow_definition_id": "wd102",
+          "step_order": 1,
+          "tier": 1,
+          "approver_role_id": "ro104",
+          "visible_to_external": false
+        },
+        {
+          "id": "ws106",
+          "workflow_definition_id": "wd102",
+          "step_order": 2,
+          "tier": 2,
+          "approver_role_id": "ro103",
+          "visible_to_external": false
+        },
+        {
+          "id": "ws107",
+          "workflow_definition_id": "wd104",
+          "step_order": 1,
+          "tier": 1,
+          "approver_role_id": "ro101",
+          "visible_to_external": false
+        },
+        {
+          "id": "ws108",
+          "workflow_definition_id": "wd103",
+          "step_order": 1,
+          "tier": 1,
+          "approver_role_id": "ro101",
+          "visible_to_external": true
+        }
+      ],
+      "derived_from": [
+        "REQ-011",
+        "REQ-012",
+        "REQ-038"
+      ]
+    },
+    "review": {
+      "label": "Review",
+      "plural": "Reviews",
+      "table": "review",
+      "title": "{document_id} · {workflow_step_id}",
+      "status": "decision",
+      "columns": [
+        "reviewer_id",
+        "decision",
+        "requested_at",
+        "decided_at"
+      ],
+      "fields": [
+        {
+          "key": "document_id",
+          "label": "Document",
+          "type": "ref",
+          "ref": "document",
+          "nullable": false
+        },
+        {
+          "key": "workflow_step_id",
+          "label": "Workflow step",
+          "type": "ref",
+          "ref": "workflow_step",
+          "nullable": false
+        },
+        {
+          "key": "reviewer_id",
+          "label": "Reviewer",
+          "type": "ref",
+          "ref": "app_user",
+          "nullable": false
+        },
+        {
+          "key": "decision",
+          "label": "Decision",
+          "type": "enum",
+          "values": [
+            "pending",
+            "approved",
+            "returned",
+            "rejected"
+          ],
+          "tones": {
+            "pending": "strong",
+            "approved": "ok",
+            "returned": "attention",
+            "rejected": "attention"
+          },
+          "labels": {
+            "pending": "Waiting",
+            "approved": "Approved",
+            "returned": "Returned",
+            "rejected": "Rejected"
+          }
+        },
+        {
+          "key": "requested_at",
+          "label": "Requested at",
+          "type": "datetime"
+        },
+        {
+          "key": "decided_at",
+          "label": "Decided at",
+          "type": "datetime"
+        }
+      ],
+      "rows": [
+        {
+          "id": "r101",
+          "document_id": "d101",
+          "workflow_step_id": "ws101",
+          "reviewer_id": "au101",
+          "decision": "approved",
+          "requested_at": "Dec 7, 10:20 AM",
+          "decided_at": "Dec 7, 3:00 PM"
+        },
+        {
+          "id": "r102",
+          "document_id": "d101",
+          "workflow_step_id": "ws102",
+          "reviewer_id": "au102",
+          "decision": "approved",
+          "requested_at": "Dec 9, 4:15 PM",
+          "decided_at": "Dec 10, 9:00 AM"
+        },
+        {
+          "id": "r103",
+          "document_id": "d101",
+          "workflow_step_id": "ws103",
+          "reviewer_id": "au103",
+          "decision": "approved",
+          "requested_at": "Dec 9, 4:15 PM",
+          "decided_at": "Dec 10, 9:45 AM"
+        },
+        {
+          "id": "r104",
+          "document_id": "d101",
+          "workflow_step_id": "ws104",
+          "reviewer_id": "au101",
+          "decision": "pending",
+          "requested_at": "Dec 10, 9:46 AM",
+          "decided_at": null
+        },
+        {
+          "id": "r105",
+          "document_id": "d106",
+          "workflow_step_id": "ws105",
+          "reviewer_id": "au104",
+          "decision": "pending",
+          "requested_at": "Dec 8, 1:30 PM",
+          "decided_at": null
+        },
+        {
+          "id": "r106",
+          "document_id": "d105",
+          "workflow_step_id": "ws107",
+          "reviewer_id": "au106",
+          "decision": "returned",
+          "requested_at": "Dec 7, 9:00 AM",
+          "decided_at": "Dec 8, 2:00 PM"
+        }
+      ],
+      "derived_from": [
+        "REQ-012"
+      ]
+    },
+    "task": {
+      "label": "Task",
+      "plural": "Tasks",
+      "table": "task",
+      "title": "summary",
+      "status": "status",
+      "columns": [
+        "document_id",
+        "assigned_to",
+        "status",
+        "due_on"
+      ],
+      "fields": [
+        {
+          "key": "document_id",
+          "label": "Document",
+          "type": "ref",
+          "ref": "document",
+          "nullable": false
+        },
+        {
+          "key": "summary",
+          "label": "Summary",
+          "type": "text"
+        },
+        {
+          "key": "assigned_to",
+          "label": "Assigned to",
+          "type": "ref",
+          "ref": "app_user",
+          "nullable": false
+        },
+        {
+          "key": "assigned_by",
+          "label": "Assigned by",
+          "type": "ref",
+          "ref": "app_user",
+          "nullable": false
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "enum",
+          "values": [
+            "open",
+            "in_progress",
+            "done",
+            "overdue"
+          ],
+          "tones": {
+            "done": "ok",
+            "overdue": "attention"
+          },
+          "labels": {
+            "open": "Open",
+            "in_progress": "In progress",
+            "done": "Done",
+            "overdue": "Overdue"
+          }
+        },
+        {
+          "key": "due_on",
+          "label": "Due on",
+          "type": "date"
+        }
+      ],
+      "rows": [
+        {
+          "id": "t101",
+          "document_id": "d104",
+          "summary": "Draft the scope for WA-07",
+          "assigned_to": "au106",
+          "assigned_by": "au101",
+          "status": "in_progress",
+          "due_on": "Dec 12"
+        },
+        {
+          "id": "t102",
+          "document_id": "d105",
+          "summary": "Get the hydrology section from the district engineer",
+          "assigned_to": "au106",
+          "assigned_by": "au101",
+          "status": "overdue",
+          "due_on": "Dec 9"
+        },
+        {
+          "id": "t103",
+          "document_id": "d101",
+          "summary": "Confirm the local match in the revised budget",
+          "assigned_to": "au103",
+          "assigned_by": "au101",
+          "status": "done",
+          "due_on": "Dec 10"
+        },
+        {
+          "id": "t104",
+          "document_id": "d106",
+          "summary": "Legal review of the indemnity clause",
+          "assigned_to": "au104",
+          "assigned_by": "au106",
+          "status": "open",
+          "due_on": "Dec 11"
+        },
+        {
+          "id": "t105",
+          "document_id": "d107",
+          "summary": "Collect DBE commitment forms from primes",
+          "assigned_to": "au102",
+          "assigned_by": "au101",
+          "status": "open",
+          "due_on": "Dec 18"
+        },
+        {
+          "id": "t106",
+          "document_id": "d103",
+          "summary": "Follow up on the transit authority signature",
+          "assigned_to": "au101",
+          "assigned_by": "au101",
+          "status": "open",
+          "due_on": "Dec 11"
+        }
+      ],
+      "derived_from": [
+        "REQ-013"
+      ]
+    },
+    "signature_request": {
+      "label": "Signature",
+      "plural": "Signatures",
+      "table": "signature_request",
+      "title": "{document_id} · {signer_id}",
+      "status": "status",
+      "columns": [
+        "status",
+        "sent_at",
+        "signed_at"
+      ],
+      "fields": [
+        {
+          "key": "document_id",
+          "label": "Document",
+          "type": "ref",
+          "ref": "document",
+          "nullable": false
+        },
+        {
+          "key": "signer_id",
+          "label": "Signer",
+          "type": "ref",
+          "ref": "app_user",
+          "nullable": false
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "enum",
+          "values": [
+            "queued",
+            "sent",
+            "signed",
+            "declined",
+            "expired"
+          ],
+          "tones": {
+            "signed": "ok",
+            "declined": "attention",
+            "expired": "attention"
+          },
+          "labels": {
+            "queued": "Held for release",
+            "sent": "Sent",
+            "signed": "Signed",
+            "declined": "Declined",
+            "expired": "Expired"
+          }
+        },
+        {
+          "key": "sent_at",
+          "label": "Sent at",
+          "type": "datetime"
+        },
+        {
+          "key": "signed_at",
+          "label": "Signed at",
+          "type": "datetime"
+        }
+      ],
+      "rows": [
+        {
+          "id": "sr101",
+          "document_id": "d102",
+          "signer_id": "au108",
+          "status": "signed",
+          "sent_at": "Dec 9, 4:00 PM",
+          "signed_at": "Dec 10, 9:15 AM"
+        },
+        {
+          "id": "sr102",
+          "document_id": "d103",
+          "signer_id": "au107",
+          "status": "sent",
+          "sent_at": "Dec 9, 11:00 AM",
+          "signed_at": null
+        },
+        {
+          "id": "sr103",
+          "document_id": "d101",
+          "signer_id": "au107",
+          "status": "queued",
+          "sent_at": null,
+          "signed_at": null
+        },
+        {
+          "id": "sr104",
+          "document_id": "d110",
+          "signer_id": "au108",
+          "status": "signed",
+          "sent_at": "Dec 7, 3:00 PM",
+          "signed_at": "Dec 8, 11:00 AM"
+        }
+      ],
+      "derived_from": [
+        "REQ-014"
+      ]
+    },
+    "agreement": {
+      "label": "Agreement",
+      "plural": "Agreements",
+      "table": "agreement",
+      "title": "name",
+      "status": "status",
+      "columns": [
+        "agreement_type",
+        "prime_contractor",
+        "value",
+        "status",
+        "ends_on"
+      ],
+      "fields": [
+        {
+          "key": "name",
+          "label": "Name",
+          "type": "text"
+        },
+        {
+          "key": "document_id",
+          "label": "Document",
+          "type": "ref",
+          "ref": "document",
+          "nullable": false
+        },
+        {
+          "key": "agreement_type",
+          "label": "Agreement type",
+          "type": "enum",
+          "values": [
+            "grant",
+            "contract",
+            "work_authorization",
+            "ramp"
+          ],
+          "tones": {},
+          "labels": {
+            "grant": "Grant",
+            "contract": "Contract",
+            "work_authorization": "Work authorization",
+            "ramp": "RAMP"
+          }
+        },
+        {
+          "key": "prime_contractor",
+          "label": "Prime contractor / grantee",
+          "type": "text"
+        },
+        {
+          "key": "value",
+          "label": "Value",
+          "type": "money",
+          "currency": "USD"
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "enum",
+          "values": [
+            "active",
+            "amended",
+            "closed"
+          ],
+          "tones": {
+            "active": "ok"
+          },
+          "labels": {
+            "active": "Active",
+            "amended": "Amended",
+            "closed": "Closed"
+          }
+        },
+        {
+          "key": "starts_on",
+          "label": "Starts on",
+          "type": "date"
+        },
+        {
+          "key": "ends_on",
+          "label": "Ends on",
+          "type": "date"
+        }
+      ],
+      "rows": [
+        {
+          "id": "ag101",
+          "name": "Loop 12 resurfacing",
+          "document_id": "d102",
+          "agreement_type": "contract",
+          "prime_contractor": "Calder Paving Co.",
+          "value": 2480000,
+          "status": "active",
+          "starts_on": "Dec 10, 2026",
+          "ends_on": "Dec 9, 2027"
+        },
+        {
+          "id": "ag102",
+          "name": "Old Town sidewalks",
+          "document_id": "d108",
+          "agreement_type": "grant",
+          "prime_contractor": "City of Redmesa",
+          "value": 640000,
+          "status": "closed",
+          "starts_on": "Oct 30, 2026",
+          "ends_on": "Nov 30, 2026"
+        },
+        {
+          "id": "ag103",
+          "name": "WA-05 Riverside culvert repair",
+          "document_id": "d110",
+          "agreement_type": "work_authorization",
+          "prime_contractor": "Ridgeline Bridge Works",
+          "value": 192000,
+          "status": "amended",
+          "starts_on": "Nov 12, 2026",
+          "ends_on": "Feb 15, 2027"
+        }
+      ],
+      "derived_from": [
+        "REQ-010",
+        "REQ-026"
+      ]
+    },
+    "amendment": {
+      "label": "Amendment",
+      "plural": "Amendments",
+      "table": "amendment",
+      "title": "{agreement_id} · {effective_on}",
+      "status": "status",
+      "columns": [
+        "reason",
+        "status",
+        "effective_on"
+      ],
+      "fields": [
+        {
+          "key": "agreement_id",
+          "label": "Agreement",
+          "type": "ref",
+          "ref": "agreement",
+          "nullable": false
+        },
+        {
+          "key": "reason",
+          "label": "Reason",
+          "type": "text"
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "enum",
+          "values": [
+            "draft",
+            "in_review",
+            "approved",
+            "rejected"
+          ],
+          "tones": {
+            "approved": "ok",
+            "rejected": "attention"
+          },
+          "labels": {
+            "draft": "Draft",
+            "in_review": "In review",
+            "approved": "Approved",
+            "rejected": "Rejected"
+          }
+        },
+        {
+          "key": "effective_on",
+          "label": "Effective on",
+          "type": "date"
+        }
+      ],
+      "rows": [
+        {
+          "id": "am101",
+          "agreement_id": "ag103",
+          "reason": "Extend completion by 30 days for a culvert material delay.",
+          "status": "approved",
+          "effective_on": "Dec 1, 2026"
+        },
+        {
+          "id": "am102",
+          "agreement_id": "ag101",
+          "reason": "Add a night-work provision for the Loop 12 interchange.",
+          "status": "in_review",
+          "effective_on": "Dec 15, 2026"
+        }
+      ],
+      "derived_from": [
+        "REQ-026"
+      ]
+    },
+    "application": {
+      "label": "Application",
+      "plural": "Applications",
+      "table": "application",
+      "title": "applicant_org",
+      "status": "status",
+      "columns": [
+        "document_id",
+        "budget_total",
+        "status",
+        "submitted_at"
+      ],
+      "fields": [
+        {
+          "key": "document_id",
+          "label": "Document",
+          "type": "ref",
+          "ref": "document",
+          "nullable": false
+        },
+        {
+          "key": "applicant_org",
+          "label": "Applicant org",
+          "type": "text"
+        },
+        {
+          "key": "budget_total",
+          "label": "Budget summary",
+          "type": "money",
+          "currency": "USD"
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "enum",
+          "values": [
+            "saved",
+            "submitted",
+            "under_review",
+            "approved",
+            "declined"
+          ],
+          "tones": {
+            "approved": "ok",
+            "declined": "attention"
+          },
+          "labels": {
+            "saved": "Saved, not submitted",
+            "submitted": "Submitted",
+            "under_review": "Under review",
+            "approved": "Approved",
+            "declined": "Declined"
+          }
+        },
+        {
+          "key": "saved_at",
+          "label": "Saved at",
+          "type": "datetime"
+        },
+        {
+          "key": "submitted_at",
+          "label": "Submitted at",
+          "type": "datetime"
+        }
+      ],
+      "rows": [
+        {
+          "id": "ap101",
+          "document_id": "d101",
+          "applicant_org": "Pine Hollow County",
+          "budget_total": 1250000,
+          "status": "under_review",
+          "saved_at": "Dec 7, 7:50 AM",
+          "submitted_at": "Dec 7, 8:15 AM"
+        },
+        {
+          "id": "ap102",
+          "document_id": "d103",
+          "applicant_org": "Bluebonnet Transit Authority",
+          "budget_total": 380000,
+          "status": "approved",
+          "saved_at": "Dec 7, 9:30 AM",
+          "submitted_at": "Dec 7, 10:00 AM"
+        },
+        {
+          "id": "ap103",
+          "document_id": "d111",
+          "applicant_org": "City of Redmesa",
+          "budget_total": 455000,
+          "status": "saved",
+          "saved_at": "Dec 9, 5:10 PM",
+          "submitted_at": null
+        },
+        {
+          "id": "ap104",
+          "document_id": "d108",
+          "applicant_org": "City of Redmesa",
+          "budget_total": 640000,
+          "status": "approved",
+          "saved_at": "Dec 7, 8:00 AM",
+          "submitted_at": "Dec 7, 8:30 AM"
+        }
+      ],
+      "derived_from": [
+        "REQ-019",
+        "REQ-020",
+        "REQ-021"
+      ]
+    },
+    "submission_deadline": {
+      "label": "Deadline",
+      "plural": "Deadlines",
+      "table": "submission_deadline",
+      "title": "required_document",
+      "status": "document_type",
+      "columns": [
+        "document_type",
+        "due_on",
+        "set_by"
+      ],
+      "fields": [
+        {
+          "key": "document_type",
+          "label": "Document type",
+          "type": "enum",
+          "values": [
+            "grant",
+            "rfq",
+            "rfp",
+            "contract",
+            "work_authorization",
+            "compliance"
+          ],
+          "tones": {},
+          "labels": {
+            "grant": "Grant",
+            "rfq": "RFQ",
+            "rfp": "RFP",
+            "contract": "Contract",
+            "work_authorization": "Work authorization",
+            "compliance": "Compliance"
+          }
+        },
+        {
+          "key": "required_document",
+          "label": "Required document",
+          "type": "text"
+        },
+        {
+          "key": "due_on",
+          "label": "Due on",
+          "type": "date"
+        },
+        {
+          "key": "set_by",
+          "label": "Set by",
+          "type": "ref",
+          "ref": "app_user",
+          "nullable": false
+        }
+      ],
+      "rows": [
+        {
+          "id": "sd101",
+          "document_type": "grant",
+          "required_document": "County resolution of support",
+          "due_on": "Dec 12",
+          "set_by": "au101"
+        },
+        {
+          "id": "sd102",
+          "document_type": "rfp",
+          "required_document": "Hydrology section",
+          "due_on": "Dec 9",
+          "set_by": "au106"
+        },
+        {
+          "id": "sd103",
+          "document_type": "contract",
+          "required_document": "Certificate of insurance",
+          "due_on": "Dec 8",
+          "set_by": "au104"
+        },
+        {
+          "id": "sd104",
+          "document_type": "compliance",
+          "required_document": "DBE commitment forms",
+          "due_on": "Dec 18",
+          "set_by": "au102"
+        }
+      ],
+      "derived_from": [
+        "REQ-045",
+        "REQ-046"
+      ]
+    },
+    "payment_transaction": {
+      "label": "Payment",
+      "plural": "Payments",
+      "table": "payment_transaction",
+      "title": "{agreement_id} · {kind}",
+      "status": "status",
+      "columns": [
+        "amount",
+        "status",
+        "idempotency_key",
+        "peoplesoft_ref",
+        "requested_at"
+      ],
+      "fields": [
+        {
+          "key": "agreement_id",
+          "label": "Agreement",
+          "type": "ref",
+          "ref": "agreement",
+          "nullable": false
+        },
+        {
+          "key": "kind",
+          "label": "Kind",
+          "type": "enum",
+          "values": [
+            "payment",
+            "reimbursement",
+            "refund"
+          ],
+          "tones": {},
+          "labels": {
+            "payment": "Payment",
+            "reimbursement": "Reimbursement",
+            "refund": "Refund"
+          }
+        },
+        {
+          "key": "amount",
+          "label": "Amount",
+          "type": "money",
+          "currency": "USD"
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "enum",
+          "values": [
+            "draft",
+            "pending",
+            "approved",
+            "sent",
+            "paid",
+            "rejected"
+          ],
+          "tones": {
+            "paid": "ok",
+            "pending": "strong",
+            "rejected": "attention"
+          },
+          "labels": {
+            "draft": "Draft",
+            "pending": "Waiting for finance",
+            "approved": "Approved",
+            "sent": "Sent to PeopleSoft",
+            "paid": "Paid",
+            "rejected": "Refused"
+          }
+        },
+        {
+          "key": "idempotency_key",
+          "label": "Duplicate-check key",
+          "type": "text"
+        },
+        {
+          "key": "peoplesoft_ref",
+          "label": "PeopleSoft reference",
+          "type": "text"
+        },
+        {
+          "key": "requested_at",
+          "label": "Requested at",
+          "type": "datetime"
+        }
+      ],
+      "rows": [
+        {
+          "id": "pt101",
+          "agreement_id": "ag101",
+          "kind": "payment",
+          "amount": 412500,
+          "status": "pending",
+          "idempotency_key": "ag101-pay-001",
+          "peoplesoft_ref": null,
+          "requested_at": "Dec 10, 8:30 AM"
+        },
+        {
+          "id": "pt102",
+          "agreement_id": "ag103",
+          "kind": "payment",
+          "amount": 96000,
+          "status": "paid",
+          "idempotency_key": "ag103-pay-001",
+          "peoplesoft_ref": "PS-7731042",
+          "requested_at": "Dec 8, 10:00 AM"
+        },
+        {
+          "id": "pt103",
+          "agreement_id": "ag103",
+          "kind": "reimbursement",
+          "amount": 12400,
+          "status": "sent",
+          "idempotency_key": "ag103-reim-001",
+          "peoplesoft_ref": "PS-7731218",
+          "requested_at": "Dec 8, 2:00 PM"
+        },
+        {
+          "id": "pt104",
+          "agreement_id": "ag102",
+          "kind": "refund",
+          "amount": 3150,
+          "status": "approved",
+          "idempotency_key": "ag102-ref-001",
+          "peoplesoft_ref": null,
+          "requested_at": "Dec 8, 9:30 AM"
+        },
+        {
+          "id": "pt105",
+          "agreement_id": "ag103",
+          "kind": "payment",
+          "amount": 96000,
+          "status": "rejected",
+          "idempotency_key": "ag103-pay-001",
+          "peoplesoft_ref": null,
+          "requested_at": "Dec 9, 1:09 PM"
+        }
+      ],
+      "derived_from": [
+        "REQ-028",
+        "REQ-064",
+        "REQ-096"
+      ]
+    },
+    "invoice": {
+      "label": "Invoice",
+      "plural": "Invoices",
+      "table": "invoice",
+      "title": "invoice_no",
+      "columns": [
+        "payment_transaction_id",
+        "amount",
+        "issued_on"
+      ],
+      "fields": [
+        {
+          "key": "payment_transaction_id",
+          "label": "Payment transaction",
+          "type": "ref",
+          "ref": "payment_transaction",
+          "nullable": false
+        },
+        {
+          "key": "invoice_no",
+          "label": "Invoice no",
+          "type": "text"
+        },
+        {
+          "key": "amount",
+          "label": "Amount",
+          "type": "money",
+          "currency": "USD"
+        },
+        {
+          "key": "issued_on",
+          "label": "Issued on",
+          "type": "date"
+        }
+      ],
+      "rows": [
+        {
+          "id": "in101",
+          "payment_transaction_id": "pt102",
+          "invoice_no": "INV-2026-0418",
+          "amount": 96000,
+          "issued_on": "Dec 8"
+        },
+        {
+          "id": "in102",
+          "payment_transaction_id": "pt103",
+          "invoice_no": "INV-2026-0433",
+          "amount": 12400,
+          "issued_on": "Dec 8"
+        },
+        {
+          "id": "in103",
+          "payment_transaction_id": "pt101",
+          "invoice_no": "INV-2026-0451",
+          "amount": 412500,
+          "issued_on": "Dec 10"
+        }
+      ],
+      "derived_from": [
+        "REQ-029"
+      ]
+    },
+    "app_user": {
+      "label": "Person",
+      "plural": "People",
+      "table": "app_user",
+      "title": "name",
+      "columns": [
+        "role_id",
+        "org_segment_id",
+        "is_external",
+        "email"
+      ],
+      "fields": [
+        {
+          "key": "name",
+          "label": "Name",
+          "type": "text"
+        },
+        {
+          "key": "email",
+          "label": "Email",
+          "type": "text"
+        },
+        {
+          "key": "is_external",
+          "label": "External partner",
+          "type": "bool"
+        },
+        {
+          "key": "role_id",
+          "label": "Role",
+          "type": "ref",
+          "ref": "role",
+          "nullable": false
+        },
+        {
+          "key": "org_segment_id",
+          "label": "District",
+          "type": "ref",
+          "ref": "org_segment",
+          "nullable": false
+        }
+      ],
+      "rows": [
+        {
+          "id": "au101",
+          "name": "Rosa Vega",
+          "email": "rosa.vega@example.com",
+          "is_external": false,
+          "role_id": "ro101",
+          "org_segment_id": "os102"
+        },
+        {
+          "id": "au102",
+          "name": "Daniel Okafor",
+          "email": "daniel.okafor@example.com",
+          "is_external": false,
+          "role_id": "ro102",
+          "org_segment_id": "os102"
+        },
+        {
+          "id": "au103",
+          "name": "Priya Nair",
+          "email": "priya.nair@example.com",
+          "is_external": false,
+          "role_id": "ro103",
+          "org_segment_id": "os104"
+        },
+        {
+          "id": "au104",
+          "name": "Tomas Brandt",
+          "email": "tomas.brandt@example.com",
+          "is_external": false,
+          "role_id": "ro104",
+          "org_segment_id": "os102"
+        },
+        {
+          "id": "au105",
+          "name": "Leah Chen",
+          "email": "leah.chen@example.com",
+          "is_external": false,
+          "role_id": "ro105",
+          "org_segment_id": "os102"
+        },
+        {
+          "id": "au106",
+          "name": "Marcus Bell",
+          "email": "marcus.bell@example.com",
+          "is_external": false,
+          "role_id": "ro101",
+          "org_segment_id": "os103"
+        },
+        {
+          "id": "au107",
+          "name": "Imani Flores",
+          "email": "imani.flores@example.com",
+          "is_external": true,
+          "role_id": "ro106",
+          "org_segment_id": "os102"
+        },
+        {
+          "id": "au108",
+          "name": "Sam Quinn",
+          "email": "sam.quinn@example.com",
+          "is_external": true,
+          "role_id": "ro106",
+          "org_segment_id": "os101"
+        }
+      ],
+      "derived_from": [
+        "REQ-036",
+        "REQ-038",
+        "REQ-103"
+      ]
+    },
+    "role": {
+      "label": "Role",
+      "plural": "Roles",
+      "table": "role",
+      "title": "name",
+      "columns": [
+        "description"
+      ],
+      "fields": [
+        {
+          "key": "name",
+          "label": "Name",
+          "type": "text"
+        },
+        {
+          "key": "description",
+          "label": "Description",
+          "type": "text"
+        }
+      ],
+      "rows": [
+        {
+          "id": "ro101",
+          "name": "Grants coordinator",
+          "description": "Opens documents, assigns work and releases them for signature."
+        },
+        {
+          "id": "ro102",
+          "name": "Compliance officer",
+          "description": "Reviews documents against program rules and keeps the audit trail."
+        },
+        {
+          "id": "ro103",
+          "name": "Finance officer",
+          "description": "Approves payment requests before they go to PeopleSoft."
+        },
+        {
+          "id": "ro104",
+          "name": "Legal officer",
+          "description": "Reviews contract terms and amendments."
+        },
+        {
+          "id": "ro105",
+          "name": "System administrator",
+          "description": "Defines roles and field-level permissions."
+        },
+        {
+          "id": "ro106",
+          "name": "External partner",
+          "description": "A county, city or contractor; sees only the statuses released to partners."
+        }
+      ],
+      "derived_from": [
+        "REQ-036",
+        "REQ-051",
+        "REQ-119"
+      ]
+    },
+    "field_permission": {
+      "label": "Field permission",
+      "plural": "Field permissions",
+      "table": "field_permission",
+      "title": "{role_id} · {entity}.{field}",
+      "status": "access",
+      "columns": [
+        "access"
+      ],
+      "fields": [
+        {
+          "key": "role_id",
+          "label": "Role",
+          "type": "ref",
+          "ref": "role",
+          "nullable": false
+        },
+        {
+          "key": "entity",
+          "label": "Entity",
+          "type": "text"
+        },
+        {
+          "key": "field",
+          "label": "Field",
+          "type": "text"
+        },
+        {
+          "key": "access",
+          "label": "Access",
+          "type": "enum",
+          "values": [
+            "hidden",
+            "read",
+            "edit"
+          ],
+          "tones": {
+            "hidden": "attention"
+          },
+          "labels": {
+            "hidden": "Hidden",
+            "read": "Read only",
+            "edit": "Can edit"
+          }
+        }
+      ],
+      "rows": [
+        {
+          "id": "fp101",
+          "role_id": "ro106",
+          "entity": "payment_transaction",
+          "field": "amount",
+          "access": "hidden"
+        },
+        {
+          "id": "fp102",
+          "role_id": "ro106",
+          "entity": "document",
+          "field": "status",
+          "access": "read"
+        },
+        {
+          "id": "fp103",
+          "role_id": "ro103",
+          "entity": "payment_transaction",
+          "field": "amount",
+          "access": "edit"
+        },
+        {
+          "id": "fp104",
+          "role_id": "ro102",
+          "entity": "audit_event",
+          "field": "justification",
+          "access": "read"
+        },
+        {
+          "id": "fp105",
+          "role_id": "ro101",
+          "entity": "application",
+          "field": "budget_total",
+          "access": "edit"
+        },
+        {
+          "id": "fp106",
+          "role_id": "ro106",
+          "entity": "agreement",
+          "field": "value",
+          "access": "read"
+        }
+      ],
+      "derived_from": [
+        "REQ-036",
+        "REQ-051"
+      ]
+    },
+    "org_segment": {
+      "label": "District",
+      "plural": "Districts",
+      "table": "org_segment",
+      "title": "name",
+      "status": "kind",
+      "columns": [
+        "kind"
+      ],
+      "fields": [
+        {
+          "key": "name",
+          "label": "Name",
+          "type": "text"
+        },
+        {
+          "key": "kind",
+          "label": "Kind",
+          "type": "enum",
+          "values": [
+            "district",
+            "division",
+            "office"
+          ],
+          "tones": {}
+        }
+      ],
+      "rows": [
+        {
+          "id": "os101",
+          "name": "North District",
+          "kind": "district"
+        },
+        {
+          "id": "os102",
+          "name": "Central District",
+          "kind": "district"
+        },
+        {
+          "id": "os103",
+          "name": "Coastal District",
+          "kind": "district"
+        },
+        {
+          "id": "os104",
+          "name": "Finance Division",
+          "kind": "division"
+        }
+      ],
+      "derived_from": [
+        "REQ-103"
+      ]
+    },
+    "message": {
+      "label": "Message",
+      "plural": "Alerts and messages",
+      "table": "message",
+      "title": "subject",
+      "status": "kind",
+      "columns": [
+        "kind",
+        "document_id",
+        "sender_id",
+        "sent_at"
+      ],
+      "fields": [
+        {
+          "key": "sender_id",
+          "label": "Sender",
+          "type": "ref",
+          "ref": "app_user",
+          "nullable": false
+        },
+        {
+          "key": "document_id",
+          "label": "Document",
+          "type": "ref",
+          "ref": "document",
+          "nullable": true
+        },
+        {
+          "key": "kind",
+          "label": "Kind",
+          "type": "enum",
+          "values": [
+            "alert",
+            "notification",
+            "mass_email",
+            "missing_document"
+          ],
+          "tones": {
+            "missing_document": "attention"
+          },
+          "labels": {
+            "alert": "Alert",
+            "notification": "Notification",
+            "mass_email": "Mass email",
+            "missing_document": "Missing document"
+          }
+        },
+        {
+          "key": "subject",
+          "label": "Subject",
+          "type": "text"
+        },
+        {
+          "key": "sent_at",
+          "label": "Sent at",
+          "type": "datetime"
+        }
+      ],
+      "rows": [
+        {
+          "id": "m101",
+          "sender_id": "au101",
+          "document_id": "d103",
+          "kind": "notification",
+          "subject": "Bus shelter agreement sent to the transit authority for signature",
+          "sent_at": "Dec 9, 11:02 AM"
+        },
+        {
+          "id": "m102",
+          "sender_id": "au106",
+          "document_id": "d105",
+          "kind": "missing_document",
+          "subject": "Hydrology section missing for the Coastal drainage RFP",
+          "sent_at": "Dec 10, 8:00 AM"
+        },
+        {
+          "id": "m103",
+          "sender_id": "au105",
+          "document_id": null,
+          "kind": "mass_email",
+          "subject": "Planned maintenance Saturday 6:00 to 8:00 AM",
+          "sent_at": "Dec 8, 4:00 PM"
+        },
+        {
+          "id": "m104",
+          "sender_id": "au103",
+          "document_id": "d101",
+          "kind": "alert",
+          "subject": "Both tier 2 reviews approved for the Pine Hollow grant",
+          "sent_at": "Dec 10, 9:46 AM"
+        }
+      ],
+      "derived_from": [
+        "REQ-032",
+        "REQ-046"
+      ]
+    },
+    "saved_report": {
+      "label": "Report",
+      "plural": "Reports",
+      "table": "saved_report",
+      "title": "name",
+      "status": "export_format",
+      "columns": [
+        "owner_id",
+        "export_format"
+      ],
+      "fields": [
+        {
+          "key": "name",
+          "label": "Name",
+          "type": "text"
+        },
+        {
+          "key": "owner_id",
+          "label": "Owner",
+          "type": "ref",
+          "ref": "app_user",
+          "nullable": false
+        },
+        {
+          "key": "export_format",
+          "label": "Export format",
+          "type": "enum",
+          "values": [
+            "pdf",
+            "xlsx",
+            "csv"
+          ],
+          "tones": {},
+          "labels": {
+            "pdf": "PDF",
+            "xlsx": "Excel",
+            "csv": "CSV"
+          }
+        }
+      ],
+      "rows": [
+        {
+          "id": "rp101",
+          "name": "Payments by district, this fiscal year",
+          "owner_id": "au103",
+          "export_format": "xlsx"
+        },
+        {
+          "id": "rp102",
+          "name": "Documents past their due date",
+          "owner_id": "au101",
+          "export_format": "pdf"
+        },
+        {
+          "id": "rp103",
+          "name": "DBE commitments by contract",
+          "owner_id": "au102",
+          "export_format": "csv"
+        }
+      ],
+      "derived_from": [
+        "REQ-105",
+        "REQ-108",
+        "REQ-113",
+        "REQ-119"
+      ]
+    },
+    "audit_event": {
+      "label": "Activity",
+      "plural": "Activity",
+      "table": "audit_event",
+      "title": "action",
+      "columns": [
+        "actor_id",
+        "document_id",
+        "at"
+      ],
+      "fields": [
+        {
+          "key": "actor_id",
+          "label": "Actor",
+          "type": "ref",
+          "ref": "app_user",
+          "nullable": false
+        },
+        {
+          "key": "document_id",
+          "label": "Document",
+          "type": "ref",
+          "ref": "document",
+          "nullable": true
+        },
+        {
+          "key": "action",
+          "label": "Action",
+          "type": "text"
+        },
+        {
+          "key": "field",
+          "label": "Field",
+          "type": "text"
+        },
+        {
+          "key": "justification",
+          "label": "Justification",
+          "type": "text"
+        },
+        {
+          "key": "at",
+          "label": "At",
+          "type": "datetime"
+        },
+        {
+          "key": "actor_kind",
+          "label": "Done by",
+          "type": "who"
+        }
+      ],
+      "rows": [
+        {
+          "id": "ae101",
+          "actor_id": "au101",
+          "document_id": "d101",
+          "action": "Asked for the release review on the Pine Hollow grant",
+          "field": null,
+          "justification": null,
+          "at": "Dec 10, 9:46 AM",
+          "actor_kind": "human"
+        },
+        {
+          "id": "ae102",
+          "actor_id": "au103",
+          "document_id": "d101",
+          "action": "Approved the tier 2 finance review",
+          "field": null,
+          "justification": null,
+          "at": "Dec 10, 9:45 AM",
+          "actor_kind": "human"
+        },
+        {
+          "id": "ae103",
+          "actor_id": "au104",
+          "document_id": "d102",
+          "action": "Filed the executed copy as version 4",
+          "field": null,
+          "justification": null,
+          "at": "Dec 10, 9:20 AM",
+          "actor_kind": "human"
+        },
+        {
+          "id": "ae104",
+          "actor_id": "au108",
+          "document_id": "d102",
+          "action": "Signed the Loop 12 contract electronically",
+          "field": null,
+          "justification": null,
+          "at": "Dec 10, 9:15 AM",
+          "actor_kind": "human"
+        },
+        {
+          "id": "ae105",
+          "actor_id": "au102",
+          "document_id": "d101",
+          "action": "Approved the tier 2 compliance review",
+          "field": null,
+          "justification": null,
+          "at": "Dec 10, 9:00 AM",
+          "actor_kind": "human"
+        },
+        {
+          "id": "ae106",
+          "actor_id": "au103",
+          "document_id": "d102",
+          "action": "Opened the first progress payment for Loop 12",
+          "field": null,
+          "justification": null,
+          "at": "Dec 10, 8:30 AM",
+          "actor_kind": "human"
+        },
+        {
+          "id": "ae107",
+          "actor_id": "au106",
+          "document_id": "d105",
+          "action": "Sent a missing-document alert for the hydrology section",
+          "field": null,
+          "justification": null,
+          "at": "Dec 10, 8:00 AM",
+          "actor_kind": "human"
+        },
+        {
+          "id": "ae108",
+          "actor_id": "au105",
+          "document_id": null,
+          "action": "Hid payment amounts from external partners",
+          "field": "amount",
+          "justification": "Partners only need to see the payment status.",
+          "at": "Dec 9, 4:40 PM",
+          "actor_kind": "human"
+        },
+        {
+          "id": "ae109",
+          "actor_id": "au101",
+          "document_id": "d101",
+          "action": "Changed the budget summary to the revised county match",
+          "field": "budget_total",
+          "justification": "County revised its match on Dec 9.",
+          "at": "Dec 9, 4:10 PM",
+          "actor_kind": "human"
+        },
+        {
+          "id": "ae110",
+          "actor_id": "au103",
+          "document_id": "d110",
+          "action": "Refused a second WA-05 payment: same duplicate-check key as a paid payment",
+          "field": null,
+          "justification": null,
+          "at": "Dec 9, 1:10 PM",
+          "actor_kind": "human"
+        }
+      ],
+      "derived_from": [
+        "REQ-042",
+        "REQ-043"
+      ]
+    }
+  },
+  "agents": [],
+  "people": [
+    {
+      "role": "TxDOT user",
+      "decides": [
+        "Search and initiate in Document Management",
+        "Manage workflows in Workflow Management",
+        "Conduct reviews in Review Management",
+        "Assign tasks in Task Management",
+        "Route for signature in Signature Management",
+        "Generate documents in Document Generation",
+        "Submit forms in Application Management",
+        "Add notes in Collaboration Management",
+        "Send alerts in Communication Management",
+        "Generate reports in Reporting Management",
+        "View dashboard in Dashboard Management"
+      ]
+    },
+    {
+      "role": "Finance officer",
+      "decides": [
+        "Process in Payment Processing",
+        "Generate export in Invoice Management",
+        "Track in Payment Tracking"
+      ]
+    },
+    {
+      "role": "User",
+      "decides": [
+        "Generate in Document Generation",
+        "Upload document in Application Form"
+      ]
+    },
+    {
+      "role": "Project manager",
+      "decides": [
+        "Add budget summary in Project Application"
+      ]
+    },
+    {
+      "role": "Legal officer",
+      "decides": [
+        "Amend in Agreement Management"
+      ]
+    },
+    {
+      "role": "Admin",
+      "decides": [
+        "Define security roles in Admin dashboard"
+      ]
+    },
+    {
+      "role": "System admin",
+      "decides": [
+        "Configure statuses in Admin dashboard"
+      ]
+    },
+    {
+      "role": "Compliance officer",
+      "decides": [
+        "Record history in Document History"
+      ]
+    },
+    {
+      "role": "Internal user",
+      "decides": [
+        "Set time frame in Document Submission"
+      ]
+    },
+    {
+      "role": "System user",
+      "decides": [
+        "Send alerts in Alerts Management"
+      ]
+    },
+    {
+      "role": "Data analyst",
+      "decides": [
+        "Generate insights in Reporting Dashboard"
+      ]
+    },
+    {
+      "role": "Business analyst",
+      "decides": [
+        "Generate export in Custom Reports"
+      ]
+    }
+  ],
+  "guardrails": [],
+  "systems": [
+    "PeopleSoft",
+    "MuleSoft"
+  ],
+  "coverage": [
+    {
+      "story": "STORY-001",
+      "title": "Search and Initiate Documents",
+      "screen": "documents",
+      "label": "Documents (search by status, open a new one)"
+    },
+    {
+      "story": "STORY-002",
+      "title": "Implement Document Workflows",
+      "screen": "workflow-definitions",
+      "label": "Approval routes"
+    },
+    {
+      "story": "STORY-003",
+      "title": "Concurrent and Multi-Tier Reviews",
+      "screen": "waiting-on-you",
+      "label": "Waiting on you (tier 2 reviews ran at the same time)"
+    },
+    {
+      "story": "STORY-004",
+      "title": "Task Assignment for Document Building",
+      "screen": "tasks",
+      "label": "Tasks"
+    },
+    {
+      "story": "STORY-005",
+      "title": "Electronic Signature Routing",
+      "screen": "signature-requests",
+      "label": "Signatures"
+    },
+    {
+      "story": "STORY-006",
+      "title": "Automated Document Generation",
+      "screen": "documents",
+      "label": "A document's versions"
+    },
+    {
+      "story": "STORY-007",
+      "title": "Submit Application Forms",
+      "screen": "applications",
+      "label": "Applications"
+    },
+    {
+      "story": "STORY-008",
+      "title": "Add Notes for Collaboration",
+      "screen": "documents",
+      "label": "A document's notes"
+    },
+    {
+      "story": "STORY-009",
+      "title": "Communication Tool for Alerts and Notifications",
+      "screen": "messages",
+      "label": "Alerts and messages"
+    },
+    {
+      "story": "STORY-010",
+      "title": "Dynamic Reporting Capabilities",
+      "screen": "saved-reports",
+      "label": "Reports"
+    },
+    {
+      "story": "STORY-011",
+      "title": "Role-Based Dashboards",
+      "screen": "today",
+      "label": "Today"
+    },
+    {
+      "story": "STORY-012",
+      "title": "Process Payment Requests via PeopleSoft",
+      "screen": "payment-transactions",
+      "label": "Payments (PeopleSoft reference)"
+    },
+    {
+      "story": "STORY-013",
+      "title": "Support Data Segregation",
+      "screen": null,
+      "note": "Runs in the background: every record belongs to a district, and queries are limited to it. Visible as the District column, not as a screen."
+    },
+    {
+      "story": "STORY-014",
+      "title": "Ensure Information Carry Forward in Document Generation",
+      "screen": "documents",
+      "label": "A document's versions (what was carried forward)"
+    },
+    {
+      "story": "STORY-015",
+      "title": "Add Budget Summaries to Project Application Forms",
+      "screen": "applications",
+      "label": "Applications (budget summary)"
+    },
+    {
+      "story": "STORY-016",
+      "title": "Upload and Attach Supporting Documents to Application Forms",
+      "screen": "documents",
+      "label": "A document's attachments"
+    },
+    {
+      "story": "STORY-017",
+      "title": "Amend Agreements and Contracts",
+      "screen": "agreements",
+      "label": "An agreement's amendments"
+    },
+    {
+      "story": "STORY-018",
+      "title": "Generate and Export Invoice Forms",
+      "screen": "payment-transactions",
+      "label": "A payment's invoice"
+    },
+    {
+      "story": "STORY-019",
+      "title": "Define Security Roles with Field-Level Permissions",
+      "screen": "roles",
+      "label": "Roles and permissions"
+    },
+    {
+      "story": "STORY-020",
+      "title": "Limit Available Statuses for External Users",
+      "screen": "workflow-definitions",
+      "label": "A route's steps (what external partners see)"
+    },
+    {
+      "story": "STORY-021",
+      "title": "Record History of Document Modifications and Versions",
+      "screen": "activity",
+      "label": "Activity log, and each document's versions"
+    },
+    {
+      "story": "STORY-022",
+      "title": "Manually Set Up Time Frames for Document Submission",
+      "screen": "submission-deadlines",
+      "label": "Deadlines"
+    },
+    {
+      "story": "STORY-023",
+      "title": "Send Alerts for Missing Documents",
+      "screen": "messages",
+      "label": "Alerts and messages (missing documents)"
+    },
+    {
+      "story": "STORY-024",
+      "title": "Track Payments, Reimbursements, and Refunds",
+      "screen": "payment-transactions",
+      "label": "Payments (a duplicate refused)"
+    },
+    {
+      "story": "STORY-025",
+      "title": "Provide Real-Time Insights and Visual Reports",
+      "screen": "board",
+      "label": "Where every document is"
+    },
+    {
+      "story": "STORY-026",
+      "title": "Generate Custom Reports and Export Data",
+      "screen": "saved-reports",
+      "label": "Reports (export format)"
+    },
+    {
+      "story": "STORY-027",
+      "title": "Design System for Future Enhancements",
+      "screen": null,
+      "note": "Architecture work for future fields and forms. Nothing a person opens, so nothing to show in a sample."
+    },
+    {
+      "story": "STORY-028",
+      "title": "Implement Role-Based Access Control",
+      "screen": "roles",
+      "label": "Roles and permissions"
+    }
+  ]
+}

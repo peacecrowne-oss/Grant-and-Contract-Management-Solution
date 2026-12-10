@@ -367,6 +367,10 @@
       (systems.length
         ? '<p style="margin-bottom:0">' + systems.map((s) => '<span class="status" style="margin-right:1rem"><span class="dot"></span>' + esc(s) + ': not checked from here</span>').join('') + '</p>'
         : '<p class="muted" style="margin-bottom:0">Your plan names no external systems.</p>') + '<div class="more">Systems →</div></a>';
+
+    // Preview the finished app: a link only. The demo runs on its own sample data, which this page never reads.
+    h += '<h2>Preview the finished app</h2><a class="card" href="./demo/index.html"><p style="margin-top:0">A clickable preview of the finished system, built from this plan. ' +
+      'Everything in it is sample data, and none of it is counted here.</p><div class="more">Open the demo →</div></a>';
     return h;
   }
 

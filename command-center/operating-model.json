@@ -1,0 +1,8 @@
+{
+  "kind": "pipeline",
+  "why": "Every grant, contract and work authorization moves from draft through review and signature to execution, and the question each morning is which documents are stuck and at which step.",
+  "evidence": [
+    { "entity": "document", "field": "status" },
+    { "entity": "document", "field": "document_type" }
+  ]
+}
