@@ -1,0 +1,67 @@
+// The API, one line per endpoint.
+import { all } from './db.mjs';
+import { AppError, PERMISSIONS, audit, userById, publicUser } from './core.mjs';
+import { router, startSession, endSession } from './http.mjs';
+import { listRoles, createRole, setRolePermissions, assignRole, listUsers, readAudit } from './admin.mjs';
+import { DOCUMENT_TYPES, STATUSES, searchDocuments, createDocument, getDocument } from './documents.mjs';
+import { listWorkflows, defineWorkflow, startWorkflow, retryRouting, myReviews, decideReview } from './workflow.mjs';
+import { createTask, reassignTask, updateTask, myTasks } from './tasks.mjs';
+import { generateDocument, readVersion, TEMPLATES } from './generate.mjs';
+import { inbox, markRead } from './notify.mjs';
+
+export function buildRoutes({ devSignIn = true } = {}) {
+  const r = router();
+  const me = ({ db, user }) => publicUser(db, user);
+
+  r.add('GET', '/api/health', () => ({ ok: true }), { public: true });
+  // Development sign-in: pick a seeded person. Replace with TxDOT single sign-on before real use.
+  r.add('GET', '/api/session/people', ({ db }) => {
+    if (!devSignIn) throw new AppError(404, 'not_found', 'No such endpoint');
+    return listUsers(db).map((u) => ({ id: u.id, name: u.name, role: u.role, is_external: u.is_external }));
+  }, { public: true });
+  r.add('POST', '/api/session', ({ db, body }) => {
+    if (!devSignIn) throw new AppError(404, 'not_found', 'No such endpoint');
+    const u = typeof body.user_id === 'string' && userById(db, body.user_id);
+    if (!u) throw new AppError(422, 'invalid', 'Unknown person');
+    audit(db, { actor: u, action: 'session.signin', detail: { method: 'development' } });
+    return { __status: 200, __headers: { 'Set-Cookie': startSession(db, u.id) }, __body: publicUser(db, u) };
+  }, { public: true });
+  r.add('DELETE', '/api/session', ({ db, req, user }) => {
+    audit(db, { actor: user, action: 'session.signout' });
+    return { __status: 200, __headers: { 'Set-Cookie': endSession(db, req) }, __body: { ok: true } };
+  });
+  r.add('GET', '/api/me', me);
+  r.add('GET', '/api/meta', ({ db }) => ({
+    document_types: DOCUMENT_TYPES, statuses: STATUSES, permissions: PERMISSIONS, templates: TEMPLATES,
+    org_segments: all(db, 'SELECT * FROM org_segment ORDER BY name'),
+    people: listUsers(db).map((u) => ({ id: u.id, name: u.name, role: u.role, role_id: u.role_id, is_external: u.is_external, org_segment_id: u.org_segment_id })),
+  }));
+
+  r.add('GET', '/api/documents', ({ db, user, query }) => searchDocuments(db, user, query));
+  r.add('POST', '/api/documents', ({ db, user, body }) => createDocument(db, user, body));
+  r.add('GET', '/api/documents/:id', ({ db, user, params }) => getDocument(db, user, params.id));
+  r.add('POST', '/api/documents/:id/start', ({ db, user, params }) => ({ __status: 200, __body: startWorkflow(db, user, params.id) }));
+  r.add('POST', '/api/documents/:id/advance', ({ db, user, params }) => ({ __status: 200, __body: retryRouting(db, user, params.id) }));
+  r.add('POST', '/api/documents/:id/generate', ({ db, user, params, body }) => generateDocument(db, user, params.id, body));
+  r.add('GET', '/api/documents/:id/versions/:no', ({ db, user, params }) => readVersion(db, user, params.id, params.no));
+  r.add('POST', '/api/documents/:id/tasks', ({ db, user, params, body }) => createTask(db, user, params.id, body));
+
+  r.add('GET', '/api/workflows', ({ db, user }) => listWorkflows(db, user));
+  r.add('POST', '/api/workflows', ({ db, user, body }) => defineWorkflow(db, user, body));
+  r.add('GET', '/api/reviews/mine', ({ db, user }) => myReviews(db, user));
+  r.add('POST', '/api/reviews/:id/decision', ({ db, user, params, body }) => ({ __status: 200, __body: decideReview(db, user, params.id, body) }));
+
+  r.add('GET', '/api/tasks/mine', ({ db, user }) => myTasks(db, user));
+  r.add('PATCH', '/api/tasks/:id', ({ db, user, params, body }) => updateTask(db, user, params.id, body));
+  r.add('POST', '/api/tasks/:id/assign', ({ db, user, params, body }) => ({ __status: 200, __body: reassignTask(db, user, params.id, body) }));
+
+  r.add('GET', '/api/messages', ({ db, user }) => inbox(db, user));
+  r.add('POST', '/api/messages/:id/read', ({ db, user, params }) => ({ __status: 200, __body: markRead(db, user, params.id) }));
+
+  r.add('GET', '/api/roles', ({ db, user }) => listRoles(db, user));
+  r.add('POST', '/api/roles', ({ db, user, body }) => createRole(db, user, body));
+  r.add('PUT', '/api/roles/:id/permissions', ({ db, user, params, body }) => setRolePermissions(db, user, params.id, body));
+  r.add('PUT', '/api/users/:id/role', ({ db, user, params, body }) => assignRole(db, user, params.id, body));
+  r.add('GET', '/api/audit', ({ db, user, query }) => readAudit(db, user, query));
+  return r;
+}
