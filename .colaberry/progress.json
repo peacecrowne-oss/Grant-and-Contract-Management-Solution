@@ -69,21 +69,34 @@
       "criteria": [
         {
           "text": "Given a user, when searching for documents, then the system returns relevant results.",
-          "passed": false
+          "passed": true
         },
         {
           "text": "Given a user, when initiating a document, then the system allows creation of the document.",
-          "passed": false
+          "passed": true
         },
         {
           "text": "Trust: The system logs all search and initiation actions with user details.",
-          "passed": false
+          "passed": true
         }
       ],
-      "files_touched": [],
-      "tests_added": [],
-      "notes": null,
-      "updated_at": null,
+      "files_touched": [
+        "app/lib/documents.mjs",
+        "app/lib/db.mjs",
+        "app/lib/core.mjs",
+        "app/lib/http.mjs",
+        "app/lib/routes.mjs",
+        "app/lib/seed.mjs",
+        "app/server.mjs",
+        "app/public/app.js",
+        "app/public/index.html",
+        "app/public/styles.css"
+      ],
+      "tests_added": [
+        "app/test/documents.test.mjs"
+      ],
+      "notes": "Search by words in title or fields, type, status, district and owner; an empty result returns a message, not an error. Initiation covers all seven document types REQ-010 names, picks up the type's approval route and writes version 1. Validation failures are refused with the field, write nothing and are logged; users without document.create get 403 and a logged denial. Every search and initiation is audited with the user. Retried initiation with the same Idempotency-Key creates one document.",
+      "updated_at": "2026-12-11T04:14:53.470Z",
       "verification": {
         "state": "in_progress",
         "criteria_passed": 0,
@@ -107,21 +120,34 @@
       "criteria": [
         {
           "text": "Given a document type, when a workflow is initiated, then the system follows the unique workflow.",
-          "passed": false
+          "passed": true
         },
         {
           "text": "Given a document, when approval is required, then the system routes it correctly.",
-          "passed": false
+          "passed": true
         },
         {
           "text": "Trust: The system logs all workflow actions with timestamps.",
-          "passed": false
+          "passed": true
         }
       ],
-      "files_touched": [],
-      "tests_added": [],
-      "notes": null,
-      "updated_at": null,
+      "files_touched": [
+        "app/lib/workflow.mjs",
+        "app/lib/db.mjs",
+        "app/lib/core.mjs",
+        "app/lib/http.mjs",
+        "app/lib/routes.mjs",
+        "app/lib/seed.mjs",
+        "app/server.mjs",
+        "app/public/app.js",
+        "app/public/index.html",
+        "app/public/styles.css"
+      ],
+      "tests_added": [
+        "app/test/workflow.test.mjs"
+      ],
+      "notes": "Each document type has one active route of tiered steps, defined by users with workflow.manage. Starting a document opens its first tier; reviewers are picked by role, never the owner, preferring the same district and the least loaded. A type with no route refuses to start and says why; a step nobody can take stops routing, rolls back, alerts the owner and is logged, and Retry routing resumes it. All workflow actions are audited with timestamps.",
+      "updated_at": "2026-12-11T04:14:53.470Z",
       "verification": {
         "state": "in_progress",
         "criteria_passed": 0,
@@ -145,21 +171,34 @@
       "criteria": [
         {
           "text": "Given a document, when reviews are initiated, then multiple users can review concurrently.",
-          "passed": false
+          "passed": true
         },
         {
           "text": "Given a document, when a tiered review is required, then the system supports it.",
-          "passed": false
+          "passed": true
         },
         {
           "text": "Trust: The system logs all review actions with user details.",
-          "passed": false
+          "passed": true
         }
       ],
-      "files_touched": [],
-      "tests_added": [],
-      "notes": null,
-      "updated_at": null,
+      "files_touched": [
+        "app/lib/workflow.mjs",
+        "app/lib/db.mjs",
+        "app/lib/core.mjs",
+        "app/lib/http.mjs",
+        "app/lib/routes.mjs",
+        "app/lib/seed.mjs",
+        "app/server.mjs",
+        "app/public/app.js",
+        "app/public/index.html",
+        "app/public/styles.css"
+      ],
+      "tests_added": [
+        "app/test/workflow.test.mjs"
+      ],
+      "notes": "Steps in the same tier are reviewed concurrently by different people; tier 2 opens exactly once, only after every tier 1 review is approved (tested with two simultaneous approvals). Return needs a reason, withdraws the other open reviews and sends the document back to draft; a new round starts from tier 1. Only the assigned reviewer can decide, once. Every review request and decision is audited with the person.",
+      "updated_at": "2026-12-11T04:14:53.470Z",
       "verification": {
         "state": "in_progress",
         "criteria_passed": 0,
@@ -183,21 +222,35 @@
       "criteria": [
         {
           "text": "Given a document, when a task is created, then it can be assigned to another user.",
-          "passed": false
+          "passed": true
         },
         {
           "text": "Given a task, when it is assigned, then the assignee is notified.",
-          "passed": false
+          "passed": true
         },
         {
           "text": "Trust: The system logs all task assignments with timestamps.",
-          "passed": false
+          "passed": true
         }
       ],
-      "files_touched": [],
-      "tests_added": [],
-      "notes": null,
-      "updated_at": null,
+      "files_touched": [
+        "app/lib/tasks.mjs",
+        "app/lib/notify.mjs",
+        "app/lib/db.mjs",
+        "app/lib/core.mjs",
+        "app/lib/http.mjs",
+        "app/lib/routes.mjs",
+        "app/lib/seed.mjs",
+        "app/server.mjs",
+        "app/public/app.js",
+        "app/public/index.html",
+        "app/public/styles.css"
+      ],
+      "tests_added": [
+        "app/test/tasks.test.mjs"
+      ],
+      "notes": "Tasks on a document are assigned to another user, who gets an in-app notice in the same transaction: if the notice cannot be written the task is not assigned (tested). Reassignment notifies the new assignee once even when retried (dedupe key + Idempotency-Key). Assignee or assigner can update status; done notifies the assigner. Every assignment is audited with a timestamp; failures are refused and logged.",
+      "updated_at": "2026-12-11T04:14:53.470Z",
       "verification": {
         "state": "in_progress",
         "criteria_passed": 0,
@@ -563,21 +616,34 @@
       "criteria": [
         {
           "text": "Given existing information, when a document is generated, then all information should be carried forward.",
-          "passed": false
+          "passed": true
         },
         {
           "text": "Given missing information, when a document is generated, then a warning should be displayed.",
-          "passed": false
+          "passed": true
         },
         {
           "text": "Trust: The system must log each document generation event with a timestamp and user details.",
-          "passed": false
+          "passed": true
         }
       ],
-      "files_touched": [],
-      "tests_added": [],
-      "notes": null,
-      "updated_at": null,
+      "files_touched": [
+        "app/lib/generate.mjs",
+        "app/lib/db.mjs",
+        "app/lib/core.mjs",
+        "app/lib/http.mjs",
+        "app/lib/routes.mjs",
+        "app/lib/seed.mjs",
+        "app/server.mjs",
+        "app/public/app.js",
+        "app/public/index.html",
+        "app/public/styles.css"
+      ],
+      "tests_added": [
+        "app/test/generate.test.mjs"
+      ],
+      "notes": "Generation merges the previous version, the document fields and any updates, and asserts no known field is lost. Template fields nobody filled in are returned and stored as warnings. Wrongly formatted fields stop generation before anything is written. Each version carries a SHA-256 checksum; a damaged earlier version is refused rather than carried forward, and the new version is read back and verified before commit. Retried generation with the same key makes one version. Every generation, successful or failed, is audited with the user and time.",
+      "updated_at": "2026-12-11T04:14:53.470Z",
       "verification": {
         "state": "in_progress",
         "criteria_passed": 0,
@@ -1095,21 +1161,37 @@
       "criteria": [
         {
           "text": "Given a system administrator, when they define roles and permissions, then the system should restrict access to sensitive actions based on these roles.",
-          "passed": false
+          "passed": true
         },
         {
           "text": "Given a user without the necessary role, when they attempt to perform a sensitive action, then the system should deny access.",
-          "passed": false
+          "passed": true
         },
         {
           "text": "Trust: All role assignments and access attempts must be logged for audit purposes.",
-          "passed": false
+          "passed": true
         }
       ],
-      "files_touched": [],
-      "tests_added": [],
-      "notes": null,
-      "updated_at": null,
+      "files_touched": [
+        "app/lib/admin.mjs",
+        "app/lib/core.mjs",
+        "app/lib/db.mjs",
+        "app/lib/http.mjs",
+        "app/package.json",
+        "app/README.md",
+        "command-center/data-model.json",
+        "app/lib/routes.mjs",
+        "app/lib/seed.mjs",
+        "app/server.mjs",
+        "app/public/app.js",
+        "app/public/index.html",
+        "app/public/styles.css"
+      ],
+      "tests_added": [
+        "app/test/rbac.test.mjs"
+      ],
+      "notes": "Roles grant named permissions; every permission check, allowed or denied, writes an audit event, as does every role assignment and permission change (with before and after). Failed assignments are refused, change nothing and are logged; the last role-manager cannot be removed. An action and its audit record share one transaction, so if the audit write fails the action does not happen (tested). The audit table is append-only by trigger. Sign-in is a development stand-in until TxDOT SSO.",
+      "updated_at": "2026-12-11T04:14:53.468Z",
       "verification": {
         "state": "in_progress",
         "criteria_passed": 0,

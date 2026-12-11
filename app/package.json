@@ -1,0 +1,11 @@
+{
+  "name": "txdot-grant-contract-management",
+  "private": true,
+  "type": "module",
+  "description": "TxDOT Grant and Contract Management Solution. No dependencies: Node's built-in HTTP server, SQLite and test runner.",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.mjs",
+    "test": "node --disable-warning=ExperimentalWarning --test \"test/*.test.mjs\""
+  }
+}
