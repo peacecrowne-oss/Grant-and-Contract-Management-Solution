@@ -3,13 +3,13 @@
   "project": "TxDOT Grant and Contract Management Solution",
   "totals": {
     "stories_total": 30,
-    "stories_verified": 1,
+    "stories_verified": 2,
     "stories_submitted": 0,
-    "stories_in_progress": 29,
+    "stories_in_progress": 28,
     "stories_not_started": 0,
     "criteria_total": 95,
-    "criteria_passed": 5,
-    "points_awarded": 27
+    "criteria_passed": 11,
+    "points_awarded": 54
   },
   "stories": [
     {
@@ -1170,22 +1170,15 @@
       "notes": "Persona Rosa Vega, grants coordinator, Central District, on Thursday Dec 10 at 10:40 AM with the Pine Hollow grant waiting for her release. Checked by driving headless Chrome: all 18 nav screens render, a row on every list opens its record, Release for signature moves d101 to Out for signature and the signature request to Sent and logs it, Reset restores. A spec check confirms every ref resolves, every enum value is declared, every event names a row. Plan has no agents and no guardrails, and no field is RESTRICTED, so the trust check holds trivially. STORY-013 and STORY-027 have no screen; the coverage note says why.",
       "updated_at": "2026-12-10T03:24:13.824Z",
       "verification": {
-        "state": "in_progress",
-        "criteria_passed": 0,
+        "state": "verified",
+        "criteria_passed": 6,
         "criteria_total": 6,
-        "verified_at": null,
-        "commit_sha": null,
-        "commit_url": null,
-        "commit_at": null,
-        "points_awarded": null,
-        "outstanding": [
-          "Given the demo, when demo/index.html is opened, then every screen in its navigation is reachable and every record opens one level down.",
-          "Given any demo screen, when it is shown, then a permanent banner says the data is sample data and names the plan version the demo was built from.",
-          "Given the demo, when any screen renders, then demo/demo-spec.json is committed in this repo and every screen, row and count comes from that file rather than from values typed into the page.",
-          "Given .colaberry/plan.json, when the demo is built, then every story with a workspace has a screen or a stated reason for having none, and every agent and every guardrail in the plan appears in the demo.",
-          "Given the Command Center, when it is opened, then it links to the demo and shows none of the demo's sample values as its own.",
-          "Trust — no sample row breaks a guardrail in the plan, and no restricted field holds a value."
-        ]
+        "verified_at": "2026-12-10T03:24:41.617Z",
+        "commit_sha": "7f90d50936001da85c3aa30ba0fee89e0fc2a056",
+        "commit_url": "https://github.com/peacecrowne-oss/Grant-and-Contract-Management-Solution/commit/7f90d50936001da85c3aa30ba0fee89e0fc2a056",
+        "commit_at": "2026-12-10T03:24:34Z",
+        "points_awarded": 27,
+        "outstanding": []
       }
     }
   ]
