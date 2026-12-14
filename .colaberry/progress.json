@@ -3,13 +3,13 @@
   "project": "TxDOT Grant and Contract Management Solution",
   "totals": {
     "stories_total": 30,
-    "stories_verified": 8,
+    "stories_verified": 9,
     "stories_submitted": 0,
-    "stories_in_progress": 22,
+    "stories_in_progress": 21,
     "stories_not_started": 0,
     "criteria_total": 95,
-    "criteria_passed": 29,
-    "points_awarded": 216
+    "criteria_passed": 32,
+    "points_awarded": 243
   },
   "stories": [
     {
@@ -285,19 +285,15 @@
       "notes": "Approved documents are routed to up to ten signers in order through the e-signature gateway (explicit timeout, 3 capped retries, idempotency key per request; an in-process simulator answers when ESIGN_URL is unset). Each signature moves the document on; the last one sets it to executed, and the status change is checked inside the transaction. Provider failure leaves the document approved, marks the request failed, alerts the owner and is retryable without duplicates (tested). Route, sign, decline, execute, denied and failed attempts are all audited with the person and a timestamp. Not yet in the web UI: API only.",
       "updated_at": "2026-12-14T03:56:55.000Z",
       "verification": {
-        "state": "in_progress",
-        "criteria_passed": 0,
+        "state": "verified",
+        "criteria_passed": 3,
         "criteria_total": 3,
-        "verified_at": null,
-        "commit_sha": null,
-        "commit_url": null,
-        "commit_at": null,
-        "points_awarded": null,
-        "outstanding": [
-          "Given a document, when signature is required, then it is routed for electronic signature.",
-          "Given a document, when signed, then the system updates the status.",
-          "Trust: The system logs all signature actions with user details."
-        ]
+        "verified_at": "2026-12-14T04:01:53.248Z",
+        "commit_sha": "b3ae9dae174eb7332af67403ec6fbff5f4c13082",
+        "commit_url": "https://github.com/peacecrowne-oss/Grant-and-Contract-Management-Solution/commit/b3ae9dae174eb7332af67403ec6fbff5f4c13082",
+        "commit_at": "2026-12-14T04:01:43Z",
+        "points_awarded": 27,
+        "outstanding": []
       }
     },
     {
