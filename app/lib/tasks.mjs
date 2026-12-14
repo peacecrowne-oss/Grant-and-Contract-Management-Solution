@@ -3,7 +3,7 @@
 // work they were not told about.
 import { newId, nowIso, one, all, run, tx } from './db.mjs';
 import { AppError, audit, requirePerm, bad, notFound, str, isoDate, userById } from './core.mjs';
-import { getDocumentRaw } from './documents.mjs';
+import { visibleDocument } from './documents.mjs';
 import { notify } from './notify.mjs';
 
 function assigneeOf(db, id) {
@@ -19,7 +19,7 @@ function failed(db, actor, action, err, detail) {
 export function createTask(db, actor, docId, body) {
   requirePerm(db, actor, 'task.create', { entity: 'document', entityId: docId, documentId: docId });
   try {
-    const doc = getDocumentRaw(db, docId);
+    const doc = visibleDocument(db, actor, docId);
     const summary = str(body, 'summary', { max: 300 });
     const due_on = isoDate(body, 'due_on');
     const who = assigneeOf(db, body.assigned_to);

@@ -2,9 +2,10 @@
 // A route is a list of steps grouped into tiers. Every step in a tier is reviewed at the same time
 // by a different person; the next tier opens only when every review in the tier before is approved.
 import { newId, nowIso, one, all, run, tx } from './db.mjs';
-import { AppError, audit, requirePerm, bad, notFound, conflict, str } from './core.mjs';
-import { DOCUMENT_TYPES, getDocumentRaw } from './documents.mjs';
+import { AppError, audit, requirePerm, bad, notFound, conflict, str, canSeeSegment, userById } from './core.mjs';
+import { DOCUMENT_TYPES, getDocumentRaw, visibleDocument } from './documents.mjs';
 import { notify } from './notify.mjs';
+import { enforceTimeFrames } from './deadlines.mjs';
 
 export function listWorkflows(db, actor) {
   requirePerm(db, actor, 'document.search');
@@ -49,11 +50,12 @@ export function defineWorkflow(db, actor, body) {
 
 // Choose who reviews one step: someone holding the step's role, not the document's owner,
 // preferring the document's own district, then whoever has the fewest reviews waiting.
+// Only someone who can see the document under data segregation is eligible.
 function pickReviewer(db, doc, step) {
-  return one(db, `SELECT u.id, u.name FROM app_user u WHERE u.role_id = ? AND u.id <> ? AND u.is_external = 0
+  return all(db, `SELECT u.id, u.name FROM app_user u WHERE u.role_id = ? AND u.id <> ? AND u.is_external = 0
     ORDER BY (u.org_segment_id = ?) DESC,
-             (SELECT COUNT(*) FROM review r WHERE r.reviewer_id = u.id AND r.decision = 'pending') ASC, u.name ASC LIMIT 1`,
-  step.approver_role_id, doc.owner_id, doc.org_segment_id);
+             (SELECT COUNT(*) FROM review r WHERE r.reviewer_id = u.id AND r.decision = 'pending') ASC, u.name ASC`,
+  step.approver_role_id, doc.owner_id, doc.org_segment_id).find((u) => canSeeSegment(db, userById(db, u.id), doc.org_segment_id)) || null;
 }
 
 /**
@@ -104,13 +106,14 @@ function routingFailed(db, actor, doc, action, err) {
 
 export function startWorkflow(db, actor, docId) {
   requirePerm(db, actor, 'workflow.start', { entity: 'document', entityId: docId, documentId: docId });
-  const doc = getDocumentRaw(db, docId);
+  const doc = visibleDocument(db, actor, docId);
   if (doc.status !== 'draft') throw conflict(`Only a draft can be sent for review; this one is ${doc.status.replace('_', ' ')}`);
   if (!doc.workflow_definition_id) {
     const err = conflict(`No approval route is defined for ${doc.document_type.replace('_', ' ')} documents`, { step: '' });
     audit(db, { actor, action: 'workflow.start', entity: 'document', entityId: docId, documentId: docId, outcome: 'failed', detail: { reason: err.message } });
     throw err;
   }
+  enforceTimeFrames(db, actor, doc); // STORY-022: an overdue required document blocks review
   try {
     return tx(db, () => {
       run(db, `UPDATE document SET status = 'in_review', review_round = review_round + 1 WHERE id = ?`, docId);
@@ -126,7 +129,7 @@ export function startWorkflow(db, actor, docId) {
 // Retry routing for a document whose next tier could not be assigned earlier.
 export function retryRouting(db, actor, docId) {
   requirePerm(db, actor, 'workflow.start', { entity: 'document', entityId: docId, documentId: docId });
-  const doc = getDocumentRaw(db, docId);
+  const doc = visibleDocument(db, actor, docId);
   try {
     return tx(db, () => advance(db, actor, docId));
   } catch (err) {

@@ -9,7 +9,8 @@ export const nowIso = () => new Date().toISOString();
 
 const SCHEMA = `
 CREATE TABLE IF NOT EXISTS org_segment (
-  id TEXT PRIMARY KEY, name TEXT NOT NULL, kind TEXT NOT NULL CHECK (kind IN ('district','division','office')));
+  id TEXT PRIMARY KEY, name TEXT NOT NULL, kind TEXT NOT NULL CHECK (kind IN ('agency','district','division','office')),
+  parent_id TEXT REFERENCES org_segment(id));          -- added: TxDOT's structure as a tree (STORY-013)
 CREATE TABLE IF NOT EXISTS role (
   id TEXT PRIMARY KEY, name TEXT NOT NULL UNIQUE, description TEXT NOT NULL DEFAULT '');
 CREATE TABLE IF NOT EXISTS role_permission (            -- added: the permissions a role grants
@@ -61,6 +62,76 @@ CREATE TABLE IF NOT EXISTS audit_event (
 CREATE TABLE IF NOT EXISTS idempotency (                -- added: replayed POSTs return the first answer
   key TEXT NOT NULL, user_id TEXT NOT NULL, route TEXT NOT NULL, status INTEGER NOT NULL, body TEXT NOT NULL,
   created_at TEXT NOT NULL, PRIMARY KEY (key, user_id));
+CREATE TABLE IF NOT EXISTS signature_request (         -- STORY-005
+  id TEXT PRIMARY KEY, document_id TEXT NOT NULL REFERENCES document(id), signer_id TEXT NOT NULL REFERENCES app_user(id),
+  sign_order INTEGER NOT NULL DEFAULT 1,
+  status TEXT NOT NULL CHECK (status IN ('queued','sent','signed','declined','expired','failed')),
+  provider_ref TEXT, error TEXT, signature_name TEXT, declined_reason TEXT,
+  created_by TEXT NOT NULL REFERENCES app_user(id), created_at TEXT NOT NULL, sent_at TEXT, signed_at TEXT);
+CREATE TABLE IF NOT EXISTS application (               -- STORY-007, 015
+  id TEXT PRIMARY KEY, applicant_id TEXT NOT NULL REFERENCES app_user(id), document_id TEXT REFERENCES document(id),
+  org_segment_id TEXT NOT NULL REFERENCES org_segment(id), applicant_org TEXT NOT NULL DEFAULT '', project_title TEXT NOT NULL DEFAULT '',
+  form TEXT NOT NULL DEFAULT '{}', budget TEXT NOT NULL DEFAULT '[]', budget_total REAL,
+  status TEXT NOT NULL CHECK (status IN ('saved','submitted','under_review','approved','declined')),
+  revision INTEGER NOT NULL DEFAULT 1, saved_at TEXT NOT NULL, submitted_at TEXT);
+CREATE TABLE IF NOT EXISTS note (                      -- STORY-008
+  id TEXT PRIMARY KEY, application_id TEXT REFERENCES application(id), document_id TEXT REFERENCES document(id),
+  author_id TEXT NOT NULL REFERENCES app_user(id), body TEXT NOT NULL, created_at TEXT NOT NULL, updated_at TEXT, revision INTEGER NOT NULL DEFAULT 1);
+CREATE TABLE IF NOT EXISTS file_blob (                 -- STORY-016: file bytes, stored once per content hash
+  sha256 TEXT PRIMARY KEY, bytes BLOB NOT NULL, size INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS attachment (                -- STORY-016
+  id TEXT PRIMARY KEY, application_id TEXT REFERENCES application(id), document_id TEXT REFERENCES document(id),
+  kind TEXT NOT NULL DEFAULT 'supporting', file_name TEXT NOT NULL,
+  file_type TEXT NOT NULL CHECK (file_type IN ('pdf','docx','xlsx','image','csv')), size INTEGER NOT NULL,
+  sha256 TEXT NOT NULL REFERENCES file_blob(sha256), uploaded_by TEXT NOT NULL REFERENCES app_user(id), uploaded_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS agreement (                 -- STORY-017
+  id TEXT PRIMARY KEY, name TEXT NOT NULL, document_id TEXT REFERENCES document(id), org_segment_id TEXT NOT NULL REFERENCES org_segment(id),
+  agreement_type TEXT NOT NULL CHECK (agreement_type IN ('project','grant','contract','work_authorization','ramp')),
+  prime_contractor TEXT NOT NULL, value REAL NOT NULL CHECK (value > 0),
+  status TEXT NOT NULL CHECK (status IN ('active','amended','closed')), starts_on TEXT NOT NULL, ends_on TEXT NOT NULL,
+  revision INTEGER NOT NULL DEFAULT 1, created_by TEXT NOT NULL REFERENCES app_user(id), created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS amendment (                 -- STORY-017
+  id TEXT PRIMARY KEY, agreement_id TEXT NOT NULL REFERENCES agreement(id), reason TEXT NOT NULL, changes TEXT NOT NULL, before TEXT NOT NULL,
+  base_revision INTEGER NOT NULL, status TEXT NOT NULL CHECK (status IN ('in_review','approved','rejected')), effective_on TEXT NOT NULL,
+  created_by TEXT NOT NULL REFERENCES app_user(id), created_at TEXT NOT NULL, decided_by TEXT REFERENCES app_user(id), decided_at TEXT, decision_note TEXT);
+CREATE TABLE IF NOT EXISTS submission_deadline (       -- STORY-022
+  id TEXT PRIMARY KEY, document_type TEXT NOT NULL, required_document TEXT NOT NULL, days_after_open INTEGER NOT NULL CHECK (days_after_open BETWEEN 1 AND 365),
+  alert_days_before INTEGER NOT NULL DEFAULT 3 CHECK (alert_days_before BETWEEN 0 AND 60), active INTEGER NOT NULL DEFAULT 1,
+  set_by TEXT NOT NULL REFERENCES app_user(id), set_at TEXT NOT NULL, UNIQUE (document_type, required_document));
+CREATE TABLE IF NOT EXISTS payment_transaction (       -- STORY-012, 024
+  id TEXT PRIMARY KEY, agreement_id TEXT NOT NULL REFERENCES agreement(id), kind TEXT NOT NULL CHECK (kind IN ('payment','reimbursement','refund')),
+  amount REAL NOT NULL CHECK (amount > 0), invoice_ref TEXT NOT NULL, related_payment_id TEXT REFERENCES payment_transaction(id),
+  status TEXT NOT NULL CHECK (status IN ('pending','approved','sent','paid','rejected','failed')),
+  idempotency_key TEXT NOT NULL UNIQUE, peoplesoft_ref TEXT, error TEXT, attempts INTEGER NOT NULL DEFAULT 0,
+  requested_by TEXT NOT NULL REFERENCES app_user(id), requested_at TEXT NOT NULL, approved_by TEXT REFERENCES app_user(id), sent_at TEXT, paid_at TEXT,
+  UNIQUE (agreement_id, kind, invoice_ref));
+CREATE TABLE IF NOT EXISTS invoice (                   -- STORY-018
+  id TEXT PRIMARY KEY, payment_transaction_id TEXT NOT NULL UNIQUE REFERENCES payment_transaction(id), invoice_no TEXT NOT NULL UNIQUE,
+  amount REAL NOT NULL, billing TEXT NOT NULL, issued_on TEXT NOT NULL, created_by TEXT NOT NULL REFERENCES app_user(id), created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS email_outbox (              -- STORY-009: email copies of messages, retried until sent
+  id TEXT PRIMARY KEY, message_id TEXT NOT NULL UNIQUE REFERENCES message(id), to_address TEXT NOT NULL,
+  status TEXT NOT NULL CHECK (status IN ('queued','sent','failed')), attempts INTEGER NOT NULL DEFAULT 0, last_error TEXT, sent_at TEXT);
+CREATE TABLE IF NOT EXISTS field_permission (          -- STORY-019
+  role_id TEXT NOT NULL REFERENCES role(id), entity TEXT NOT NULL, field TEXT NOT NULL,
+  access TEXT NOT NULL CHECK (access IN ('hidden','read','edit')), PRIMARY KEY (role_id, entity, field));
+CREATE TABLE IF NOT EXISTS external_status (           -- STORY-020: what external users see for each status
+  document_type TEXT NOT NULL, status TEXT NOT NULL, label TEXT, visible INTEGER NOT NULL DEFAULT 1, PRIMARY KEY (document_type, status));
+CREATE TABLE IF NOT EXISTS saved_report (              -- STORY-010, 026
+  id TEXT PRIMARY KEY, name TEXT NOT NULL, owner_id TEXT NOT NULL REFERENCES app_user(id), query TEXT NOT NULL,
+  chart TEXT, export_format TEXT, created_at TEXT NOT NULL, updated_at TEXT NOT NULL, revision INTEGER NOT NULL DEFAULT 1);
+CREATE TABLE IF NOT EXISTS user_preference (           -- STORY-011
+  user_id TEXT NOT NULL REFERENCES app_user(id), key TEXT NOT NULL, value TEXT NOT NULL, updated_at TEXT NOT NULL, PRIMARY KEY (user_id, key));
+CREATE TABLE IF NOT EXISTS system_state (              -- STORY-025: when outside data was last refreshed
+  key TEXT PRIMARY KEY, value TEXT NOT NULL, updated_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS field_definition (          -- STORY-027: fields added without code changes
+  id TEXT PRIMARY KEY, entity TEXT NOT NULL CHECK (entity IN ('document','application')), document_type TEXT,
+  name TEXT NOT NULL, label TEXT NOT NULL, type TEXT NOT NULL CHECK (type IN ('text','number','money','percent','date','email')),
+  required INTEGER NOT NULL DEFAULT 0, active INTEGER NOT NULL DEFAULT 1, created_by TEXT NOT NULL REFERENCES app_user(id), created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS enhancement_proposal (      -- STORY-027
+  id TEXT PRIMARY KEY, title TEXT NOT NULL, description TEXT NOT NULL, kind TEXT NOT NULL CHECK (kind IN ('field','form','feature')),
+  spec TEXT NOT NULL DEFAULT '{}', compatibility TEXT NOT NULL DEFAULT '{}',
+  status TEXT NOT NULL CHECK (status IN ('proposed','accepted','rejected','applied')),
+  proposed_by TEXT NOT NULL REFERENCES app_user(id), created_at TEXT NOT NULL, decided_by TEXT REFERENCES app_user(id), decided_at TEXT);
 CREATE TRIGGER IF NOT EXISTS audit_is_append_only_u BEFORE UPDATE ON audit_event BEGIN SELECT RAISE(ABORT, 'audit_event is append-only'); END;
 CREATE TRIGGER IF NOT EXISTS audit_is_append_only_d BEFORE DELETE ON audit_event BEGIN SELECT RAISE(ABORT, 'audit_event is append-only'); END;
 `;

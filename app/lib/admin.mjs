@@ -1,6 +1,7 @@
 // Roles, permissions and role assignments (STORY-028), plus reading the audit trail.
 import { newId, one, all, run, tx } from './db.mjs';
 import { AppError, PERMISSIONS, audit, requirePerm, bad, notFound, conflict, str, publicUser, userById } from './core.mjs';
+import { checkFieldRules, writeFieldRules } from './security.mjs';
 
 function checkPerms(list) {
   if (!Array.isArray(list)) throw bad('permissions must be a list', { field: 'permissions' });
@@ -31,13 +32,16 @@ export function createRole(db, actor, body) {
     const name = str(body, 'name', { max: 80 });
     const description = str(body, 'description', { max: 300, required: false }) || '';
     const perms = checkPerms(body.permissions || []);
+    // A new role may carry field-level rules from the start (STORY-019).
+    const fields = body.fields ? checkFieldRules(body.fields) : [];
     return tx(db, () => {
       if (one(db, 'SELECT id FROM role WHERE name = ?', name)) throw conflict(`A role named ${name} already exists`);
       const id = newId('ro');
       run(db, 'INSERT INTO role (id, name, description) VALUES (?,?,?)', id, name, description);
       for (const p of perms) run(db, 'INSERT INTO role_permission (role_id, permission) VALUES (?,?)', id, p);
-      audit(db, { actor, action: 'role.create', entity: 'role', entityId: id, detail: { name, permissions: perms } });
-      return { id, name, description, permissions: perms };
+      writeFieldRules(db, id, fields);
+      audit(db, { actor, action: 'role.create', entity: 'role', entityId: id, detail: { admin_id: actor.id, name, permissions: perms, fields: fields.filter((f) => f.access !== 'edit') } });
+      return { id, name, description, permissions: perms, fields };
     });
   } catch (err) { recordFailure(db, actor, 'role.create', err, { body }); throw err; }
 }

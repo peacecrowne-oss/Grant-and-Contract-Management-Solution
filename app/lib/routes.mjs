@@ -3,13 +3,14 @@ import { all } from './db.mjs';
 import { AppError, PERMISSIONS, audit, userById, publicUser } from './core.mjs';
 import { router, startSession, endSession } from './http.mjs';
 import { listRoles, createRole, setRolePermissions, assignRole, listUsers, readAudit } from './admin.mjs';
-import { DOCUMENT_TYPES, STATUSES, searchDocuments, createDocument, getDocument } from './documents.mjs';
+import { DOCUMENT_TYPES, STATUSES, searchDocuments, createDocument, getDocument, visibleDocument } from './documents.mjs';
 import { listWorkflows, defineWorkflow, startWorkflow, retryRouting, myReviews, decideReview } from './workflow.mjs';
 import { createTask, reassignTask, updateTask, myTasks } from './tasks.mjs';
 import { generateDocument, readVersion, TEMPLATES } from './generate.mjs';
 import { inbox, markRead } from './notify.mjs';
+import { routeForSignature, mySignatures, signOrDecline, documentSignatures } from './signatures.mjs';
 
-export function buildRoutes({ devSignIn = true } = {}) {
+export function buildRoutes({ devSignIn = true, gw } = {}) {
   const r = router();
   const me = ({ db, user }) => publicUser(db, user);
 
@@ -45,6 +46,11 @@ export function buildRoutes({ devSignIn = true } = {}) {
   r.add('POST', '/api/documents/:id/generate', ({ db, user, params, body }) => generateDocument(db, user, params.id, body));
   r.add('GET', '/api/documents/:id/versions/:no', ({ db, user, params }) => readVersion(db, user, params.id, params.no));
   r.add('POST', '/api/documents/:id/tasks', ({ db, user, params, body }) => createTask(db, user, params.id, body));
+
+  r.add('POST', '/api/documents/:id/signatures', ({ db, user, params, body }) => routeForSignature(db, gw, user, params.id, body));
+  r.add('GET', '/api/documents/:id/signatures', ({ db, user, params }) => { visibleDocument(db, user, params.id); return documentSignatures(db, params.id); });
+  r.add('GET', '/api/signatures/mine', ({ db, user }) => mySignatures(db, user));
+  r.add('POST', '/api/signatures/:id/decision', async ({ db, user, params, body }) => ({ __status: 200, __body: await signOrDecline(db, gw, user, params.id, body) }));
 
   r.add('GET', '/api/workflows', ({ db, user }) => listWorkflows(db, user));
   r.add('POST', '/api/workflows', ({ db, user, body }) => defineWorkflow(db, user, body));

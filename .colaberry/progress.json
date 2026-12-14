@@ -258,21 +258,32 @@
       "criteria": [
         {
           "text": "Given a document, when signature is required, then it is routed for electronic signature.",
-          "passed": false
+          "passed": true
         },
         {
           "text": "Given a document, when signed, then the system updates the status.",
-          "passed": false
+          "passed": true
         },
         {
           "text": "Trust: The system logs all signature actions with user details.",
-          "passed": false
+          "passed": true
         }
       ],
-      "files_touched": [],
-      "tests_added": [],
-      "notes": null,
-      "updated_at": null,
+      "files_touched": [
+        "app/lib/signatures.mjs",
+        "app/lib/gateways.mjs",
+        "app/lib/routes.mjs",
+        "app/lib/db.mjs",
+        "app/lib/core.mjs",
+        "app/lib/seed.mjs",
+        "app/server.mjs",
+        "app/test/helpers.mjs"
+      ],
+      "tests_added": [
+        "app/test/signatures.test.mjs"
+      ],
+      "notes": "Approved documents are routed to up to ten signers in order through the e-signature gateway (explicit timeout, 3 capped retries, idempotency key per request; an in-process simulator answers when ESIGN_URL is unset). Each signature moves the document on; the last one sets it to executed, and the status change is checked inside the transaction. Provider failure leaves the document approved, marks the request failed, alerts the owner and is retryable without duplicates (tested). Route, sign, decline, execute, denied and failed attempts are all audited with the person and a timestamp. Not yet in the web UI: API only.",
+      "updated_at": "2026-12-14T03:56:55.000Z",
       "verification": {
         "state": "in_progress",
         "criteria_passed": 0,

@@ -53,7 +53,7 @@ test('task creation that fails is refused and logged', async () => {
 test('if the assignment notice cannot be sent, the task is not assigned', async () => {
   app.db.exec(`CREATE TRIGGER notices_down BEFORE INSERT ON message BEGIN SELECT RAISE(ABORT, 'message store unavailable'); END;`);
   try {
-    const r = await rosa.post('/api/documents/doc_wa07/tasks', { summary: 'Silent task', assigned_to: 'au_priya' });
+    const r = await rosa.post('/api/documents/doc_fy28/tasks', { summary: 'Silent task', assigned_to: 'au_priya' });
     assert.equal(r.status, 500);
   } finally { app.db.exec('DROP TRIGGER notices_down'); }
   assert.equal(app.db.prepare("SELECT COUNT(*) n FROM task WHERE summary = 'Silent task'").get().n, 0);

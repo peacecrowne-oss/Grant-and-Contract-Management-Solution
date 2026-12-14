@@ -3,11 +3,11 @@ import { createApp } from '../server.mjs';
 
 export async function startApp() {
   const errors = [];
-  const { server, db } = createApp({ dbFile: ':memory:', log: { error: (...a) => errors.push(a.join(' ')) } });
+  const { server, db, gw } = createApp({ dbFile: ':memory:', log: { error: (...a) => errors.push(a.join(' ')) } });
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
   const base = `http://127.0.0.1:${server.address().port}`;
   const close = () => new Promise((r) => { server.closeAllConnections(); server.close(() => { db.close(); r(); }); });
-  return { base, db, errors, close, as: (userId) => client(base, userId) };
+  return { base, db, gw, errors, close, as: (userId) => client(base, userId) };
 }
 
 export async function client(base, userId) {

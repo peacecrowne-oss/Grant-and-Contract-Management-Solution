@@ -31,11 +31,11 @@ test('everything already known is carried into the generated document', async ()
 });
 
 test('missing information is generated with a warning', async () => {
-  const r = await rosa.post('/api/documents/doc_wa07/generate', {});
-  // doc_wa07 is Marcus's, but a coordinator may generate it
+  const marcus = await app.as('au_marcus');
+  const r = await marcus.post('/api/documents/doc_wa07/generate', {});
   assert.equal(r.status, 201);
   assert.deepEqual(r.body.warnings, ['Missing amount', 'Missing start date']);
-  const doc = await rosa.get('/api/documents/doc_wa07');
+  const doc = await marcus.get('/api/documents/doc_wa07');
   assert.deepEqual(doc.body.versions.at(-1).warnings, ['Missing amount', 'Missing start date']);
 });
 
@@ -61,8 +61,9 @@ test('a user without permission cannot generate', async () => {
 
 test('a retried generation with the same key makes one version', async () => {
   const h = { 'Idempotency-Key': 'gen-drainage-1' };
-  const a = await rosa.post('/api/documents/doc_drainage/generate', {}, h);
-  const b = await rosa.post('/api/documents/doc_drainage/generate', {}, h);
+  const marcus = await app.as('au_marcus');
+  const a = await marcus.post('/api/documents/doc_drainage/generate', {}, h);
+  const b = await marcus.post('/api/documents/doc_drainage/generate', {}, h);
   assert.equal(a.body.version_no, b.body.version_no);
   assert.equal(app.db.prepare("SELECT COUNT(*) n FROM document_version WHERE document_id = 'doc_drainage'").get().n, 2);
 });
@@ -70,6 +71,6 @@ test('a retried generation with the same key makes one version', async () => {
 test('every generation is logged with a timestamp and the person', () => {
   const ok = auditRows(app.db, "action = 'document.generate' AND outcome = 'ok'");
   assert.equal(ok.length, 4);
-  assert.ok(ok.every((a) => a.actor_id === 'au_rosa' && !Number.isNaN(Date.parse(a.at)) && JSON.parse(a.detail).version_no));
+  assert.ok(ok.every((a) => ['au_rosa', 'au_marcus'].includes(a.actor_id) && !Number.isNaN(Date.parse(a.at)) && JSON.parse(a.detail).version_no));
   assert.equal(auditRows(app.db, "action = 'document.generate' AND outcome = 'failed'").length, 2);
 });

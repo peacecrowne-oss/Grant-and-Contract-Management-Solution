@@ -6,16 +6,19 @@ import { checksum } from './documents.mjs';
 
 const ALL = Object.keys(PERMISSIONS);
 const ROLES = [
-  ['ro_admin', 'Administrator', 'Manages roles, permissions and approval routes.', ALL],
-  ['ro_coord', 'Grants coordinator', 'Initiates documents, sends them for review and assigns the work.', ['document.search', 'document.create', 'document.generate', 'workflow.start', 'review.decide', 'task.create', 'task.update']],
-  ['ro_compliance', 'Compliance reviewer', 'Reviews documents for program compliance.', ['document.search', 'review.decide', 'task.update']],
-  ['ro_finance', 'Finance officer', 'Reviews budgets and payments.', ['document.search', 'review.decide', 'task.update']],
-  ['ro_legal', 'Legal reviewer', 'Reviews contract and solicitation terms.', ['document.search', 'review.decide', 'task.update']],
-  ['ro_director', 'District director', 'Gives final approval for the district.', ['document.search', 'review.decide', 'task.create', 'task.update']],
-  ['ro_auditor', 'Auditor', 'Reads documents and the audit trail; changes nothing.', ['document.search', 'audit.read']],
-  ['ro_external', 'External partner', 'An applicant or contractor outside TxDOT.', ['task.update']],
+  ['ro_admin', 'Administrator', 'Manages roles, permissions, structure and approval routes.', ALL],
+  ['ro_coord', 'Grants coordinator', 'Initiates documents, sends them for review and signature, and assigns the work.', ['document.search', 'document.create', 'document.edit', 'document.generate', 'workflow.start', 'review.decide', 'task.create', 'task.update', 'signature.route', 'application.review', 'note.write', 'message.send', 'agreement.manage', 'deadline.manage', 'payment.request', 'invoice.manage', 'report.run']],
+  ['ro_compliance', 'Compliance reviewer', 'Reviews documents for program compliance.', ['document.search', 'review.decide', 'task.update', 'application.review', 'note.write', 'report.run']],
+  ['ro_finance', 'Finance officer', 'Reviews budgets, approves payments and sends them to PeopleSoft.', ['document.search', 'review.decide', 'task.update', 'note.write', 'payment.submit', 'invoice.manage', 'agreement.approve', 'report.run', 'segment.all']],
+  ['ro_legal', 'Legal reviewer', 'Reviews contract and solicitation terms.', ['document.search', 'review.decide', 'task.update', 'note.write', 'agreement.approve']],
+  ['ro_director', 'District director', 'Gives final approval for the district.', ['document.search', 'review.decide', 'task.create', 'task.update', 'message.send', 'agreement.approve', 'report.run']],
+  ['ro_auditor', 'Auditor', 'Reads documents, reports and the audit trail across TxDOT; changes nothing.', ['document.search', 'audit.read', 'report.run', 'segment.all']],
+  ['ro_architect', 'Solution architect', 'Proposes and applies enhancements such as new fields and forms.', ['document.search', 'system.architect', 'report.run']],
+  ['ro_external', 'External partner', 'An applicant or contractor outside TxDOT.', ['task.update', 'application.submit', 'note.write']],
 ];
-const SEGMENTS = [['os_central', 'Central District', 'district'], ['os_coastal', 'Coastal District', 'district'], ['os_north', 'North District', 'district'], ['os_finance', 'Finance Division', 'division']];
+// TxDOT's structure: the agency at the root, districts and divisions under it, offices under districts.
+const SEGMENTS = [['os_txdot', 'TxDOT', 'agency', null], ['os_central', 'Central District', 'district', 'os_txdot'], ['os_coastal', 'Coastal District', 'district', 'os_txdot'],
+  ['os_north', 'North District', 'district', 'os_txdot'], ['os_finance', 'Finance Division', 'division', 'os_txdot'], ['os_central_bridge', 'Central District bridge office', 'office', 'os_central']];
 const PEOPLE = [
   ['au_rosa', 'Rosa Vega', 'rosa.vega@example.com', 0, 'ro_coord', 'os_central'],
   ['au_marcus', 'Marcus Bell', 'marcus.bell@example.com', 0, 'ro_coord', 'os_coastal'],
@@ -25,8 +28,11 @@ const PEOPLE = [
   ['au_alicia', 'Alicia Moreno', 'alicia.moreno@example.com', 0, 'ro_director', 'os_central'],
   ['au_jordan', 'Jordan Lee', 'jordan.lee@example.com', 0, 'ro_admin', 'os_central'],
   ['au_grace', 'Grace Kim', 'grace.kim@example.com', 0, 'ro_auditor', 'os_central'],
-  ['au_imani', 'Imani Flores', 'imani.flores@example.com', 1, 'ro_external', null],
-  ['au_sam', 'Sam Quinn', 'sam.quinn@example.com', 1, 'ro_external', null],
+  ['au_noah', 'Noah Patel', 'noah.patel@example.com', 0, 'ro_architect', 'os_txdot'],
+  ['au_lena', 'Lena Ortiz', 'lena.ortiz@example.com', 0, 'ro_compliance', 'os_coastal'],
+  ['au_omar', 'Omar Haddad', 'omar.haddad@example.com', 0, 'ro_director', 'os_coastal'],
+  ['au_imani', 'Imani Flores', 'imani.flores@example.com', 1, 'ro_external', 'os_central'],
+  ['au_sam', 'Sam Quinn', 'sam.quinn@example.com', 1, 'ro_external', 'os_central'],
 ];
 // [id, name, type, steps: [name, tier, role]]. Project programming has no route yet, on purpose:
 // sending one for review shows what happens when no route exists.
@@ -49,7 +55,7 @@ const DOCS = [
 export function seedIfEmpty(db) {
   if (one(db, 'SELECT COUNT(*) n FROM role').n > 0) return false;
   tx(db, () => {
-    for (const [id, name, kind] of SEGMENTS) run(db, 'INSERT INTO org_segment (id, name, kind) VALUES (?,?,?)', id, name, kind);
+    for (const [id, name, kind, parent] of SEGMENTS) run(db, 'INSERT INTO org_segment (id, name, kind, parent_id) VALUES (?,?,?,?)', id, name, kind, parent);
     for (const [id, name, desc, perms] of ROLES) {
       run(db, 'INSERT INTO role (id, name, description) VALUES (?,?,?)', id, name, desc);
       for (const p of perms) run(db, 'INSERT INTO role_permission (role_id, permission) VALUES (?,?)', id, p);
@@ -67,6 +73,15 @@ export function seedIfEmpty(db) {
       const content = JSON.stringify({ title, document_type: type, ...data });
       run(db, `INSERT INTO document_version (id, document_id, version_no, change_summary, content, checksum, created_by, created_at) VALUES (?,?,1,'Initiated',?,?,?,?)`, `${id}_v1`, id, content, checksum(content), owner, at);
     }
+    // What external partners see: internal review states collapse into "Under review".
+    for (const [st, label, vis] of [['draft', 'Not yet submitted', 1], ['in_review', 'Under review', 1], ['approved', 'Under review', 1], ['awaiting_signature', 'Ready for your signature', 1], ['executed', 'Executed', 1], ['closed', 'Closed', 1], ['rejected', 'Not approved', 1]])
+      run(db, "INSERT INTO external_status (document_type, status, label, visible) VALUES ('*',?,?,?)", st, label, vis);
+    // Required documents and their time frames.
+    run(db, `INSERT INTO submission_deadline (id, document_type, required_document, days_after_open, alert_days_before, set_by, set_at) VALUES ('sd_resolution','grant','County resolution',10,3,'au_rosa',?)`, at);
+    run(db, `INSERT INTO submission_deadline (id, document_type, required_document, days_after_open, alert_days_before, set_by, set_at) VALUES ('sd_bond','contract','Performance bond',14,3,'au_rosa',?)`, at);
+    // One executed agreement to pay against.
+    run(db, `INSERT INTO agreement (id, name, document_id, org_segment_id, agreement_type, prime_contractor, value, status, starts_on, ends_on, created_by, created_at)
+             VALUES ('ag_loop12','Loop 12 resurfacing','doc_loop12','os_central','contract','Redmesa Paving Co.',4800000,'active','2027-03-01','2028-02-29','au_rosa',?)`, at);
     run(db, `INSERT INTO audit_event (id, at, actor_id, action, outcome, detail) VALUES ('ae_seed', ?, NULL, 'system.seed', 'ok', '{}')`, at);
   });
   return true;

@@ -1,7 +1,7 @@
 // Search and initiate documents (STORY-001).
 import { createHash } from 'node:crypto';
 import { newId, nowIso, one, all, run, tx } from './db.mjs';
-import { AppError, audit, requirePerm, bad, notFound, str, isoDate } from './core.mjs';
+import { AppError, audit, requirePerm, bad, notFound, str, isoDate, scopeSql, assertSegment, redact } from './core.mjs';
 
 export const DOCUMENT_TYPES = ['project_programming', 'grant', 'rfq', 'rfp', 'contract', 'work_authorization', 'compliance'];
 export const STATUSES = ['draft', 'in_review', 'approved', 'awaiting_signature', 'executed', 'closed', 'rejected'];
@@ -25,7 +25,8 @@ export function searchDocuments(db, actor, q) {
   if (q.org_segment_id) { where.push('d.org_segment_id = ?'); p.push(q.org_segment_id); }
   if (q.owner_id) { where.push('d.owner_id = ?'); p.push(q.owner_id); }
   if (q.due_before) { where.push('d.due_at <= ?'); p.push(q.due_before); }
-  const clause = where.length ? 'WHERE ' + where.join(' AND ') : '';
+  const scope = scopeSql(db, actor, 'd.org_segment_id'); where.push(scope.sql); p.push(...scope.params);
+  const clause = 'WHERE ' + where.join(' AND ');
   const limit = Math.min(Math.max(parseInt(q.limit, 10) || 50, 1), 200);
   const offset = Math.max(parseInt(q.offset, 10) || 0, 0);
   const total = one(db, `SELECT COUNT(*) n FROM document d ${clause}`, ...p).n;
@@ -48,6 +49,7 @@ export function createDocument(db, actor, body) {
     const data = cleanData(body.data);
     return tx(db, () => {
       if (!one(db, 'SELECT id FROM org_segment WHERE id = ?', org_segment_id)) throw bad('Unknown district or division', { field: 'org_segment_id' });
+      assertSegment(db, actor, org_segment_id, { what: 'District or division' });
       const wf = one(db, 'SELECT id FROM workflow_definition WHERE document_type = ? AND is_active = 1', document_type);
       const id = newId('doc'); const at = nowIso();
       run(db, `INSERT INTO document (id, title, document_type, status, workflow_definition_id, org_segment_id, owner_id, opened_at, due_at, data)
@@ -72,9 +74,18 @@ export function getDocumentRaw(db, id) {
   return { ...d, data: JSON.parse(d.data) };
 }
 
+// Load a document the actor is allowed to see: inside their part of the structure.
+export function visibleDocument(db, actor, id) {
+  const d = getDocumentRaw(db, id);
+  assertSegment(db, actor, d.org_segment_id, { what: 'Document', entity: 'document', entityId: id, documentId: id });
+  return d;
+}
+
 export function getDocument(db, actor, id) {
   requirePerm(db, actor, 'document.search', { entity: 'document', entityId: id, documentId: id });
-  const d = getDocumentRaw(db, id);
+  const d = visibleDocument(db, actor, id);
+  const r = redact(db, actor, 'document', d.data);
+  d.data = r.data; d.hidden_fields = r.hidden; d.readonly_fields = r.readonly;
   d.versions = all(db, `SELECT v.id, v.version_no, v.change_summary, v.warnings, v.created_at, u.name created_by
     FROM document_version v JOIN app_user u ON u.id = v.created_by WHERE v.document_id = ? ORDER BY v.version_no`, id)
     .map((v) => ({ ...v, warnings: JSON.parse(v.warnings) }));

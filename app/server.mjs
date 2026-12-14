@@ -9,17 +9,18 @@ import { openDb } from './lib/db.mjs';
 import { seedIfEmpty } from './lib/seed.mjs';
 import { buildRoutes } from './lib/routes.mjs';
 import { handler } from './lib/http.mjs';
+import { makeGateways } from './lib/gateways.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 
-export function createApp({ dbFile = ':memory:', devSignIn = true, log = console } = {}) {
+export function createApp({ dbFile = ':memory:', devSignIn = true, log = console, gw = makeGateways() } = {}) {
   const db = openDb(dbFile);
   seedIfEmpty(db);
-  const server = createServer(handler(db, buildRoutes({ devSignIn }), { staticRoot: join(here, 'public'), log }));
+  const server = createServer(handler(db, buildRoutes({ devSignIn, gw }), { staticRoot: join(here, 'public'), log }));
   server.requestTimeout = 15000;   // a client that stalls mid-request is cut off
   server.headersTimeout = 10000;
   server.keepAliveTimeout = 5000;
-  return { db, server };
+  return { db, server, gw };
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {

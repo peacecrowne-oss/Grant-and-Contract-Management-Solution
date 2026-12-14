@@ -11,9 +11,10 @@ test('search returns the documents that match the filters', async () => {
   const byType = await rosa.get('/api/documents?document_type=grant');
   assert.equal(byType.status, 200);
   assert.deepEqual(byType.body.results.map((d) => d.id), ['doc_pinehollow']);
-  const byText = await rosa.get('/api/documents?q=coastal');
+  const marcus = await app.as('au_marcus'); // Coastal District
+  const byText = await marcus.get('/api/documents?q=coastal');
   assert.deepEqual(byText.body.results.map((d) => d.id), ['doc_drainage']);
-  const bySegment = await rosa.get('/api/documents?org_segment_id=os_coastal&status=draft');
+  const bySegment = await marcus.get('/api/documents?org_segment_id=os_coastal&status=draft');
   assert.equal(bySegment.body.total, 2);
   const byField = await rosa.get('/api/documents?q=Redmesa%20Paving');
   assert.deepEqual(byField.body.results.map((d) => d.id), ['doc_loop12'], 'searches inside the document fields too');
@@ -65,7 +66,7 @@ test('a user without permission cannot initiate a document', async () => {
 test('every search and initiation is logged with who did it', async () => {
   const searches = auditRows(app.db, "action = 'document.search'");
   assert.ok(searches.length >= 6);
-  assert.ok(searches.every((a) => a.actor_id === 'au_rosa' && a.at));
+  assert.ok(searches.every((a) => ['au_rosa', 'au_marcus'].includes(a.actor_id) && a.at));
   assert.deepEqual(JSON.parse(searches[0].detail), { filters: { document_type: 'grant' }, total: 1 });
   const creates = auditRows(app.db, "action = 'document.create' AND outcome = 'ok'");
   assert.equal(creates.length, 6);
