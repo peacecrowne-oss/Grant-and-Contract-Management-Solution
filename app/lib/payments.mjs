@@ -186,7 +186,12 @@ export function ledger(db, actor, agreementId) {
   const a = getAgreement(db, actor, agreementId);
   const rows = listPayments(db, actor, { agreement_id: agreementId });
   const b = balances(db, agreementId);
-  return { agreement: { id: a.id, name: a.name, value: a.value }, committed: b.committed, remaining: Math.round((a.value - b.committed) * 100) / 100, transactions: rows };
+  // Money that has actually moved (approved, sent or paid), by kind. Pending, rejected and failed requests are listed but not counted.
+  // Summed in the database, not from the listed rows, so the totals stay right however long the list is.
+  const moved = (kind) => Math.round(one(db, `SELECT IFNULL(SUM(amount), 0) n FROM payment_transaction WHERE agreement_id = ? AND kind = ? AND status IN ('approved','sent','paid')`, agreementId, kind).n * 100) / 100;
+  const totals = { payments: moved('payment'), reimbursements: moved('reimbursement'), refunds: moved('refund') };
+  totals.net_paid = paidAgainst(db, agreementId);
+  return { agreement: { id: a.id, name: a.name, value: a.value }, totals, committed: b.committed, remaining: Math.round((a.value - b.committed) * 100) / 100, transactions: rows };
 }
 
 // ---------- invoices (STORY-018) ----------

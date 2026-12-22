@@ -1053,21 +1053,26 @@
       "criteria": [
         {
           "text": "Given a payment is processed, when it is tracked, then it should be recorded without duplication.",
-          "passed": false
+          "passed": true
         },
         {
           "text": "Given a duplicate payment attempt, when it is detected, then an error message should be displayed.",
-          "passed": false
+          "passed": true
         },
         {
           "text": "Trust: The system must log each payment, reimbursement, and refund with a timestamp and user details.",
-          "passed": false
+          "passed": true
         }
       ],
-      "files_touched": [],
-      "tests_added": [],
-      "notes": null,
-      "updated_at": null,
+      "files_touched": [
+        "app/lib/payments.mjs",
+        "app/lib/routes.mjs"
+      ],
+      "tests_added": [
+        "app/test/tracking.test.mjs"
+      ],
+      "notes": "GET /api/agreements/:id/ledger tracks every payment, reimbursement and refund on an agreement with totals by kind (counting only approved, sent or paid money), net paid, committed and remaining; totals are summed in the database so they stay right past the 500 listed rows. Refunds are tied to the payment they return and cannot exceed it. No duplication: the same agreement, kind and invoice reference is refused (409, naming the earlier request and its status, even with a different amount); two identical requests arriving at once record one (tested); a retried request with the same Idempotency-Key returns the first answer; PeopleSoft gets the same idempotency key on every send; repeated status syncs mark a payment paid once. Each payment, reimbursement and refund is audited from request through approval, send and settlement with the person and a timestamp, and refused duplicates are logged. Limited to roles that handle payments, inside their district. Not yet in the web UI: API only.",
+      "updated_at": "2026-12-22T00:00:00.000Z",
       "verification": {
         "state": "in_progress",
         "criteria_passed": 0,
