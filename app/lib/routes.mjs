@@ -11,6 +11,7 @@ import { inbox, markRead, sendCustomMessage, retryDelivery, deliveryReport } fro
 import { routeForSignature, mySignatures, signOrDecline, documentSignatures } from './signatures.mjs';
 import { listApplications, getApplication, saveApplication, setBudget, uploadAttachment, submitApplication, addNote, editNote, MAX_UPLOAD } from './applications.mjs';
 import { listAgreements, getAgreement, createAgreement, proposeAmendment, decideAmendment } from './agreements.mjs';
+import { reportMeta, runReport, listReports, saveReport, updateReport, runSavedReport } from './reports.mjs';
 
 export function buildRoutes({ devSignIn = true, gw } = {}) {
   const r = router();
@@ -78,6 +79,14 @@ export function buildRoutes({ devSignIn = true, gw } = {}) {
   r.add('GET', '/api/agreements/:id', ({ db, user, params }) => getAgreement(db, user, params.id));
   r.add('POST', '/api/agreements/:id/amendments', ({ db, user, params, body }) => proposeAmendment(db, user, params.id, body));
   r.add('POST', '/api/amendments/:id/decision', ({ db, user, params, body }) => ({ __status: 200, __body: decideAmendment(db, user, params.id, body) }));
+
+  // Dynamic reporting (STORY-010): build a query from named parts, run it, save and customize it.
+  r.add('GET', '/api/reports/meta', ({ db, user }) => reportMeta(db, user));
+  r.add('POST', '/api/reports/run', ({ db, user, body }) => ({ __status: 200, __body: runReport(db, user, body) }));
+  r.add('GET', '/api/reports', ({ db, user }) => listReports(db, user));
+  r.add('POST', '/api/reports', ({ db, user, body }) => saveReport(db, user, body));
+  r.add('PUT', '/api/reports/:id', ({ db, user, params, body }) => updateReport(db, user, params.id, body));
+  r.add('POST', '/api/reports/:id/run', ({ db, user, params }) => ({ __status: 200, __body: runSavedReport(db, user, params.id) }));
 
   r.add('GET', '/api/workflows', ({ db, user }) => listWorkflows(db, user));
   r.add('POST', '/api/workflows', ({ db, user, body }) => defineWorkflow(db, user, body));

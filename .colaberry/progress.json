@@ -475,21 +475,26 @@
       "criteria": [
         {
           "text": "Given a report query, when executed, then the system generates the report.",
-          "passed": false
+          "passed": true
         },
         {
           "text": "Given a report, when customized, then changes are saved.",
-          "passed": false
+          "passed": true
         },
         {
           "text": "Trust: The system logs all reporting actions with user details.",
-          "passed": false
+          "passed": true
         }
       ],
-      "files_touched": [],
-      "tests_added": [],
-      "notes": null,
-      "updated_at": null,
+      "files_touched": [
+        "app/lib/reports.mjs",
+        "app/lib/routes.mjs"
+      ],
+      "tests_added": [
+        "app/test/reports.test.mjs"
+      ],
+      "notes": "New reports module. A report query is built from named parts: a source (documents, submitted applications, agreements, tasks), columns, up to 20 filters (eq, ne, gt, gte, lt, lte, in, contains), up to 2 group-by fields with count/sum/avg/min/max measures, sort and a limit up to 1,000 rows (the result says when it was truncated). No SQL comes from the client: fields are looked up in an allow-list, values are bound parameters, and LIKE wildcards in searches are escaped. Results are limited to the person's part of TxDOT, re-checked on every run of a saved report; drafts of applications are never included. Reports are saved per person with a name and chart type (table, bar, line, pie) and customized with PUT, which carries the revision so a stale change is refused (409). Invalid queries are refused with a message naming the problem. Runs, saves, customizations (with before and after) and refused attempts are audited with the person and a timestamp. GET /api/reports/meta lists sources and fields for a query-builder screen. Not yet in the web UI: API only; export formats are left for STORY-026.",
+      "updated_at": "2026-12-22T00:00:00.000Z",
       "verification": {
         "state": "in_progress",
         "criteria_passed": 0,
