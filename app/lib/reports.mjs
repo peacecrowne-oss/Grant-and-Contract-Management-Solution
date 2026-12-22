@@ -4,12 +4,12 @@
 // TxDOT. Reports can be saved and customized; each save carries a revision so a stale edit is
 // refused. Every run, save and change is audited with the person.
 import { newId, nowIso, one, all, run, tx } from './db.mjs';
-import { AppError, audit, requirePerm, bad, notFound, conflict, str, scopeSql } from './core.mjs';
+import { AppError, audit, requirePerm, bad, notFound, conflict, str, scopeSql, fieldAccess } from './core.mjs';
 
 // What can be reported on. `segment` is the column data segregation applies to.
 export const SOURCES = {
   documents: {
-    label: 'Documents', from: 'document t', segment: 't.org_segment_id',
+    label: 'Documents', from: 'document t', segment: 't.org_segment_id', entity: 'document',
     fields: {
       title: ['t.title', 'text'], document_type: ['t.document_type', 'text'], status: ['t.status', 'text'],
       district: ['(SELECT name FROM org_segment WHERE id = t.org_segment_id)', 'text'], owner: ['(SELECT name FROM app_user WHERE id = t.owner_id)', 'text'],
@@ -17,7 +17,7 @@ export const SOURCES = {
     },
   },
   applications: {
-    label: 'Submitted applications', from: 'application t', segment: 't.org_segment_id', where: "t.status <> 'saved'", // a draft is the applicant's own
+    label: 'Submitted applications', from: 'application t', segment: 't.org_segment_id', entity: 'application', where: "t.status <> 'saved'", // a draft is the applicant's own
     fields: {
       project_title: ['t.project_title', 'text'], applicant_org: ['t.applicant_org', 'text'], status: ['t.status', 'text'],
       district: ['(SELECT name FROM org_segment WHERE id = t.org_segment_id)', 'text'], submitted_at: ['t.submitted_at', 'date'], budget_total: ['t.budget_total', 'number'],
@@ -48,10 +48,21 @@ export function compile(db, actor, q) {
   if (!q || typeof q !== 'object' || Array.isArray(q)) throw bad('query must be an object', { field: 'query' });
   const src = SOURCES[q.source];
   if (!src) throw bad(`source must be one of: ${Object.keys(SOURCES).join(', ')}`, { field: 'source' });
+  // Field-level permissions (STORY-019) apply to reports too: a field hidden from the role cannot
+  // be shown, filtered, grouped or summed, or a report would read what the record view hides.
+  const access = src.entity ? fieldAccess(db, actor, src.entity) : {};
   const field = (name, where) => {
     if (typeof name !== 'string' || !src.fields[name]) throw bad(`${where}: ${src.label.toLowerCase()} have no field "${name}". Fields: ${Object.keys(src.fields).join(', ')}`, { field: where });
+    if (access[name] === 'hidden') {
+      audit(db, { actor, action: 'field.blocked', entity: src.entity, outcome: 'denied', detail: { fields: [name], via: 'report' } });
+      const err = new AppError(403, 'forbidden', `Your role cannot see: ${name}`, { fields: [name] });
+      err.logged = true;
+      throw err;
+    }
     return src.fields[name];
   };
+  // Default columns leave out what the role cannot see.
+  const visibleFields = Object.keys(src.fields).filter((k) => access[k] !== 'hidden');
   const params = []; const where = [];
   if (src.where) where.push(src.where);
   const scope = scopeSql(db, actor, src.segment); where.push(scope.sql); params.push(...scope.params);
@@ -94,7 +105,7 @@ export function compile(db, actor, q) {
     const gs = groups.map((g) => ({ sql: field(g, 'group_by')[0], as: g }));
     select = [...gs, ...ms]; groupSql = ` GROUP BY ${gs.map((g) => g.sql).join(', ')}`;
   } else {
-    const cols = q.columns ?? Object.keys(src.fields);
+    const cols = q.columns ?? visibleFields;
     if (!Array.isArray(cols) || !cols.length) throw bad('columns must be a non-empty list', { field: 'columns' });
     select = cols.map((c) => ({ sql: field(c, 'columns')[0], as: c }));
   }

@@ -868,21 +868,27 @@
       "criteria": [
         {
           "text": "Given an admin user, when defining a new security role, then the role should have field-level permissions.",
-          "passed": false
+          "passed": true
         },
         {
           "text": "Given a user with a specific role, when accessing a restricted field, then access should be denied.",
-          "passed": false
+          "passed": true
         },
         {
           "text": "Trust: Every change to security roles must be logged with timestamp and admin ID.",
-          "passed": false
+          "passed": true
         }
       ],
-      "files_touched": [],
-      "tests_added": [],
-      "notes": null,
-      "updated_at": null,
+      "files_touched": [
+        "app/lib/security.mjs",
+        "app/lib/reports.mjs",
+        "app/lib/routes.mjs"
+      ],
+      "tests_added": [
+        "app/test/field-permissions.test.mjs"
+      ],
+      "notes": "An administrator creates a role with field-level rules from the start (POST /api/roles with fields: { document|application: { field: hidden|read|edit } }) and changes them later (GET/PUT /api/roles/:id/fields); edit is the default, so only restrictions are stored. A person in the role does not see a hidden field in the record, in any version, or through a report (asking for it is refused with 403 and logged; default report columns leave it out); a read-only or hidden field cannot be changed (403), while other fields can; the restricted values stay untouched. Changing the rules changes access at once (tested). Refused with a message: unknown access level, entity or malformed field name (422), duplicate role name (409), non-administrators (403); nothing is saved. Fixed: reports ignored field-level permissions, so a hidden field could be read, filtered or summed through a report. Role creation, rule changes (before and after) and assignments are audited with the admin id and a timestamp; every denied field access is logged. Not yet in the web UI: API only.",
+      "updated_at": "2026-12-22T00:00:00.000Z",
       "verification": {
         "state": "in_progress",
         "criteria_passed": 0,
