@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "1",
+  "projectId": "a3d6b33a-9379-407a-a863-b67810b228fa",
+  "storyId": "STORY-001",
+  "projectTruthBaseRevision": 0,
+  "observedAt": "2026-12-21T19:00:00Z",
+  "sourceCommitSha": "a6f284afc1c70d29540be3279ce47fb727aee370",
+  "factProposals": [
+    {
+      "dimension": "data",
+      "value": "Seven document types can be initiated: project programming, grant, RFQ, RFP, contract, work authorization and compliance.",
+      "evidence": "app/lib/documents.mjs#L6"
+    },
+    {
+      "dimension": "data",
+      "value": "Every initiated document starts in draft status and gets version 1 with a SHA-256 checksum of its content.",
+      "evidence": "app/lib/documents.mjs#L55-L59"
+    },
+    {
+      "dimension": "approval_points",
+      "value": "An initiated document picks up the active approval route defined for its document type.",
+      "evidence": "app/test/documents.test.mjs#L43"
+    },
+    {
+      "dimension": "security_context",
+      "value": "Initiation needs the document.create permission and searching needs document.search; users only see and create documents inside their own district or division.",
+      "evidence": "app/lib/documents.mjs#L20-L52"
+    },
+    {
+      "dimension": "systems",
+      "value": "Documents, versions and the audit trail are stored in a local SQLite database through node:sqlite, with no external database server.",
+      "evidence": "app/lib/db.mjs#L1-L4"
+    }
+  ],
+  "decisions": [
+    {
+      "statement": "A search with no matches returns 200 with an empty list and a message, not an error.",
+      "rationale": "No results is a normal outcome for a search, not a failure.",
+      "evidence": "app/test/documents.test.mjs#L23-L29"
+    },
+    {
+      "statement": "Failed initiations are refused with the failing field, write nothing, and are still written to the audit log.",
+      "rationale": "The trust criterion requires every initiation attempt to be traceable to a user, including the rejected ones.",
+      "evidence": "app/lib/documents.mjs#L63-L66"
+    },
+    {
+      "statement": "Initiation is idempotent on the Idempotency-Key header: a retry with the same key returns the first document instead of creating a second.",
+      "rationale": "Every side effect must be idempotent so a retried request cannot double-create.",
+      "evidence": "app/test/documents.test.mjs#L76-L84"
+    }
+  ],
+  "limitations": [
+    {
+      "statement": "There is no endpoint to edit a document's title or fields after initiation; documents can be created and retrieved but not edited.",
+      "evidence": "app/lib/routes.mjs#L42-L50"
+    },
+    {
+      "statement": "The initiation test covers six of the seven document types; work authorization is accepted by the code but not exercised by a test.",
+      "evidence": "app/test/documents.test.mjs#L32"
+    },
+    {
+      "statement": "No test covers a database failure during initiation.",
+      "evidence": "app/test/documents.test.mjs"
+    }
+  ],
+  "demonstrationEvidence": [
+    {
+      "kind": "test",
+      "ref": "app/test/documents.test.mjs"
+    },
+    {
+      "kind": "commit",
+      "ref": "a6f284afc1c70d29540be3279ce47fb727aee370"
+    }
+  ],
+  "measurementEvents": []
+}
