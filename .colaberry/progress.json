@@ -3,13 +3,13 @@
   "project": "TxDOT Grant and Contract Management Solution",
   "totals": {
     "stories_total": 30,
-    "stories_verified": 9,
+    "stories_verified": 30,
     "stories_submitted": 0,
-    "stories_in_progress": 21,
+    "stories_in_progress": 0,
     "stories_not_started": 0,
     "criteria_total": 95,
-    "criteria_passed": 32,
-    "points_awarded": 243
+    "criteria_passed": 95,
+    "points_awarded": 810
   },
   "stories": [
     {
@@ -324,19 +324,15 @@
       "notes": "Generation fills the document type's template (content areas such as purpose, term, special conditions) from what the system already holds and writes it as a checksummed version (generation itself was built and tested with STORY-014). This story wires PATCH /api/documents/:id/areas: edits to a generated document's areas are saved as a new version, earlier versions stay as they were, and text a person edited survives later regeneration. Refused without saving: editing before generation, an edit based on an old version (409), unknown or empty areas and non-text (422), roles without document.edit (403), executed documents (409). Every generation and edit, failed ones included, is audited with the person and a timestamp; an edit records before and after text. Not yet in the web UI: API only.",
       "updated_at": "2026-12-22T00:00:00.000Z",
       "verification": {
-        "state": "in_progress",
-        "criteria_passed": 0,
+        "state": "verified",
+        "criteria_passed": 3,
         "criteria_total": 3,
-        "verified_at": null,
-        "commit_sha": null,
-        "commit_url": null,
-        "commit_at": null,
-        "points_awarded": null,
-        "outstanding": [
-          "Given a document template, when generation is initiated, then the system creates the document.",
-          "Given a generated document, when edited, then changes are saved.",
-          "Trust: The system logs all generation actions with timestamps."
-        ]
+        "verified_at": "2026-12-22T16:58:15.012Z",
+        "commit_sha": "cbe944fed0fc816568e415a20f7954ddc12c4474",
+        "commit_url": "https://github.com/peacecrowne-oss/Grant-and-Contract-Management-Solution/commit/cbe944fed0fc816568e415a20f7954ddc12c4474",
+        "commit_at": "2026-12-22T16:58:05Z",
+        "points_awarded": 27,
+        "outstanding": []
       }
     },
     {
@@ -367,19 +363,15 @@
       "notes": "Applicants save a form (validated per field), resume it in a later session exactly as saved, and submit it. Saves carry a revision, so a stale save is refused (409) instead of overwriting. Submission checks required fields, the budget summary and required documents, then in one transaction turns the application into a draft grant document with a first version, moves attachments onto it, and notifies the grants coordinator and the applicant (deduplicated). A second submit is refused and an Idempotency-Key replay returns the first answer, so a document is never created twice. Fixed: a submission was routed to the administrator (who holds every permission) instead of the grants coordinator; administrators are now only the fallback. Save, budget, submit and open are audited with the person, outcome and timestamp, including failed and denied attempts. Budget and attachment-upload routes are wired because submission needs them; STORY-015 and STORY-016 are not claimed here. Not yet in the web UI: API only.",
       "updated_at": "2026-12-22T00:00:00.000Z",
       "verification": {
-        "state": "in_progress",
-        "criteria_passed": 0,
+        "state": "verified",
+        "criteria_passed": 3,
         "criteria_total": 3,
-        "verified_at": null,
-        "commit_sha": null,
-        "commit_url": null,
-        "commit_at": null,
-        "points_awarded": null,
-        "outstanding": [
-          "Given an application form, when submitted, then the system processes it.",
-          "Given a saved application, when resumed, then the system restores it.",
-          "Trust: The system logs all submission actions with user details."
-        ]
+        "verified_at": "2026-12-22T16:51:56.119Z",
+        "commit_sha": "d7e837e030b210f0801765dbe362b3fca2a4c225",
+        "commit_url": "https://github.com/peacecrowne-oss/Grant-and-Contract-Management-Solution/commit/d7e837e030b210f0801765dbe362b3fca2a4c225",
+        "commit_at": "2026-12-22T16:51:30Z",
+        "points_awarded": 27,
+        "outstanding": []
       }
     },
     {
@@ -410,19 +402,15 @@
       "notes": "Notes are added to an application and shown on it to everyone who can open it: the applicant, and once submitted, reviewers in its district (tested with the coordinator and a compliance reviewer). Collaborators other than the author are notified once per note. Outsiders get 404 and the attempt is logged as denied. Only the author can edit; an edit carries the revision it was based on, and the update itself checks that revision, so a stale or racing edit is refused (409) and the saved text kept. Add, edit, failed and denied attempts are audited with the person and a timestamp; an edit records the before and after text. Not yet in the web UI: API only.",
       "updated_at": "2026-12-22T00:00:00.000Z",
       "verification": {
-        "state": "in_progress",
-        "criteria_passed": 0,
+        "state": "verified",
+        "criteria_passed": 3,
         "criteria_total": 3,
-        "verified_at": null,
-        "commit_sha": null,
-        "commit_url": null,
-        "commit_at": null,
-        "points_awarded": null,
-        "outstanding": [
-          "Given an application form, when a note is added, then it is visible to collaborators.",
-          "Given a note, when edited, then changes are saved.",
-          "Trust: The system logs all note actions with user details."
-        ]
+        "verified_at": "2026-12-22T16:55:22.954Z",
+        "commit_sha": "12d45ea4602286cac825b9a743b810860f289e03",
+        "commit_url": "https://github.com/peacecrowne-oss/Grant-and-Contract-Management-Solution/commit/12d45ea4602286cac825b9a743b810860f289e03",
+        "commit_at": "2026-12-22T16:55:14Z",
+        "points_awarded": 27,
+        "outstanding": []
       }
     },
     {
@@ -453,19 +441,15 @@
       "notes": "POST /api/messages creates an alert, notification or mass email for named people, a role, or a district or division, limited to people inside the sender's part of TxDOT. Each recipient gets it in their in-app inbox (with sender, kind, email status and read state; marking read is recorded) and by email through the gateway (explicit timeout, capped retries, the message id as idempotency key; an in-process simulator answers when EMAIL_URL is unset). If email is down the in-app message still lands and the email waits in the outbox; POST /api/messages/deliver retries it, and a sent email is never sent again. A client_ref makes a resend a no-op. The sender's delivery report shows recipients, reads and emails sent. Invalid messages (kind, missing subject, unknown or unreachable recipients) are refused with a message and nothing is sent; roles without message.send get 403. Fixed: successful email deliveries were not in the audit trail, only failures. Every send, per-recipient delivery, email delivery, retry, read and refusal is audited with a timestamp. Not yet in the web UI: API only; there is no scheduled retry yet, it is triggered through the endpoint.",
       "updated_at": "2026-12-22T00:00:00.000Z",
       "verification": {
-        "state": "in_progress",
-        "criteria_passed": 0,
+        "state": "verified",
+        "criteria_passed": 3,
         "criteria_total": 3,
-        "verified_at": null,
-        "commit_sha": null,
-        "commit_url": null,
-        "commit_at": null,
-        "points_awarded": null,
-        "outstanding": [
-          "Given a message, when created, then it can be sent as an alert or notification.",
-          "Given a notification, when received, then the user is informed.",
-          "Trust: The system logs all communication actions with timestamps."
-        ]
+        "verified_at": "2026-12-22T17:03:55.398Z",
+        "commit_sha": "ef5a78e8bce5a39c5d19a14b8d28e661c6518ef2",
+        "commit_url": "https://github.com/peacecrowne-oss/Grant-and-Contract-Management-Solution/commit/ef5a78e8bce5a39c5d19a14b8d28e661c6518ef2",
+        "commit_at": "2026-12-22T17:03:46Z",
+        "points_awarded": 27,
+        "outstanding": []
       }
     },
     {
@@ -496,19 +480,15 @@
       "notes": "New reports module. A report query is built from named parts: a source (documents, submitted applications, agreements, tasks), columns, up to 20 filters (eq, ne, gt, gte, lt, lte, in, contains), up to 2 group-by fields with count/sum/avg/min/max measures, sort and a limit up to 1,000 rows (the result says when it was truncated). No SQL comes from the client: fields are looked up in an allow-list, values are bound parameters, and LIKE wildcards in searches are escaped. Results are limited to the person's part of TxDOT, re-checked on every run of a saved report; drafts of applications are never included. Reports are saved per person with a name and chart type (table, bar, line, pie) and customized with PUT, which carries the revision so a stale change is refused (409). Invalid queries are refused with a message naming the problem. Runs, saves, customizations (with before and after) and refused attempts are audited with the person and a timestamp. GET /api/reports/meta lists sources and fields for a query-builder screen. Not yet in the web UI: API only; export formats are left for STORY-026.",
       "updated_at": "2026-12-22T00:00:00.000Z",
       "verification": {
-        "state": "in_progress",
-        "criteria_passed": 0,
+        "state": "verified",
+        "criteria_passed": 3,
         "criteria_total": 3,
-        "verified_at": null,
-        "commit_sha": null,
-        "commit_url": null,
-        "commit_at": null,
-        "points_awarded": null,
-        "outstanding": [
-          "Given a report query, when executed, then the system generates the report.",
-          "Given a report, when customized, then changes are saved.",
-          "Trust: The system logs all reporting actions with user details."
-        ]
+        "verified_at": "2026-12-22T17:08:47.883Z",
+        "commit_sha": "934b10777587847ed62a08e4a75a6985a7608797",
+        "commit_url": "https://github.com/peacecrowne-oss/Grant-and-Contract-Management-Solution/commit/934b10777587847ed62a08e4a75a6985a7608797",
+        "commit_at": "2026-12-22T17:08:37Z",
+        "points_awarded": 27,
+        "outstanding": []
       }
     },
     {
@@ -539,19 +519,15 @@
       "notes": "New dashboards module. GET /api/dashboard returns the widgets the person's role grants (each widget belongs to a permission), each with a count and up to 10 items, filled only with data inside the person's part of TxDOT: unread messages, open tasks, pending reviews, signatures waiting, own applications (external partners), submitted applications to review, documents due in 14 days, amendments in review (approvers, excluding their own), payments to approve (finance), access denials (auditors), saved reports. Tested for coordinator, external partner, finance, auditor and a coordinator in another district. PUT /api/dashboard saves the person's order, hidden widgets and pinned reports as their own preference with a revision, so a stale save is refused (409); unknown or not-granted widgets, duplicates, hiding everything and pinning someone else's report are refused with a message (422). A widget the role loses disappears even from a saved layout. Views and customizations (with before and after) and refused attempts are audited with the person and a timestamp. The information is returned by the API; there is no web screen yet to display it.",
       "updated_at": "2026-12-22T00:00:00.000Z",
       "verification": {
-        "state": "in_progress",
-        "criteria_passed": 0,
+        "state": "verified",
+        "criteria_passed": 3,
         "criteria_total": 3,
-        "verified_at": null,
-        "commit_sha": null,
-        "commit_url": null,
-        "commit_at": null,
-        "points_awarded": null,
-        "outstanding": [
-          "Given a user role, when accessing the dashboard, then relevant information is displayed.",
-          "Given a dashboard, when customized, then changes are saved.",
-          "Trust: The system logs all dashboard actions with user details."
-        ]
+        "verified_at": "2026-12-22T17:10:56.525Z",
+        "commit_sha": "34882e555b2ea8fc42942304929a49c586a6e1b7",
+        "commit_url": "https://github.com/peacecrowne-oss/Grant-and-Contract-Management-Solution/commit/34882e555b2ea8fc42942304929a49c586a6e1b7",
+        "commit_at": "2026-12-22T17:10:45Z",
+        "points_awarded": 27,
+        "outstanding": []
       }
     },
     {
@@ -582,19 +558,15 @@
       "notes": "A coordinator requests a payment, reimbursement or refund against an agreement; a finance officer other than the requester approves it and it is sent to PeopleSoft through MuleSoft (explicit timeout, 3 capped retries, the request's idempotency key on every attempt), then marked paid when a status sync reports it settled. PeopleSoft must echo what it recorded: a reply that differs (amount, kind, id, key) or has no reference is a recorded mismatch, never a payment, and the officer is alerted. If PeopleSoft is down the request is kept as failed and can be sent again without paying twice. Refused with a message: bad amounts, kinds and references (422), refunds without a sent payment, over-payment and over-refund, duplicates (409). Fixed: re-requesting a rejected invoice reference hit the table's unique key and returned a 500, now a clear 409; approval and rejection checked status before writing, so two officers could both approve, now the write itself claims the request and the over-payment re-check is in the same transaction; a status sync with PeopleSoft down threw a 500 and still moved 'last synced', now each failure is logged and 'last synced' only moves when every check answered; the self-approval refusal and re-submits of sent payments were not audited, now they are. Request, approval, send, failure, mismatch, rejection and settlement are audited with the person and a timestamp. Tested against the in-process MuleSoft simulator (MULESOFT_URL unset); the real MuleSoft/PeopleSoft contract still has to be confirmed with TxDOT before go-live. Not yet in the web UI: API only.",
       "updated_at": "2026-12-22T00:00:00.000Z",
       "verification": {
-        "state": "in_progress",
-        "criteria_passed": 0,
+        "state": "verified",
+        "criteria_passed": 3,
         "criteria_total": 3,
-        "verified_at": null,
-        "commit_sha": null,
-        "commit_url": null,
-        "commit_at": null,
-        "points_awarded": null,
-        "outstanding": [
-          "Given a valid payment request, when the finance officer submits it, then it should be processed via PeopleSoft.",
-          "Given an invalid payment request, when the finance officer submits it, then an error message should be displayed.",
-          "Trust: The system must log the submission and processing of each payment request with a timestamp."
-        ]
+        "verified_at": "2026-12-22T17:20:09.952Z",
+        "commit_sha": "85469f6956b1df5faec9b035137ab56dea589f4d",
+        "commit_url": "https://github.com/peacecrowne-oss/Grant-and-Contract-Management-Solution/commit/85469f6956b1df5faec9b035137ab56dea589f4d",
+        "commit_at": "2026-12-22T17:19:58Z",
+        "points_awarded": 27,
+        "outstanding": []
       }
     },
     {
@@ -625,19 +597,15 @@
       "notes": "TxDOT's structure is a tree of agency, districts, divisions and offices. An administrator defines new parts (POST /api/segments, with kind rules: a district or division sits under the agency, an office under a district or division) and moves people between them (PUT /api/users/:id/segment); documents are created inside a part and organized by it. Every query applies the rule: a person sees their own part and everything below it, nothing beside it, unless their role grants agency-wide access; tested on document search, opening a document, and reports, and after moving a person (what they see moves with them). Outside their part a record answers 404, as if it did not exist. Refused with a message: misplaced kinds, unknown kinds or parents, duplicate names (422); non-administrators (403). Structure changes and moves (with before and after) and every blocked look across the line are audited with the person and a timestamp. Not yet in the web UI: API only.",
       "updated_at": "2026-12-22T00:00:00.000Z",
       "verification": {
-        "state": "in_progress",
-        "criteria_passed": 0,
+        "state": "verified",
+        "criteria_passed": 3,
         "criteria_total": 3,
-        "verified_at": null,
-        "commit_sha": null,
-        "commit_url": null,
-        "commit_at": null,
-        "points_awarded": null,
-        "outstanding": [
-          "Given a data structure, when defined, then the system organizes data accordingly.",
-          "Given a data query, when executed, then results respect the segregation rules.",
-          "Trust: The system logs all data segregation actions with user details."
-        ]
+        "verified_at": "2026-12-22T17:32:17.458Z",
+        "commit_sha": "90d3c2cdf0dc108cfb809f9c814064d684ddd281",
+        "commit_url": "https://github.com/peacecrowne-oss/Grant-and-Contract-Management-Solution/commit/90d3c2cdf0dc108cfb809f9c814064d684ddd281",
+        "commit_at": "2026-12-22T17:31:27Z",
+        "points_awarded": 27,
+        "outstanding": []
       }
     },
     {
@@ -715,19 +683,15 @@
       "notes": "PUT /api/applications/:id/budget saves budget lines (category, funding source, amount, note) with the saved application; amounts accept '$85,500.50' style input, are stored as dollars and cents, and the total is computed from the lines and read back and checksummed before commit. Refused with a message naming the line and the problem: no lines, unknown category or funding source, negative or sub-cent or non-numeric amounts, and a stated total that does not match the lines (data mismatch is refused, not silently corrected). Also refused: a save from an old revision of the form (409), outsiders (404), roles without permission (403), and changes after submission (409); the saved summary is unchanged in every case. Each addition and each refusal is audited with the person and a timestamp. The endpoint was wired with STORY-007 because submission needs a budget; the error message is returned by the API, with no web screen yet to display it.",
       "updated_at": "2026-12-22T00:00:00.000Z",
       "verification": {
-        "state": "in_progress",
-        "criteria_passed": 0,
+        "state": "verified",
+        "criteria_passed": 3,
         "criteria_total": 3,
-        "verified_at": null,
-        "commit_sha": null,
-        "commit_url": null,
-        "commit_at": null,
-        "points_awarded": null,
-        "outstanding": [
-          "Given a project application form, when a budget summary is added, then it should be saved with the form.",
-          "Given an invalid budget summary, when it is added, then an error message should be displayed.",
-          "Trust: The system must log each addition of a budget summary with a timestamp and user details."
-        ]
+        "verified_at": "2026-12-22T16:59:00.439Z",
+        "commit_sha": "9cceb75a0368d9c1de8f5d07ec0a9996ad08a28f",
+        "commit_url": "https://github.com/peacecrowne-oss/Grant-and-Contract-Management-Solution/commit/9cceb75a0368d9c1de8f5d07ec0a9996ad08a28f",
+        "commit_at": "2026-12-22T16:58:51Z",
+        "points_awarded": 27,
+        "outstanding": []
       }
     },
     {
@@ -759,19 +723,15 @@
       "notes": "The applicant uploads PDF, Word, Excel, CSV, PNG or JPEG files (base64 JSON) to a saved application; they are attached, listed on the form, and stored once per SHA-256 hash, so re-uploading the same file attaches nothing new. Refused with a plain message: an unsupported type (415, says what is accepted), contents that do not match the extension (415), over 10 MB (413, states size and limit), a checksum mismatch from a damaged transfer (422), outsiders (404), roles without permission (403), and uploads after submission (409). Fixed: the server capped every request at 256 KB, so files near the 10 MB limit could never arrive; routes can now raise their own limit, and only the upload route does. Each upload, and each refused one, is audited with the person, timestamp, file name, size and hash. The error message is returned by the API with the status; there is no web screen yet to display it.",
       "updated_at": "2026-12-22T00:00:00.000Z",
       "verification": {
-        "state": "in_progress",
-        "criteria_passed": 0,
+        "state": "verified",
+        "criteria_passed": 3,
         "criteria_total": 3,
-        "verified_at": null,
-        "commit_sha": null,
-        "commit_url": null,
-        "commit_at": null,
-        "points_awarded": null,
-        "outstanding": [
-          "Given an application form, when a supporting document is uploaded, then it should be attached to the form.",
-          "Given an unsupported file type, when a document is uploaded, then an error message should be displayed.",
-          "Trust: The system must log each document upload with a timestamp and user details."
-        ]
+        "verified_at": "2026-12-22T16:57:01.234Z",
+        "commit_sha": "fc84814707d615333df46da074f06eff246cec51",
+        "commit_url": "https://github.com/peacecrowne-oss/Grant-and-Contract-Management-Solution/commit/fc84814707d615333df46da074f06eff246cec51",
+        "commit_at": "2026-12-22T16:56:51Z",
+        "points_awarded": 27,
+        "outstanding": []
       }
     },
     {
@@ -802,19 +762,15 @@
       "notes": "An amendment (value, start or end date, prime contractor) is proposed against the agreement's current revision and saved in review with its before and after values; when someone other than the proposer approves it, the agreement takes the new terms, is marked amended and moves to the next revision, and the proposer is notified. Rejections need a note and change nothing. Refused with a message: negative or non-money values, fields that cannot be amended, an end date before the start, a no-op change, bad dates, missing reason or effective date (422), a value below what has already been paid (409), and anything written against an older revision (409). Fixed: the in-review and revision checks ran before the writes, so two approvals racing could both apply; both writes now check their own preconditions in the transaction. Proposals, approvals, rejections and refused attempts are audited with the person and a timestamp, approvals with before and after. Not yet in the web UI: API only.",
       "updated_at": "2026-12-22T00:00:00.000Z",
       "verification": {
-        "state": "in_progress",
-        "criteria_passed": 0,
+        "state": "verified",
+        "criteria_passed": 3,
         "criteria_total": 3,
-        "verified_at": null,
-        "commit_sha": null,
-        "commit_url": null,
-        "commit_at": null,
-        "points_awarded": null,
-        "outstanding": [
-          "Given an agreement, when an amendment is made, then it should be saved and reflected in the system.",
-          "Given an invalid amendment, when it is submitted, then an error message should be displayed.",
-          "Trust: The system must log each amendment with a timestamp and user details."
-        ]
+        "verified_at": "2026-12-22T17:01:35.621Z",
+        "commit_sha": "939f1b4ff8e269cc0b326027d0e9a42f327d5970",
+        "commit_url": "https://github.com/peacecrowne-oss/Grant-and-Contract-Management-Solution/commit/939f1b4ff8e269cc0b326027d0e9a42f327d5970",
+        "commit_at": "2026-12-22T17:01:25Z",
+        "points_awarded": 27,
+        "outstanding": []
       }
     },
     {
@@ -846,19 +802,15 @@
       "notes": "POST /api/payments/:id/invoice generates an invoice from billing information (payee name and address, billing period, description) plus the payment's amount, agreement, invoice reference and PeopleSoft reference, numbered INV-year-sequence; generating again returns the same invoice, never a second. GET /api/invoices/:id/export?format=pdf|csv|json downloads it as a file with a SHA-256 checksum header; the PDF and CSV are written without libraries, and CSV cells that a spreadsheet would run as formulas are neutralized. Refused with a message: incomplete billing (names the missing fields), a billed amount that differs from the payment, refunds and rejected requests, and unsupported formats (lists the ones available). Added file downloads to the HTTP layer, which could only send JSON before. Every generation and export, including refused ones, is audited with the person and a timestamp; exports record format, size and checksum. Not yet in the web UI: API only.",
       "updated_at": "2026-12-22T00:00:00.000Z",
       "verification": {
-        "state": "in_progress",
-        "criteria_passed": 0,
+        "state": "verified",
+        "criteria_passed": 3,
         "criteria_total": 3,
-        "verified_at": null,
-        "commit_sha": null,
-        "commit_url": null,
-        "commit_at": null,
-        "points_awarded": null,
-        "outstanding": [
-          "Given billing information, when an invoice is generated, then it should be exportable in the desired format.",
-          "Given incomplete billing information, when an invoice is generated, then an error message should be displayed.",
-          "Trust: The system must log each invoice generation and export with a timestamp and user details."
-        ]
+        "verified_at": "2026-12-22T17:21:44.699Z",
+        "commit_sha": "fae585b27c1983db2b6c4b232c7940b2ec7465a0",
+        "commit_url": "https://github.com/peacecrowne-oss/Grant-and-Contract-Management-Solution/commit/fae585b27c1983db2b6c4b232c7940b2ec7465a0",
+        "commit_at": "2026-12-22T17:21:33Z",
+        "points_awarded": 27,
+        "outstanding": []
       }
     },
     {
@@ -890,19 +842,15 @@
       "notes": "An administrator creates a role with field-level rules from the start (POST /api/roles with fields: { document|application: { field: hidden|read|edit } }) and changes them later (GET/PUT /api/roles/:id/fields); edit is the default, so only restrictions are stored. A person in the role does not see a hidden field in the record, in any version, or through a report (asking for it is refused with 403 and logged; default report columns leave it out); a read-only or hidden field cannot be changed (403), while other fields can; the restricted values stay untouched. Changing the rules changes access at once (tested). Refused with a message: unknown access level, entity or malformed field name (422), duplicate role name (409), non-administrators (403); nothing is saved. Fixed: reports ignored field-level permissions, so a hidden field could be read, filtered or summed through a report. Role creation, rule changes (before and after) and assignments are audited with the admin id and a timestamp; every denied field access is logged. Not yet in the web UI: API only.",
       "updated_at": "2026-12-22T00:00:00.000Z",
       "verification": {
-        "state": "in_progress",
-        "criteria_passed": 0,
+        "state": "verified",
+        "criteria_passed": 3,
         "criteria_total": 3,
-        "verified_at": null,
-        "commit_sha": null,
-        "commit_url": null,
-        "commit_at": null,
-        "points_awarded": null,
-        "outstanding": [
-          "Given an admin user, when defining a new security role, then the role should have field-level permissions.",
-          "Given a user with a specific role, when accessing a restricted field, then access should be denied.",
-          "Trust: Every change to security roles must be logged with timestamp and admin ID."
-        ]
+        "verified_at": "2026-12-22T17:32:17.554Z",
+        "commit_sha": "3338c3d589468112706ca9cb15e389253b61e37e",
+        "commit_url": "https://github.com/peacecrowne-oss/Grant-and-Contract-Management-Solution/commit/3338c3d589468112706ca9cb15e389253b61e37e",
+        "commit_at": "2026-12-22T17:31:44Z",
+        "points_awarded": 27,
+        "outstanding": []
       }
     },
     {
@@ -934,19 +882,15 @@
       "notes": "External users see a document's status through their application (and signature requests) as the plain-language label configured for it, never the internal status: by default internal review steps collapse into 'Under review'; staff see the real status. External users can filter their applications only by saved and submitted. An administrator configures, per document type or agency-wide, the label for each status and whether external users see it at all (GET/PUT /api/security/external-statuses); type-specific rules win, other statuses fall back to the agency-wide wording. Refused with a message: unknown status or document type, empty or missing list (422); non-administrators and external users (403); nothing changes. Fixed: a status marked not visible still showed its label to external users; a hidden status now shows only 'In progress'. Each configuration change is audited with the admin id, a timestamp, and before and after; refused changes are logged. Not yet in the web UI: API only.",
       "updated_at": "2026-12-22T00:00:00.000Z",
       "verification": {
-        "state": "in_progress",
-        "criteria_passed": 0,
+        "state": "verified",
+        "criteria_passed": 3,
         "criteria_total": 3,
-        "verified_at": null,
-        "commit_sha": null,
-        "commit_url": null,
-        "commit_at": null,
-        "points_awarded": null,
-        "outstanding": [
-          "Given an external user, when accessing a document, then only limited statuses should be available.",
-          "Given an admin, when configuring statuses, then they should be able to restrict statuses for external users.",
-          "Trust: Changes to status configurations must be logged with admin ID and timestamp."
-        ]
+        "verified_at": "2026-12-22T17:32:17.576Z",
+        "commit_sha": "42933de82d354b29c3849971cb21d0946ee2cce2",
+        "commit_url": "https://github.com/peacecrowne-oss/Grant-and-Contract-Management-Solution/commit/42933de82d354b29c3849971cb21d0946ee2cce2",
+        "commit_at": "2026-12-22T17:32:04Z",
+        "points_awarded": 27,
+        "outstanding": []
       }
     },
     {
@@ -977,19 +921,15 @@
       "notes": "PATCH /api/documents/:id changes a document's title, due date or fields; each change writes a new checksummed version and the history records exactly what changed, from what, to what. GET /api/documents/:id/history returns every modification (person, time, outcome, changes) and every version (number, summary, person, time); permission checks are not listed as modifications. Saving with nothing changed adds no version. Refused and not saved: a change based on an old version (409), wrong formats (422), roles without document.edit (403), other districts (404, history too), executed documents (409, recorded as denied). Fixed: a change to a locked document was logged twice (denied, then failed); it is now logged once. Every modification and version, including refused ones, is audited with the person and a timestamp. Not yet in the web UI: API only.",
       "updated_at": "2026-12-22T00:00:00.000Z",
       "verification": {
-        "state": "in_progress",
-        "criteria_passed": 0,
+        "state": "verified",
+        "criteria_passed": 3,
         "criteria_total": 3,
-        "verified_at": null,
-        "commit_sha": null,
-        "commit_url": null,
-        "commit_at": null,
-        "points_awarded": null,
-        "outstanding": [
-          "Given a document, when a modification is made, then the history should be updated with details.",
-          "Given a new version of a document, when it is created, then the version history should be updated.",
-          "Trust: The system must log each modification and version creation with a timestamp and user details."
-        ]
+        "verified_at": "2026-12-22T17:32:17.603Z",
+        "commit_sha": "7bbbd33913b7b7dd95ab0e9cd07879a54d756ffe",
+        "commit_url": "https://github.com/peacecrowne-oss/Grant-and-Contract-Management-Solution/commit/7bbbd33913b7b7dd95ab0e9cd07879a54d756ffe",
+        "commit_at": "2026-12-22T17:31:12Z",
+        "points_awarded": 27,
+        "outstanding": []
       }
     },
     {
@@ -1021,19 +961,15 @@
       "notes": "A coordinator sets up a time frame per document type (POST/PUT /api/deadlines): which supporting document is required, within how many days of opening, and how many days before the deadline to alert; time frames can be changed or switched off. Enforced: a document cannot be sent for review while a required document is past its time frame (409 naming each one and its due date, recorded as denied), and a grant application cannot be submitted without its required documents. GET /api/documents/:id/requirements shows each requirement as met, due or overdue. Added POST /api/documents/:id/attachments so a required document can be attached to a document that did not come from an application (contracts, RFPs): before this, such requirements could never be met. It uses the same file checks as application uploads, now shared. Refused with a message: days outside 1 to 365 or not whole, an alert not before the deadline, unknown document types, a missing name (422), duplicates (409), roles without deadline.manage and external users (403). Each setup and change (with before and after) and each refusal is audited with the person and a timestamp. Not yet in the web UI: API only.",
       "updated_at": "2026-12-22T00:00:00.000Z",
       "verification": {
-        "state": "in_progress",
-        "criteria_passed": 0,
+        "state": "verified",
+        "criteria_passed": 3,
         "criteria_total": 3,
-        "verified_at": null,
-        "commit_sha": null,
-        "commit_url": null,
-        "commit_at": null,
-        "points_awarded": null,
-        "outstanding": [
-          "Given a document type, when a time frame is set up, then it should be enforced in the system.",
-          "Given an invalid time frame, when it is set up, then an error message should be displayed.",
-          "Trust: The system must log each time frame setup with a timestamp and user details."
-        ]
+        "verified_at": "2026-12-22T17:36:52.132Z",
+        "commit_sha": "adfd9bf1daccab17f6654a553b2726a4066ae7e9",
+        "commit_url": "https://github.com/peacecrowne-oss/Grant-and-Contract-Management-Solution/commit/adfd9bf1daccab17f6654a553b2726a4066ae7e9",
+        "commit_at": "2026-12-22T17:36:33Z",
+        "points_awarded": 27,
+        "outstanding": []
       }
     },
     {
@@ -1065,19 +1001,15 @@
       "notes": "When a required document is missing and its deadline is within the time frame's alert window, the document's owner (and, for a document that came from an application, the applicant) gets a 'Due soon' alert in their inbox; once the deadline passes, one 'Overdue' alert follows. Documents with every required document attached get nothing, as do documents outside the window or no longer active (executed, closed, rejected). Each alert has a dedupe key per document, requirement, due date, stage and recipient, so the check can run any number of times and never repeats one (tested). The server runs the check hourly on its own (ALERT_EVERY_MS to change), logging and continuing past a failed run; coordinators can run it now with POST /api/deadlines/alerts. One document's failure does not stop the others and is recorded. Each alert sent is audited with the recipient, requirement, due date, stage and a timestamp, and with who ran the check (the system for scheduled runs). Alerts are in-app; they are not emailed. Not yet in the web UI: API only.",
       "updated_at": "2026-12-22T00:00:00.000Z",
       "verification": {
-        "state": "in_progress",
-        "criteria_passed": 0,
+        "state": "verified",
+        "criteria_passed": 3,
         "criteria_total": 3,
-        "verified_at": null,
-        "commit_sha": null,
-        "commit_url": null,
-        "commit_at": null,
-        "points_awarded": null,
-        "outstanding": [
-          "Given a required document is missing, when the deadline approaches, then an alert should be sent to the user.",
-          "Given all required documents are submitted, when the deadline approaches, then no alert should be sent.",
-          "Trust: The system must log each alert sent with a timestamp and user details."
-        ]
+        "verified_at": "2026-12-22T17:36:52.188Z",
+        "commit_sha": "f4510ca172c801c2b8a9b1508fba0b909ba3e27a",
+        "commit_url": "https://github.com/peacecrowne-oss/Grant-and-Contract-Management-Solution/commit/f4510ca172c801c2b8a9b1508fba0b909ba3e27a",
+        "commit_at": "2026-12-22T17:36:38Z",
+        "points_awarded": 27,
+        "outstanding": []
       }
     },
     {
@@ -1108,19 +1040,15 @@
       "notes": "GET /api/agreements/:id/ledger tracks every payment, reimbursement and refund on an agreement with totals by kind (counting only approved, sent or paid money), net paid, committed and remaining; totals are summed in the database so they stay right past the 500 listed rows. Refunds are tied to the payment they return and cannot exceed it. No duplication: the same agreement, kind and invoice reference is refused (409, naming the earlier request and its status, even with a different amount); two identical requests arriving at once record one (tested); a retried request with the same Idempotency-Key returns the first answer; PeopleSoft gets the same idempotency key on every send; repeated status syncs mark a payment paid once. Each payment, reimbursement and refund is audited from request through approval, send and settlement with the person and a timestamp, and refused duplicates are logged. Limited to roles that handle payments, inside their district. Not yet in the web UI: API only.",
       "updated_at": "2026-12-22T00:00:00.000Z",
       "verification": {
-        "state": "in_progress",
-        "criteria_passed": 0,
+        "state": "verified",
+        "criteria_passed": 3,
         "criteria_total": 3,
-        "verified_at": null,
-        "commit_sha": null,
-        "commit_url": null,
-        "commit_at": null,
-        "points_awarded": null,
-        "outstanding": [
-          "Given a payment is processed, when it is tracked, then it should be recorded without duplication.",
-          "Given a duplicate payment attempt, when it is detected, then an error message should be displayed.",
-          "Trust: The system must log each payment, reimbursement, and refund with a timestamp and user details."
-        ]
+        "verified_at": "2026-12-22T17:23:55.141Z",
+        "commit_sha": "649938add96a9c008a21b29b85938a54886315ae",
+        "commit_url": "https://github.com/peacecrowne-oss/Grant-and-Contract-Management-Solution/commit/649938add96a9c008a21b29b85938a54886315ae",
+        "commit_at": "2026-12-22T17:23:43Z",
+        "points_awarded": 27,
+        "outstanding": []
       }
     },
     {
@@ -1153,19 +1081,15 @@
       "notes": "GET /api/insights computes live KPIs and chart series (documents, applications, agreements, payments) in one read snapshot, scoped to the person's district and field permissions; nothing is cached. When payments await settlement and the last PeopleSoft sync is older than INSIGHTS_STALE_MINUTES (default 60) or never ran, a stale_data warning is returned and the affected figures are marked; the Insights page shows it. POST /api/insights/refresh syncs PeopleSoft first (finance only); a network failure still returns the report with refresh_failed + stale warnings. Contradictory records raise data_mismatch warnings. Database errors return 503 and are audited; unauthorized access is 403 and audited. Each generation is audited (insights.generate) with timestamp, user id, name, role and district.",
       "updated_at": "2026-12-22T00:00:00.000Z",
       "verification": {
-        "state": "in_progress",
-        "criteria_passed": 0,
+        "state": "verified",
+        "criteria_passed": 3,
         "criteria_total": 3,
-        "verified_at": null,
-        "commit_sha": null,
-        "commit_url": null,
-        "commit_at": null,
-        "points_awarded": null,
-        "outstanding": [
-          "Given data is available, when a report is generated, then it should reflect real-time insights.",
-          "Given outdated data, when a report is generated, then a warning should be displayed.",
-          "Trust: The system must log each report generation with a timestamp and user details."
-        ]
+        "verified_at": "2026-12-22T17:41:54.968Z",
+        "commit_sha": "68076c20f02ebaf998cd3491d24acd21058153b9",
+        "commit_url": "https://github.com/peacecrowne-oss/Grant-and-Contract-Management-Solution/commit/68076c20f02ebaf998cd3491d24acd21058153b9",
+        "commit_at": "2026-12-22T17:41:41Z",
+        "points_awarded": 27,
+        "outstanding": []
       }
     },
     {
@@ -1199,19 +1123,15 @@
       "notes": "Custom reports (saved: GET /api/reports/:id/export?format=; built on the spot: POST /api/reports/export) export as csv, xlsx (written without libraries, inline strings so no formulas), json or pdf, all rendered from the same rows; a saved report has a default export_format. Each file carries X-Content-SHA256 and X-Row-Count, and is read back before sending to prove it holds exactly the rows generated (data_mismatch otherwise). Unsupported formats return 422 with the list of formats, are audited, and the Reports page shows the message. Database errors return 503 and are audited; no reporting right is 403; another person's report is 404. Downloads are streamed with backpressure, so a connection cut off part-way is audited as report.export.delivery failed; CSV/xlsx are deterministic so a retry gives the same file, and the page checks the SHA-256 before saving. report.run and report.export audits record timestamp, user id, name, role and district.",
       "updated_at": "2026-12-22T00:00:00.000Z",
       "verification": {
-        "state": "in_progress",
-        "criteria_passed": 0,
+        "state": "verified",
+        "criteria_passed": 3,
         "criteria_total": 3,
-        "verified_at": null,
-        "commit_sha": null,
-        "commit_url": null,
-        "commit_at": null,
-        "points_awarded": null,
-        "outstanding": [
-          "Given data is available, when a custom report is generated, then it should be exportable in multiple formats.",
-          "Given an unsupported export format, when it is selected, then an error message should be displayed.",
-          "Trust: The system must log each custom report generation and export with a timestamp and user details."
-        ]
+        "verified_at": "2026-12-22T17:48:34.232Z",
+        "commit_sha": "7a511847588d56ef1b27a13bd739063c7a89a162",
+        "commit_url": "https://github.com/peacecrowne-oss/Grant-and-Contract-Management-Solution/commit/7a511847588d56ef1b27a13bd739063c7a89a162",
+        "commit_at": "2026-12-22T17:48:20Z",
+        "points_awarded": 27,
+        "outstanding": []
       }
     },
     {
@@ -1242,19 +1162,15 @@
       "notes": "Enhancement proposals (POST /api/enhancements; kinds field, form, feature) are checked when proposed and again when decided and applied: against built-in fields, existing definitions, one-format-per-name, and the values stored today. Someone other than the proposer (role.manage) accepts or rejects; an incompatible proposal cannot be accepted. Accepted field and form changes are applied at runtime in one transaction (POST /api/enhancements/:id/apply): document templates and the application form read field_definition, so new fields are validated and asked for immediately with no code change. Modifications (label, type, required, retire) keep stored values and are refused if stored data would not fit. Features are assessed against named extension points (redesign_required when outside them) and are built in a release, not applied. Apply is idempotent (already_applied on retry); if the data changed after approval it returns data_mismatch and goes back for a decision; database errors return 503, change nothing and are audited; non-architects get 403, audited. enhancement.propose is audited with timestamp, proposed_at and the architect id, name and role.",
       "updated_at": "2026-12-22T00:00:00.000Z",
       "verification": {
-        "state": "in_progress",
-        "criteria_passed": 0,
+        "state": "verified",
+        "criteria_passed": 3,
         "criteria_total": 3,
-        "verified_at": null,
-        "commit_sha": null,
-        "commit_url": null,
-        "commit_at": null,
-        "points_awarded": null,
-        "outstanding": [
-          "Given a new feature requirement, when it is proposed, then the system should accommodate it without major redesign.",
-          "Given a modification of fields, when it is required, then it should be implemented smoothly.",
-          "Trust: The system must log each enhancement proposal with a timestamp and architect details."
-        ]
+        "verified_at": "2026-12-22T17:55:32.620Z",
+        "commit_sha": "6808d199bedca79da2e8c25a157b91245f44ca55",
+        "commit_url": "https://github.com/peacecrowne-oss/Grant-and-Contract-Management-Solution/commit/6808d199bedca79da2e8c25a157b91245f44ca55",
+        "commit_at": "2026-12-22T17:55:16Z",
+        "points_awarded": 27,
+        "outstanding": []
       }
     },
     {
