@@ -15,6 +15,7 @@ import { listAgreements, getAgreement, createAgreement, proposeAmendment, decide
 import { reportMeta, runReport, listReports, saveReport, updateReport, runSavedReport, exportReport, exportSavedReport } from './reports.mjs';
 import { getDashboard, customizeDashboard } from './dashboards.mjs';
 import { generateInsights } from './insights.mjs';
+import { listProposals, getProposal, proposeEnhancement, decideEnhancement, applyEnhancement, listFields } from './enhancements.mjs';
 import { listDeadlines, setDeadline, documentRequirements, attachToDocument, runMissingDocumentAlerts } from './deadlines.mjs';
 import { requestPayment, listPayments, viewPayment, submitPayment, syncPayments, generateInvoice, exportInvoice, ledger } from './payments.mjs';
 
@@ -126,6 +127,13 @@ export function buildRoutes({ devSignIn = true, gw } = {}) {
   r.add('POST', '/api/reports', ({ db, user, body }) => saveReport(db, user, body));
   r.add('PUT', '/api/reports/:id', ({ db, user, params, body }) => updateReport(db, user, params.id, body));
   r.add('POST', '/api/reports/:id/run', ({ db, user, params }) => ({ __status: 200, __body: runSavedReport(db, user, params.id) }));
+  // Future enhancements (STORY-027): propose, check, decide, then apply field and form changes at runtime.
+  r.add('GET', '/api/enhancements', ({ db, user }) => listProposals(db, user));
+  r.add('POST', '/api/enhancements', ({ db, user, body }) => proposeEnhancement(db, user, body));
+  r.add('GET', '/api/enhancements/:id', ({ db, user, params }) => getProposal(db, user, params.id));
+  r.add('POST', '/api/enhancements/:id/decision', ({ db, user, params, body }) => ({ __status: 200, __body: decideEnhancement(db, user, params.id, body) }));
+  r.add('POST', '/api/enhancements/:id/apply', ({ db, user, params }) => ({ __status: 200, __body: applyEnhancement(db, user, params.id) }));
+  r.add('GET', '/api/fields', ({ db, user }) => listFields(db, user));
   // Custom report export (STORY-026): csv, xlsx, json or pdf, sent as a download with its SHA-256.
   r.add('POST', '/api/reports/export', ({ db, user, body }) => ({ __file: exportReport(db, user, body) }));
   r.add('GET', '/api/reports/:id/export', ({ db, user, params, query }) => ({ __file: exportSavedReport(db, user, params.id, query.format) }));

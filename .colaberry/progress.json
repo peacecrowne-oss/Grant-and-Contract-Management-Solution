@@ -1221,21 +1221,26 @@
       "criteria": [
         {
           "text": "Given a new feature requirement, when it is proposed, then the system should accommodate it without major redesign.",
-          "passed": false
+          "passed": true
         },
         {
           "text": "Given a modification of fields, when it is required, then it should be implemented smoothly.",
-          "passed": false
+          "passed": true
         },
         {
           "text": "Trust: The system must log each enhancement proposal with a timestamp and architect details.",
-          "passed": false
+          "passed": true
         }
       ],
-      "files_touched": [],
-      "tests_added": [],
-      "notes": null,
-      "updated_at": null,
+      "files_touched": [
+        "app/lib/enhancements.mjs",
+        "app/lib/routes.mjs"
+      ],
+      "tests_added": [
+        "app/test/enhancements.test.mjs"
+      ],
+      "notes": "Enhancement proposals (POST /api/enhancements; kinds field, form, feature) are checked when proposed and again when decided and applied: against built-in fields, existing definitions, one-format-per-name, and the values stored today. Someone other than the proposer (role.manage) accepts or rejects; an incompatible proposal cannot be accepted. Accepted field and form changes are applied at runtime in one transaction (POST /api/enhancements/:id/apply): document templates and the application form read field_definition, so new fields are validated and asked for immediately with no code change. Modifications (label, type, required, retire) keep stored values and are refused if stored data would not fit. Features are assessed against named extension points (redesign_required when outside them) and are built in a release, not applied. Apply is idempotent (already_applied on retry); if the data changed after approval it returns data_mismatch and goes back for a decision; database errors return 503, change nothing and are audited; non-architects get 403, audited. enhancement.propose is audited with timestamp, proposed_at and the architect id, name and role.",
+      "updated_at": "2026-12-22T00:00:00.000Z",
       "verification": {
         "state": "in_progress",
         "criteria_passed": 0,
