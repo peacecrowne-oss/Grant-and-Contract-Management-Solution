@@ -432,21 +432,26 @@
       "criteria": [
         {
           "text": "Given a message, when created, then it can be sent as an alert or notification.",
-          "passed": false
+          "passed": true
         },
         {
           "text": "Given a notification, when received, then the user is informed.",
-          "passed": false
+          "passed": true
         },
         {
           "text": "Trust: The system logs all communication actions with timestamps.",
-          "passed": false
+          "passed": true
         }
       ],
-      "files_touched": [],
-      "tests_added": [],
-      "notes": null,
-      "updated_at": null,
+      "files_touched": [
+        "app/lib/notify.mjs",
+        "app/lib/routes.mjs"
+      ],
+      "tests_added": [
+        "app/test/communication.test.mjs"
+      ],
+      "notes": "POST /api/messages creates an alert, notification or mass email for named people, a role, or a district or division, limited to people inside the sender's part of TxDOT. Each recipient gets it in their in-app inbox (with sender, kind, email status and read state; marking read is recorded) and by email through the gateway (explicit timeout, capped retries, the message id as idempotency key; an in-process simulator answers when EMAIL_URL is unset). If email is down the in-app message still lands and the email waits in the outbox; POST /api/messages/deliver retries it, and a sent email is never sent again. A client_ref makes a resend a no-op. The sender's delivery report shows recipients, reads and emails sent. Invalid messages (kind, missing subject, unknown or unreachable recipients) are refused with a message and nothing is sent; roles without message.send get 403. Fixed: successful email deliveries were not in the audit trail, only failures. Every send, per-recipient delivery, email delivery, retry, read and refusal is audited with a timestamp. Not yet in the web UI: API only; there is no scheduled retry yet, it is triggered through the endpoint.",
+      "updated_at": "2026-12-22T00:00:00.000Z",
       "verification": {
         "state": "in_progress",
         "criteria_passed": 0,

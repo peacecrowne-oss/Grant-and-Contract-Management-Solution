@@ -7,7 +7,7 @@ import { DOCUMENT_TYPES, STATUSES, searchDocuments, createDocument, getDocument,
 import { listWorkflows, defineWorkflow, startWorkflow, retryRouting, myReviews, decideReview } from './workflow.mjs';
 import { createTask, reassignTask, updateTask, myTasks } from './tasks.mjs';
 import { generateDocument, editAreas, readVersion, TEMPLATES } from './generate.mjs';
-import { inbox, markRead } from './notify.mjs';
+import { inbox, markRead, sendCustomMessage, retryDelivery, deliveryReport } from './notify.mjs';
 import { routeForSignature, mySignatures, signOrDecline, documentSignatures } from './signatures.mjs';
 import { listApplications, getApplication, saveApplication, setBudget, uploadAttachment, submitApplication, addNote, editNote, MAX_UPLOAD } from './applications.mjs';
 import { listAgreements, getAgreement, createAgreement, proposeAmendment, decideAmendment } from './agreements.mjs';
@@ -89,7 +89,11 @@ export function buildRoutes({ devSignIn = true, gw } = {}) {
   r.add('POST', '/api/tasks/:id/assign', ({ db, user, params, body }) => ({ __status: 200, __body: reassignTask(db, user, params.id, body) }));
 
   r.add('GET', '/api/messages', ({ db, user }) => inbox(db, user));
-  r.add('POST', '/api/messages/:id/read', ({ db, user, params }) => ({ __status: 200, __body: markRead(db, user, params.id) }));
+  // Communication tool (STORY-009): alerts, notifications and mass email, in-app and by email.
+  r.add('POST', '/api/messages', async ({ db, user, body }) => sendCustomMessage(db, gw, user, body));
+  r.add('GET', '/api/messages/report', ({ db, user }) => deliveryReport(db, user));
+  r.add('POST', '/api/messages/deliver', async ({ db, user }) => ({ __status: 200, __body: await retryDelivery(db, gw, user) }));
+  r.add('POST', '/api/messages/:id/read',({ db, user, params }) => ({ __status: 200, __body: markRead(db, user, params.id) }));
 
   r.add('GET', '/api/roles', ({ db, user }) => listRoles(db, user));
   r.add('POST', '/api/roles', ({ db, user, body }) => createRole(db, user, body));

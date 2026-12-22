@@ -90,6 +90,7 @@ export async function deliverEmails(db, gw, messageIds = null) {
     try {
       await gw.email.send({ to: e.to_address, subject: e.subject, body: e.body }, e.message_id, { attempts: 2, timeoutMs: 8000 });
       run(db, `UPDATE email_outbox SET status = 'sent', attempts = attempts + 1, sent_at = ?, last_error = NULL WHERE id = ?`, nowIso(), e.id);
+      audit(db, { action: 'email.deliver', entity: 'message', entityId: e.message_id, outcome: 'ok', detail: { to: e.to_address, attempt: e.attempts + 1 } });
       out.sent++;
     } catch (err) {
       run(db, `UPDATE email_outbox SET status = 'failed', attempts = attempts + 1, last_error = ? WHERE id = ?`, err.message, e.id);
@@ -97,6 +98,15 @@ export async function deliverEmails(db, gw, messageIds = null) {
       out.failed++;
     }
   }
+  return out;
+}
+
+// Retry emails that have not gone out yet (at most 10 attempts each). Safe to run repeatedly:
+// a sent email is never picked up again, and the provider sees the same idempotency key.
+export async function retryDelivery(db, gw, actor) {
+  requirePerm(db, actor, 'message.send');
+  const out = await deliverEmails(db, gw);
+  audit(db, { actor, action: 'email.retry', detail: out });
   return out;
 }
 
