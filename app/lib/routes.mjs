@@ -9,6 +9,7 @@ import { createTask, reassignTask, updateTask, myTasks } from './tasks.mjs';
 import { generateDocument, readVersion, TEMPLATES } from './generate.mjs';
 import { inbox, markRead } from './notify.mjs';
 import { routeForSignature, mySignatures, signOrDecline, documentSignatures } from './signatures.mjs';
+import { listApplications, getApplication, saveApplication, setBudget, uploadAttachment, submitApplication } from './applications.mjs';
 
 export function buildRoutes({ devSignIn = true, gw } = {}) {
   const r = router();
@@ -52,7 +53,17 @@ export function buildRoutes({ devSignIn = true, gw } = {}) {
   r.add('GET', '/api/signatures/mine', ({ db, user }) => mySignatures(db, user));
   r.add('POST', '/api/signatures/:id/decision', async ({ db, user, params, body }) => ({ __status: 200, __body: await signOrDecline(db, gw, user, params.id, body) }));
 
-  r.add('GET', '/api/workflows', ({ db, user }) => listWorkflows(db, user));
+  // Application forms (STORY-007): save, resume and submit. Submission needs a budget summary
+  // and the required supporting documents, so those two routes are wired here as well.
+  r.add('GET', '/api/applications', ({ db, user, query }) => listApplications(db, user, query));
+  r.add('POST', '/api/applications', ({ db, user, body }) => saveApplication(db, user, null, body));
+  r.add('GET', '/api/applications/:id', ({ db, user, params }) => getApplication(db, user, params.id));
+  r.add('PUT', '/api/applications/:id', ({ db, user, params, body }) => saveApplication(db, user, params.id, body));
+  r.add('PUT', '/api/applications/:id/budget', ({ db, user, params, body }) => setBudget(db, user, params.id, body));
+  r.add('POST', '/api/applications/:id/attachments', ({ db, user, params, body }) => uploadAttachment(db, user, params.id, body));
+  r.add('POST', '/api/applications/:id/submit', ({ db, user, params, body }) => ({ __status: 200, __body: submitApplication(db, user, params.id, body) }));
+
+  r.add('GET', '/api/workflows',({ db, user }) => listWorkflows(db, user));
   r.add('POST', '/api/workflows', ({ db, user, body }) => defineWorkflow(db, user, body));
   r.add('GET', '/api/reviews/mine', ({ db, user }) => myReviews(db, user));
   r.add('POST', '/api/reviews/:id/decision', ({ db, user, params, body }) => ({ __status: 200, __body: decideReview(db, user, params.id, body) }));

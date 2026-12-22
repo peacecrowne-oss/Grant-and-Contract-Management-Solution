@@ -341,21 +341,26 @@
       "criteria": [
         {
           "text": "Given an application form, when submitted, then the system processes it.",
-          "passed": false
+          "passed": true
         },
         {
           "text": "Given a saved application, when resumed, then the system restores it.",
-          "passed": false
+          "passed": true
         },
         {
           "text": "Trust: The system logs all submission actions with user details.",
-          "passed": false
+          "passed": true
         }
       ],
-      "files_touched": [],
-      "tests_added": [],
-      "notes": null,
-      "updated_at": null,
+      "files_touched": [
+        "app/lib/applications.mjs",
+        "app/lib/routes.mjs"
+      ],
+      "tests_added": [
+        "app/test/applications.test.mjs"
+      ],
+      "notes": "Applicants save a form (validated per field), resume it in a later session exactly as saved, and submit it. Saves carry a revision, so a stale save is refused (409) instead of overwriting. Submission checks required fields, the budget summary and required documents, then in one transaction turns the application into a draft grant document with a first version, moves attachments onto it, and notifies the grants coordinator and the applicant (deduplicated). A second submit is refused and an Idempotency-Key replay returns the first answer, so a document is never created twice. Fixed: a submission was routed to the administrator (who holds every permission) instead of the grants coordinator; administrators are now only the fallback. Save, budget, submit and open are audited with the person, outcome and timestamp, including failed and denied attempts. Budget and attachment-upload routes are wired because submission needs them; STORY-015 and STORY-016 are not claimed here. Not yet in the web UI: API only.",
+      "updated_at": "2026-12-22T00:00:00.000Z",
       "verification": {
         "state": "in_progress",
         "criteria_passed": 0,
