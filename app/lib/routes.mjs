@@ -7,7 +7,7 @@ import { DOCUMENT_TYPES, STATUSES, searchDocuments, createDocument, getDocument,
 import { listWorkflows, defineWorkflow, startWorkflow, retryRouting, myReviews, decideReview } from './workflow.mjs';
 import { createTask, reassignTask, updateTask, myTasks } from './tasks.mjs';
 import { generateDocument, editAreas, modifyDocument, documentHistory, readVersion, TEMPLATES } from './generate.mjs';
-import { listSegments, createSegment, assignSegment, getFieldRules, setFieldRules } from './security.mjs';
+import { listSegments, createSegment, assignSegment, getFieldRules, setFieldRules, viewExternalStatuses, setExternalStatuses } from './security.mjs';
 import { inbox, markRead, sendCustomMessage, retryDelivery, deliveryReport } from './notify.mjs';
 import { routeForSignature, mySignatures, signOrDecline, documentSignatures } from './signatures.mjs';
 import { listApplications, getApplication, saveApplication, setBudget, uploadAttachment, submitApplication, addNote, editNote, MAX_UPLOAD } from './applications.mjs';
@@ -140,6 +140,8 @@ export function buildRoutes({ devSignIn = true, gw } = {}) {
   r.add('PUT', '/api/users/:id/segment', ({ db, user, params, body }) => assignSegment(db, user, params.id, body));
   r.add('GET', '/api/roles/:id/fields', ({ db, user, params }) => getFieldRules(db, user, params.id));
   r.add('PUT', '/api/roles/:id/fields', ({ db, user, params, body }) => setFieldRules(db, user, params.id, body));
+  r.add('GET', '/api/security/external-statuses', ({ db, user }) => viewExternalStatuses(db, user));
+  r.add('PUT', '/api/security/external-statuses', ({ db, user, body }) => setExternalStatuses(db, user, body));
   r.add('GET', '/api/audit', ({ db, user, query }) => readAudit(db, user, query));
   return r;
 }

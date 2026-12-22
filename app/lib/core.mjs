@@ -152,5 +152,7 @@ export function externalStatus(db, documentType, status) {
   const r = one(db, 'SELECT label, visible FROM external_status WHERE document_type = ? AND status = ?', documentType, status)
     || one(db, "SELECT label, visible FROM external_status WHERE document_type = '*' AND status = ?", status);
   if (!r) return { status, label: status.replace(/_/g, ' '), visible: true };
-  return { status: r.visible ? status : null, label: r.label || status.replace(/_/g, ' '), visible: !!r.visible };
+  // A status hidden from external users is not revealed by its label either: they see a neutral one.
+  if (!r.visible) return { status: null, label: 'In progress', visible: false };
+  return { status, label: r.label || status.replace(/_/g, ' '), visible: true };
 }

@@ -104,6 +104,11 @@ export function listExternalStatuses(db) {
   return all(db, 'SELECT * FROM external_status ORDER BY document_type, status').map((r) => ({ ...r, visible: !!r.visible }));
 }
 
+export function viewExternalStatuses(db, actor) {
+  requirePerm(db, actor, 'security.configure');
+  return listExternalStatuses(db);
+}
+
 export function setExternalStatuses(db, actor, body) {
   requirePerm(db, actor, 'security.configure');
   try {

@@ -912,21 +912,27 @@
       "criteria": [
         {
           "text": "Given an external user, when accessing a document, then only limited statuses should be available.",
-          "passed": false
+          "passed": true
         },
         {
           "text": "Given an admin, when configuring statuses, then they should be able to restrict statuses for external users.",
-          "passed": false
+          "passed": true
         },
         {
           "text": "Trust: Changes to status configurations must be logged with admin ID and timestamp.",
-          "passed": false
+          "passed": true
         }
       ],
-      "files_touched": [],
-      "tests_added": [],
-      "notes": null,
-      "updated_at": null,
+      "files_touched": [
+        "app/lib/core.mjs",
+        "app/lib/security.mjs",
+        "app/lib/routes.mjs"
+      ],
+      "tests_added": [
+        "app/test/external-statuses.test.mjs"
+      ],
+      "notes": "External users see a document's status through their application (and signature requests) as the plain-language label configured for it, never the internal status: by default internal review steps collapse into 'Under review'; staff see the real status. External users can filter their applications only by saved and submitted. An administrator configures, per document type or agency-wide, the label for each status and whether external users see it at all (GET/PUT /api/security/external-statuses); type-specific rules win, other statuses fall back to the agency-wide wording. Refused with a message: unknown status or document type, empty or missing list (422); non-administrators and external users (403); nothing changes. Fixed: a status marked not visible still showed its label to external users; a hidden status now shows only 'In progress'. Each configuration change is audited with the admin id, a timestamp, and before and after; refused changes are logged. Not yet in the web UI: API only.",
+      "updated_at": "2026-12-22T00:00:00.000Z",
       "verification": {
         "state": "in_progress",
         "criteria_passed": 0,
