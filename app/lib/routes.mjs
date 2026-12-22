@@ -7,6 +7,7 @@ import { DOCUMENT_TYPES, STATUSES, searchDocuments, createDocument, getDocument,
 import { listWorkflows, defineWorkflow, startWorkflow, retryRouting, myReviews, decideReview } from './workflow.mjs';
 import { createTask, reassignTask, updateTask, myTasks } from './tasks.mjs';
 import { generateDocument, editAreas, modifyDocument, documentHistory, readVersion, TEMPLATES } from './generate.mjs';
+import { listSegments, createSegment, assignSegment } from './security.mjs';
 import { inbox, markRead, sendCustomMessage, retryDelivery, deliveryReport } from './notify.mjs';
 import { routeForSignature, mySignatures, signOrDecline, documentSignatures } from './signatures.mjs';
 import { listApplications, getApplication, saveApplication, setBudget, uploadAttachment, submitApplication, addNote, editNote, MAX_UPLOAD } from './applications.mjs';
@@ -132,6 +133,11 @@ export function buildRoutes({ devSignIn = true, gw } = {}) {
   r.add('POST', '/api/roles', ({ db, user, body }) => createRole(db, user, body));
   r.add('PUT', '/api/roles/:id/permissions', ({ db, user, params, body }) => setRolePermissions(db, user, params.id, body));
   r.add('PUT', '/api/users/:id/role', ({ db, user, params, body }) => assignRole(db, user, params.id, body));
+  // Security configuration: structure (STORY-013), field-level permissions (STORY-019),
+  // statuses external users see (STORY-020). Each change is audited with the administrator.
+  r.add('GET', '/api/segments', ({ db }) => listSegments(db));
+  r.add('POST', '/api/segments', ({ db, user, body }) => createSegment(db, user, body));
+  r.add('PUT', '/api/users/:id/segment', ({ db, user, params, body }) => assignSegment(db, user, params.id, body));
   r.add('GET', '/api/audit', ({ db, user, query }) => readAudit(db, user, query));
   return r;
 }

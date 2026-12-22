@@ -604,21 +604,26 @@
       "criteria": [
         {
           "text": "Given a data structure, when defined, then the system organizes data accordingly.",
-          "passed": false
+          "passed": true
         },
         {
           "text": "Given a data query, when executed, then results respect the segregation rules.",
-          "passed": false
+          "passed": true
         },
         {
           "text": "Trust: The system logs all data segregation actions with user details.",
-          "passed": false
+          "passed": true
         }
       ],
-      "files_touched": [],
-      "tests_added": [],
-      "notes": null,
-      "updated_at": null,
+      "files_touched": [
+        "app/lib/security.mjs",
+        "app/lib/routes.mjs"
+      ],
+      "tests_added": [
+        "app/test/segregation.test.mjs"
+      ],
+      "notes": "TxDOT's structure is a tree of agency, districts, divisions and offices. An administrator defines new parts (POST /api/segments, with kind rules: a district or division sits under the agency, an office under a district or division) and moves people between them (PUT /api/users/:id/segment); documents are created inside a part and organized by it. Every query applies the rule: a person sees their own part and everything below it, nothing beside it, unless their role grants agency-wide access; tested on document search, opening a document, and reports, and after moving a person (what they see moves with them). Outside their part a record answers 404, as if it did not exist. Refused with a message: misplaced kinds, unknown kinds or parents, duplicate names (422); non-administrators (403). Structure changes and moves (with before and after) and every blocked look across the line are audited with the person and a timestamp. Not yet in the web UI: API only.",
+      "updated_at": "2026-12-22T00:00:00.000Z",
       "verification": {
         "state": "in_progress",
         "criteria_passed": 0,
