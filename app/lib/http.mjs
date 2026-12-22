@@ -29,11 +29,16 @@ export function router() {
   return { add, match, routes };
 }
 
-function readBody(req) {
+// A route may raise the body limit (file uploads); every other route keeps MAX_BODY.
+function readBody(req, limit = MAX_BODY) {
   return new Promise((resolve, reject) => {
-    let size = 0; const chunks = [];
-    req.on('data', (c) => { size += c.length; if (size > MAX_BODY) { reject(new AppError(413, 'too_large', 'Request body is too large')); req.destroy(); } else chunks.push(c); });
+    const declared = Number(req.headers['content-length']);
+    if (declared > limit) return reject(new AppError(413, 'too_large', 'Request body is too large'));
+    let size = 0; const chunks = []; let over = false;
+    // Past the limit, keep draining without storing so the 413 answer reaches the client.
+    req.on('data', (c) => { if (over) return; size += c.length; if (size > limit) { over = true; chunks.length = 0; } else chunks.push(c); });
     req.on('end', () => {
+      if (over) return reject(new AppError(413, 'too_large', 'Request body is too large'));
       if (!chunks.length) return resolve({});
       try { const v = JSON.parse(Buffer.concat(chunks).toString('utf8')); resolve(v && typeof v === 'object' ? v : {}); }
       catch (err) { reject(new AppError(400, 'bad_json', 'Request body is not valid JSON: ' + err.message)); }
@@ -105,7 +110,7 @@ export function handler(db, r, { staticRoot, log = console } = {}) {
       if (write && !(req.headers['content-type'] || '').startsWith('application/json')) throw new AppError(415, 'json_only', 'Send JSON with Content-Type: application/json');
       user = sessionUser(db, req);
       if (!hit.route.opts.public && !user) throw new AppError(401, 'signed_out', 'Sign in first');
-      const body = write ? await readBody(req) : {};
+      const body = write ? await readBody(req, hit.route.opts.maxBody) : {};
       const key = write ? req.headers['idempotency-key'] : null;
       const routeId = `${req.method} ${url.pathname}`;
       if (key && user) {

@@ -9,7 +9,7 @@ import { createTask, reassignTask, updateTask, myTasks } from './tasks.mjs';
 import { generateDocument, readVersion, TEMPLATES } from './generate.mjs';
 import { inbox, markRead } from './notify.mjs';
 import { routeForSignature, mySignatures, signOrDecline, documentSignatures } from './signatures.mjs';
-import { listApplications, getApplication, saveApplication, setBudget, uploadAttachment, submitApplication, addNote, editNote } from './applications.mjs';
+import { listApplications, getApplication, saveApplication, setBudget, uploadAttachment, submitApplication, addNote, editNote, MAX_UPLOAD } from './applications.mjs';
 
 export function buildRoutes({ devSignIn = true, gw } = {}) {
   const r = router();
@@ -60,7 +60,10 @@ export function buildRoutes({ devSignIn = true, gw } = {}) {
   r.add('GET', '/api/applications/:id', ({ db, user, params }) => getApplication(db, user, params.id));
   r.add('PUT', '/api/applications/:id', ({ db, user, params, body }) => saveApplication(db, user, params.id, body));
   r.add('PUT', '/api/applications/:id/budget', ({ db, user, params, body }) => setBudget(db, user, params.id, body));
-  r.add('POST', '/api/applications/:id/attachments', ({ db, user, params, body }) => uploadAttachment(db, user, params.id, body));
+  // Supporting documents (STORY-016). The file travels as base64, a third larger than the file, so the
+  // body limit sits just above that: a slightly oversized file still reaches the size check and its clear message.
+  r.add('POST', '/api/applications/:id/attachments', ({ db, user, params, body }) => uploadAttachment(db, user, params.id, body), { maxBody: Math.ceil(MAX_UPLOAD * 4 / 3) + 1024 * 1024 });
+  r.add('GET', '/api/applications/:id/attachments', ({ db, user, params }) => getApplication(db, user, params.id).attachments);
   r.add('POST', '/api/applications/:id/submit', ({ db, user, params, body }) => ({ __status: 200, __body: submitApplication(db, user, params.id, body) }));
   // Collaboration notes (STORY-008): shown on the application to everyone who can open it.
   r.add('POST', '/api/applications/:id/notes', ({ db, user, params, body }) => addNote(db, user, params.id, body));

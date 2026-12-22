@@ -702,21 +702,27 @@
       "criteria": [
         {
           "text": "Given an application form, when a supporting document is uploaded, then it should be attached to the form.",
-          "passed": false
+          "passed": true
         },
         {
           "text": "Given an unsupported file type, when a document is uploaded, then an error message should be displayed.",
-          "passed": false
+          "passed": true
         },
         {
           "text": "Trust: The system must log each document upload with a timestamp and user details.",
-          "passed": false
+          "passed": true
         }
       ],
-      "files_touched": [],
-      "tests_added": [],
-      "notes": null,
-      "updated_at": null,
+      "files_touched": [
+        "app/lib/routes.mjs",
+        "app/lib/http.mjs",
+        "app/lib/applications.mjs"
+      ],
+      "tests_added": [
+        "app/test/attachments.test.mjs"
+      ],
+      "notes": "The applicant uploads PDF, Word, Excel, CSV, PNG or JPEG files (base64 JSON) to a saved application; they are attached, listed on the form, and stored once per SHA-256 hash, so re-uploading the same file attaches nothing new. Refused with a plain message: an unsupported type (415, says what is accepted), contents that do not match the extension (415), over 10 MB (413, states size and limit), a checksum mismatch from a damaged transfer (422), outsiders (404), roles without permission (403), and uploads after submission (409). Fixed: the server capped every request at 256 KB, so files near the 10 MB limit could never arrive; routes can now raise their own limit, and only the upload route does. Each upload, and each refused one, is audited with the person, timestamp, file name, size and hash. The error message is returned by the API with the status; there is no web screen yet to display it.",
+      "updated_at": "2026-12-22T00:00:00.000Z",
       "verification": {
         "state": "in_progress",
         "criteria_passed": 0,
