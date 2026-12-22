@@ -98,7 +98,7 @@ function writeVersion(db, actor, doc, prev, { updates = {}, areaEdits = null, su
 const stripMeta = (c) => Object.fromEntries(Object.entries(c).filter(([k]) => !k.startsWith('_')));
 
 function onFailure(db, actor, action, docId, err) {
-  if (err instanceof AppError && err.status !== 401 && err.status !== 403 && err.status !== 404) audit(db, { actor, action, entity: 'document', entityId: docId, documentId: docId, outcome: 'failed', detail: { reason: err.message } });
+  if (err instanceof AppError && !err.logged && err.status !== 401 && err.status !== 403 && err.status !== 404) audit(db, { actor, action, entity: 'document', entityId: docId, documentId: docId, outcome: 'failed', detail: { reason: err.message } });
 }
 function checkBase(prev, base) {
   if (base === undefined || base === null) return;
@@ -132,7 +132,9 @@ export function modifyDocument(db, actor, docId, body = {}) {
     const doc = visibleDocument(db, actor, docId);
     if (LOCKED.includes(doc.status)) {
       audit(db, { actor, action: 'document.modify', entity: 'document', entityId: docId, documentId: docId, outcome: 'denied', detail: { reason: `locked while ${doc.status}` } });
-      throw conflict(`A document that is ${doc.status.replace(/_/g, ' ')} cannot be changed; amend the agreement instead`);
+      const err = conflict(`A document that is ${doc.status.replace(/_/g, ' ')} cannot be changed; amend the agreement instead`);
+      err.logged = true; // recorded above as denied; not again as failed
+      throw err;
     }
     const updates = cleanData(body.data);
     assertEditable(db, actor, 'document', updates, { entityId: docId, documentId: docId });

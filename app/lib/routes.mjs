@@ -6,7 +6,7 @@ import { listRoles, createRole, setRolePermissions, assignRole, listUsers, readA
 import { DOCUMENT_TYPES, STATUSES, searchDocuments, createDocument, getDocument, visibleDocument } from './documents.mjs';
 import { listWorkflows, defineWorkflow, startWorkflow, retryRouting, myReviews, decideReview } from './workflow.mjs';
 import { createTask, reassignTask, updateTask, myTasks } from './tasks.mjs';
-import { generateDocument, editAreas, readVersion, TEMPLATES } from './generate.mjs';
+import { generateDocument, editAreas, modifyDocument, documentHistory, readVersion, TEMPLATES } from './generate.mjs';
 import { inbox, markRead, sendCustomMessage, retryDelivery, deliveryReport } from './notify.mjs';
 import { routeForSignature, mySignatures, signOrDecline, documentSignatures } from './signatures.mjs';
 import { listApplications, getApplication, saveApplication, setBudget, uploadAttachment, submitApplication, addNote, editNote, MAX_UPLOAD } from './applications.mjs';
@@ -50,8 +50,11 @@ export function buildRoutes({ devSignIn = true, gw } = {}) {
   r.add('POST', '/api/documents/:id/advance', ({ db, user, params }) => ({ __status: 200, __body: retryRouting(db, user, params.id) }));
   r.add('POST', '/api/documents/:id/generate', ({ db, user, params, body }) => generateDocument(db, user, params.id, body));
   // Edit the content areas of a generated document (STORY-006); each save is a new version.
+  // Modification and version history (STORY-021): every change is a version, with what changed.
+  r.add('PATCH', '/api/documents/:id', ({ db, user, params, body }) => modifyDocument(db, user, params.id, body));
+  r.add('GET', '/api/documents/:id/history', ({ db, user, params }) => documentHistory(db, user, params.id));
   r.add('PATCH', '/api/documents/:id/areas', ({ db, user, params, body }) => editAreas(db, user, params.id, body));
-  r.add('GET', '/api/documents/:id/versions/:no',({ db, user, params }) => readVersion(db, user, params.id, params.no));
+  r.add('GET', '/api/documents/:id/versions/:no', ({ db, user, params }) => readVersion(db, user, params.id, params.no));
   r.add('POST', '/api/documents/:id/tasks', ({ db, user, params, body }) => createTask(db, user, params.id, body));
 
   r.add('POST', '/api/documents/:id/signatures', ({ db, user, params, body }) => routeForSignature(db, gw, user, params.id, body));
@@ -123,7 +126,7 @@ export function buildRoutes({ devSignIn = true, gw } = {}) {
   r.add('POST', '/api/messages', async ({ db, user, body }) => sendCustomMessage(db, gw, user, body));
   r.add('GET', '/api/messages/report', ({ db, user }) => deliveryReport(db, user));
   r.add('POST', '/api/messages/deliver', async ({ db, user }) => ({ __status: 200, __body: await retryDelivery(db, gw, user) }));
-  r.add('POST', '/api/messages/:id/read',({ db, user, params }) => ({ __status: 200, __body: markRead(db, user, params.id) }));
+  r.add('POST', '/api/messages/:id/read', ({ db, user, params }) => ({ __status: 200, __body: markRead(db, user, params.id) }));
 
   r.add('GET', '/api/roles', ({ db, user }) => listRoles(db, user));
   r.add('POST', '/api/roles', ({ db, user, body }) => createRole(db, user, body));

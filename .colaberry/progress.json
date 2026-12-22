@@ -939,21 +939,26 @@
       "criteria": [
         {
           "text": "Given a document, when a modification is made, then the history should be updated with details.",
-          "passed": false
+          "passed": true
         },
         {
           "text": "Given a new version of a document, when it is created, then the version history should be updated.",
-          "passed": false
+          "passed": true
         },
         {
           "text": "Trust: The system must log each modification and version creation with a timestamp and user details.",
-          "passed": false
+          "passed": true
         }
       ],
-      "files_touched": [],
-      "tests_added": [],
-      "notes": null,
-      "updated_at": null,
+      "files_touched": [
+        "app/lib/generate.mjs",
+        "app/lib/routes.mjs"
+      ],
+      "tests_added": [
+        "app/test/history.test.mjs"
+      ],
+      "notes": "PATCH /api/documents/:id changes a document's title, due date or fields; each change writes a new checksummed version and the history records exactly what changed, from what, to what. GET /api/documents/:id/history returns every modification (person, time, outcome, changes) and every version (number, summary, person, time); permission checks are not listed as modifications. Saving with nothing changed adds no version. Refused and not saved: a change based on an old version (409), wrong formats (422), roles without document.edit (403), other districts (404, history too), executed documents (409, recorded as denied). Fixed: a change to a locked document was logged twice (denied, then failed); it is now logged once. Every modification and version, including refused ones, is audited with the person and a timestamp. Not yet in the web UI: API only.",
+      "updated_at": "2026-12-22T00:00:00.000Z",
       "verification": {
         "state": "in_progress",
         "criteria_passed": 0,
