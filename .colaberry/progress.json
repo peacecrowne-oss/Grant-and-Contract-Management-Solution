@@ -999,21 +999,27 @@
       "criteria": [
         {
           "text": "Given a document type, when a time frame is set up, then it should be enforced in the system.",
-          "passed": false
+          "passed": true
         },
         {
           "text": "Given an invalid time frame, when it is set up, then an error message should be displayed.",
-          "passed": false
+          "passed": true
         },
         {
           "text": "Trust: The system must log each time frame setup with a timestamp and user details.",
-          "passed": false
+          "passed": true
         }
       ],
-      "files_touched": [],
-      "tests_added": [],
-      "notes": null,
-      "updated_at": null,
+      "files_touched": [
+        "app/lib/deadlines.mjs",
+        "app/lib/applications.mjs",
+        "app/lib/routes.mjs"
+      ],
+      "tests_added": [
+        "app/test/time-frames.test.mjs"
+      ],
+      "notes": "A coordinator sets up a time frame per document type (POST/PUT /api/deadlines): which supporting document is required, within how many days of opening, and how many days before the deadline to alert; time frames can be changed or switched off. Enforced: a document cannot be sent for review while a required document is past its time frame (409 naming each one and its due date, recorded as denied), and a grant application cannot be submitted without its required documents. GET /api/documents/:id/requirements shows each requirement as met, due or overdue. Added POST /api/documents/:id/attachments so a required document can be attached to a document that did not come from an application (contracts, RFPs): before this, such requirements could never be met. It uses the same file checks as application uploads, now shared. Refused with a message: days outside 1 to 365 or not whole, an alert not before the deadline, unknown document types, a missing name (422), duplicates (409), roles without deadline.manage and external users (403). Each setup and change (with before and after) and each refusal is audited with the person and a timestamp. Not yet in the web UI: API only.",
+      "updated_at": "2026-12-22T00:00:00.000Z",
       "verification": {
         "state": "in_progress",
         "criteria_passed": 0,

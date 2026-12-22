@@ -4,8 +4,9 @@
 // requirement) and alerts the owner as the deadline approaches.
 import { newId, nowIso, one, all, run, tx } from './db.mjs';
 import { AppError, audit, requirePerm, bad, notFound, conflict, str } from './core.mjs';
-import { DOCUMENT_TYPES } from './documents.mjs';
+import { DOCUMENT_TYPES, visibleDocument } from './documents.mjs';
 import { notify } from './notify.mjs';
+import { checkUpload } from './applications.mjs';
 
 const DAY = 86400000;
 const failed = (db, actor, err, detail) => { if (err instanceof AppError && ![401, 403, 404].includes(err.status)) audit(db, { actor, action: 'deadline.setup', outcome: 'failed', detail: { ...detail, reason: err.message } }); };
@@ -57,6 +58,37 @@ export function requirementsFor(db, doc, now = Date.now()) {
     const met = attached.has(d.required_document);
     return { deadline_id: d.id, required_document: d.required_document, due_at: new Date(due).toISOString(), met, overdue: !met && now > due, alert_from: new Date(due - d.alert_days_before * DAY).toISOString() };
   });
+}
+
+// A document's requirements, for people who can see it.
+export function documentRequirements(db, actor, docId) {
+  requirePerm(db, actor, 'document.search', { entity: 'document', entityId: docId, documentId: docId });
+  const doc = visibleDocument(db, actor, docId);
+  return { document_id: doc.id, opened_at: doc.opened_at, requirements: requirementsFor(db, doc) };
+}
+
+// Attach a required document straight to a document (contracts, RFPs and others that do not come
+// from an application). The same file checks as application uploads; stored once per hash.
+export function attachToDocument(db, actor, docId, body) {
+  requirePerm(db, actor, 'document.edit', { entity: 'document', entityId: docId, documentId: docId });
+  try {
+    const doc = visibleDocument(db, actor, docId);
+    if (['executed', 'closed', 'rejected'].includes(doc.status)) throw conflict(`A document that is ${doc.status} takes no more attachments`);
+    const f = checkUpload(body);
+    return tx(db, () => {
+      run(db, 'INSERT OR IGNORE INTO file_blob (sha256, bytes, size) VALUES (?,?,?)', f.sha, f.bytes, f.bytes.length);
+      const dup = one(db, 'SELECT id FROM attachment WHERE document_id = ? AND sha256 = ? AND kind = ?', docId, f.sha, f.kind);
+      if (dup) return { ...one(db, 'SELECT * FROM attachment WHERE id = ?', dup.id), duplicate: true };
+      const id = newId('at'); const at = nowIso();
+      run(db, `INSERT INTO attachment (id, application_id, document_id, kind, file_name, file_type, size, sha256, uploaded_by, uploaded_at) VALUES (?,NULL,?,?,?,?,?,?,?,?)`,
+        id, docId, f.kind, f.name, f.type, f.bytes.length, f.sha, actor.id, at);
+      audit(db, { actor, action: 'attachment.upload', entity: 'document', entityId: docId, documentId: docId, detail: { attachment_id: id, file_name: f.name, kind: f.kind, size: f.bytes.length, sha256: f.sha, uploaded_at: at } });
+      return one(db, 'SELECT * FROM attachment WHERE id = ?', id);
+    });
+  } catch (err) {
+    if (err instanceof AppError && ![401, 403, 404].includes(err.status)) audit(db, { actor, action: 'attachment.upload', entity: 'document', entityId: docId, documentId: docId, outcome: 'failed', detail: { reason: err.message } });
+    throw err;
+  }
 }
 
 // Called before a document is sent for review: an overdue requirement blocks it.

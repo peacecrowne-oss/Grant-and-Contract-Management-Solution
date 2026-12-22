@@ -169,21 +169,27 @@ const TYPES = { pdf: 'pdf', docx: 'docx', xlsx: 'xlsx', png: 'image', jpg: 'imag
 const MAGIC = { pdf: (b) => b.subarray(0, 5).toString('latin1') === '%PDF-', docx: (b) => b[0] === 0x50 && b[1] === 0x4b, xlsx: (b) => b[0] === 0x50 && b[1] === 0x4b,
   png: (b) => b[0] === 0x89 && b.subarray(1, 4).toString('latin1') === 'PNG', jpg: (b) => b[0] === 0xff && b[1] === 0xd8, jpeg: (b) => b[0] === 0xff && b[1] === 0xd8, csv: (b) => !b.includes(0) };
 
+// Check an uploaded file: type by extension and by content, size, and the checksum the client sent.
+export function checkUpload(body) {
+  const name = str(body, 'file_name', { max: 200 }).replace(/[\\/]/g, '_');
+  const ext = (name.split('.').pop() || '').toLowerCase();
+  if (!(ext in TYPES)) throw new AppError(415, 'unsupported_type', `Files of type .${ext} are not accepted. Upload PDF, Word, Excel, CSV, PNG or JPEG.`);
+  if (typeof body.content_base64 !== 'string' || !body.content_base64) throw bad('content_base64 is required', { field: 'content_base64' });
+  const bytes = Buffer.from(body.content_base64, 'base64');
+  if (!bytes.length) throw bad('The file is empty');
+  if (bytes.length > MAX_UPLOAD) throw new AppError(413, 'too_large', `The file is ${(bytes.length / 1048576).toFixed(1)} MB; the limit is ${MAX_UPLOAD / 1048576} MB`);
+  const sha = createHash('sha256').update(bytes).digest('hex');
+  // The client states the hash of what it sent; a difference means the file was damaged in transit.
+  if (body.sha256 && body.sha256.toLowerCase() !== sha) throw new AppError(422, 'corrupt', 'The file arrived damaged (its checksum does not match). Upload it again.');
+  if (!MAGIC[ext](bytes)) throw new AppError(415, 'unsupported_type', `The file's contents are not a valid .${ext} file`);
+  const kind = body.kind ? str(body, 'kind', { max: 120 }) : 'supporting';
+  return { name, ext, type: TYPES[ext], bytes, sha, kind };
+}
+
 export function uploadAttachment(db, actor, appId, body) {
   requirePerm(db, actor, 'application.submit', { entity: 'application', entityId: appId });
   try {
-    const name = str(body, 'file_name', { max: 200 }).replace(/[\\/]/g, '_');
-    const ext = (name.split('.').pop() || '').toLowerCase();
-    if (!(ext in TYPES)) throw new AppError(415, 'unsupported_type', `Files of type .${ext} are not accepted. Upload PDF, Word, Excel, CSV, PNG or JPEG.`);
-    if (typeof body.content_base64 !== 'string' || !body.content_base64) throw bad('content_base64 is required', { field: 'content_base64' });
-    const bytes = Buffer.from(body.content_base64, 'base64');
-    if (!bytes.length) throw bad('The file is empty');
-    if (bytes.length > MAX_UPLOAD) throw new AppError(413, 'too_large', `The file is ${(bytes.length / 1048576).toFixed(1)} MB; the limit is ${MAX_UPLOAD / 1048576} MB`);
-    const sha = createHash('sha256').update(bytes).digest('hex');
-    // The client states the hash of what it sent; a difference means the file was damaged in transit.
-    if (body.sha256 && body.sha256.toLowerCase() !== sha) throw new AppError(422, 'corrupt', 'The file arrived damaged (its checksum does not match). Upload it again.');
-    if (!MAGIC[ext](bytes)) throw new AppError(415, 'unsupported_type', `The file's contents are not a valid .${ext} file`);
-    const kind = body.kind ? str(body, 'kind', { max: 120 }) : 'supporting';
+    const { name, ext, bytes, sha, kind } = checkUpload(body);
     return tx(db, () => {
       const a = one(db, 'SELECT * FROM application WHERE id = ?', appId);
       if (!a || a.applicant_id !== actor.id) throw notFound('Application');

@@ -14,6 +14,7 @@ import { listApplications, getApplication, saveApplication, setBudget, uploadAtt
 import { listAgreements, getAgreement, createAgreement, proposeAmendment, decideAmendment } from './agreements.mjs';
 import { reportMeta, runReport, listReports, saveReport, updateReport, runSavedReport } from './reports.mjs';
 import { getDashboard, customizeDashboard } from './dashboards.mjs';
+import { listDeadlines, setDeadline, documentRequirements, attachToDocument } from './deadlines.mjs';
 import { requestPayment, listPayments, viewPayment, submitPayment, syncPayments, generateInvoice, exportInvoice, ledger } from './payments.mjs';
 
 export function buildRoutes({ devSignIn = true, gw } = {}) {
@@ -100,6 +101,13 @@ export function buildRoutes({ devSignIn = true, gw } = {}) {
   // Invoices (STORY-018): generated from a payment's billing information, exported as PDF, CSV or JSON.
   r.add('POST', '/api/payments/:id/invoice', ({ db, user, params, body }) => generateInvoice(db, user, params.id, body));
   r.add('GET', '/api/invoices/:id/export', ({ db, user, params, query }) => ({ __file: exportInvoice(db, user, params.id, query.format) }));
+
+  // Time frames for required documents (STORY-022), enforced when a document is sent for review.
+  r.add('GET', '/api/deadlines', ({ db, user }) => listDeadlines(db, user));
+  r.add('POST', '/api/deadlines', ({ db, user, body }) => setDeadline(db, user, null, body));
+  r.add('PUT', '/api/deadlines/:id', ({ db, user, params, body }) => setDeadline(db, user, params.id, body));
+  r.add('GET', '/api/documents/:id/requirements', ({ db, user, params }) => documentRequirements(db, user, params.id));
+  r.add('POST', '/api/documents/:id/attachments', ({ db, user, params, body }) => attachToDocument(db, user, params.id, body), { maxBody: Math.ceil(MAX_UPLOAD * 4 / 3) + 1024 * 1024 });
 
   // Role-based dashboard (STORY-011): widgets for the role's work; layout is the person's own.
   r.add('GET', '/api/dashboard', ({ db, user }) => getDashboard(db, user));
