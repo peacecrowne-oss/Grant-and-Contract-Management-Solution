@@ -293,9 +293,13 @@ export function editNote(db, actor, noteId, body) {
       throw new AppError(403, 'forbidden', 'Only the author can edit a note');
     }
     const text = str(body, 'body', { max: 5000 });
-    if (Number(body.revision) !== n.revision) throw conflict(`This note was edited elsewhere (revision ${n.revision}). Reload first; your edit was not saved.`);
     return tx(db, () => {
-      run(db, 'UPDATE note SET body = ?, updated_at = ?, revision = revision + 1 WHERE id = ?', text, nowIso(), noteId);
+      // The revision is checked by the update itself, so of two edits racing from the same revision only one lands.
+      const r = run(db, 'UPDATE note SET body = ?, updated_at = ?, revision = revision + 1 WHERE id = ? AND revision = ?', text, nowIso(), noteId, Number(body.revision));
+      if (Number(r.changes) !== 1) {
+        const cur = one(db, 'SELECT revision FROM note WHERE id = ?', noteId).revision;
+        throw conflict(`This note was edited elsewhere (revision ${cur}). Reload first; your edit was not saved.`, { current_revision: cur });
+      }
       audit(db, { actor, action: 'note.edit', entity: 'note', entityId: noteId, documentId: n.document_id, detail: { application_id: n.application_id, from: n.body, to: text, revision: n.revision + 1 } });
       return one(db, 'SELECT n.*, u.name author FROM note n JOIN app_user u ON u.id = n.author_id WHERE n.id = ?', noteId);
     });

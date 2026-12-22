@@ -384,21 +384,26 @@
       "criteria": [
         {
           "text": "Given an application form, when a note is added, then it is visible to collaborators.",
-          "passed": false
+          "passed": true
         },
         {
           "text": "Given a note, when edited, then changes are saved.",
-          "passed": false
+          "passed": true
         },
         {
           "text": "Trust: The system logs all note actions with user details.",
-          "passed": false
+          "passed": true
         }
       ],
-      "files_touched": [],
-      "tests_added": [],
-      "notes": null,
-      "updated_at": null,
+      "files_touched": [
+        "app/lib/applications.mjs",
+        "app/lib/routes.mjs"
+      ],
+      "tests_added": [
+        "app/test/notes.test.mjs"
+      ],
+      "notes": "Notes are added to an application and shown on it to everyone who can open it: the applicant, and once submitted, reviewers in its district (tested with the coordinator and a compliance reviewer). Collaborators other than the author are notified once per note. Outsiders get 404 and the attempt is logged as denied. Only the author can edit; an edit carries the revision it was based on, and the update itself checks that revision, so a stale or racing edit is refused (409) and the saved text kept. Add, edit, failed and denied attempts are audited with the person and a timestamp; an edit records the before and after text. Not yet in the web UI: API only.",
+      "updated_at": "2026-12-22T00:00:00.000Z",
       "verification": {
         "state": "in_progress",
         "criteria_passed": 0,
