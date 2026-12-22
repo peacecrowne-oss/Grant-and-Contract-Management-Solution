@@ -6,7 +6,7 @@ import { listRoles, createRole, setRolePermissions, assignRole, listUsers, readA
 import { DOCUMENT_TYPES, STATUSES, searchDocuments, createDocument, getDocument, visibleDocument } from './documents.mjs';
 import { listWorkflows, defineWorkflow, startWorkflow, retryRouting, myReviews, decideReview } from './workflow.mjs';
 import { createTask, reassignTask, updateTask, myTasks } from './tasks.mjs';
-import { generateDocument, readVersion, TEMPLATES } from './generate.mjs';
+import { generateDocument, editAreas, readVersion, TEMPLATES } from './generate.mjs';
 import { inbox, markRead } from './notify.mjs';
 import { routeForSignature, mySignatures, signOrDecline, documentSignatures } from './signatures.mjs';
 import { listApplications, getApplication, saveApplication, setBudget, uploadAttachment, submitApplication, addNote, editNote, MAX_UPLOAD } from './applications.mjs';
@@ -45,7 +45,9 @@ export function buildRoutes({ devSignIn = true, gw } = {}) {
   r.add('POST', '/api/documents/:id/start', ({ db, user, params }) => ({ __status: 200, __body: startWorkflow(db, user, params.id) }));
   r.add('POST', '/api/documents/:id/advance', ({ db, user, params }) => ({ __status: 200, __body: retryRouting(db, user, params.id) }));
   r.add('POST', '/api/documents/:id/generate', ({ db, user, params, body }) => generateDocument(db, user, params.id, body));
-  r.add('GET', '/api/documents/:id/versions/:no', ({ db, user, params }) => readVersion(db, user, params.id, params.no));
+  // Edit the content areas of a generated document (STORY-006); each save is a new version.
+  r.add('PATCH', '/api/documents/:id/areas', ({ db, user, params, body }) => editAreas(db, user, params.id, body));
+  r.add('GET', '/api/documents/:id/versions/:no',({ db, user, params }) => readVersion(db, user, params.id, params.no));
   r.add('POST', '/api/documents/:id/tasks', ({ db, user, params, body }) => createTask(db, user, params.id, body));
 
   r.add('POST', '/api/documents/:id/signatures', ({ db, user, params, body }) => routeForSignature(db, gw, user, params.id, body));

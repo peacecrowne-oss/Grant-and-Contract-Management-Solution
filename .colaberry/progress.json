@@ -303,21 +303,26 @@
       "criteria": [
         {
           "text": "Given a document template, when generation is initiated, then the system creates the document.",
-          "passed": false
+          "passed": true
         },
         {
           "text": "Given a generated document, when edited, then changes are saved.",
-          "passed": false
+          "passed": true
         },
         {
           "text": "Trust: The system logs all generation actions with timestamps.",
-          "passed": false
+          "passed": true
         }
       ],
-      "files_touched": [],
-      "tests_added": [],
-      "notes": null,
-      "updated_at": null,
+      "files_touched": [
+        "app/lib/generate.mjs",
+        "app/lib/routes.mjs"
+      ],
+      "tests_added": [
+        "app/test/document-edit.test.mjs"
+      ],
+      "notes": "Generation fills the document type's template (content areas such as purpose, term, special conditions) from what the system already holds and writes it as a checksummed version (generation itself was built and tested with STORY-014). This story wires PATCH /api/documents/:id/areas: edits to a generated document's areas are saved as a new version, earlier versions stay as they were, and text a person edited survives later regeneration. Refused without saving: editing before generation, an edit based on an old version (409), unknown or empty areas and non-text (422), roles without document.edit (403), executed documents (409). Every generation and edit, failed ones included, is audited with the person and a timestamp; an edit records before and after text. Not yet in the web UI: API only.",
+      "updated_at": "2026-12-22T00:00:00.000Z",
       "verification": {
         "state": "in_progress",
         "criteria_passed": 0,
