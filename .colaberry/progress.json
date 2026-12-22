@@ -819,21 +819,27 @@
       "criteria": [
         {
           "text": "Given billing information, when an invoice is generated, then it should be exportable in the desired format.",
-          "passed": false
+          "passed": true
         },
         {
           "text": "Given incomplete billing information, when an invoice is generated, then an error message should be displayed.",
-          "passed": false
+          "passed": true
         },
         {
           "text": "Trust: The system must log each invoice generation and export with a timestamp and user details.",
-          "passed": false
+          "passed": true
         }
       ],
-      "files_touched": [],
-      "tests_added": [],
-      "notes": null,
-      "updated_at": null,
+      "files_touched": [
+        "app/lib/payments.mjs",
+        "app/lib/routes.mjs",
+        "app/lib/http.mjs"
+      ],
+      "tests_added": [
+        "app/test/invoices.test.mjs"
+      ],
+      "notes": "POST /api/payments/:id/invoice generates an invoice from billing information (payee name and address, billing period, description) plus the payment's amount, agreement, invoice reference and PeopleSoft reference, numbered INV-year-sequence; generating again returns the same invoice, never a second. GET /api/invoices/:id/export?format=pdf|csv|json downloads it as a file with a SHA-256 checksum header; the PDF and CSV are written without libraries, and CSV cells that a spreadsheet would run as formulas are neutralized. Refused with a message: incomplete billing (names the missing fields), a billed amount that differs from the payment, refunds and rejected requests, and unsupported formats (lists the ones available). Added file downloads to the HTTP layer, which could only send JSON before. Every generation and export, including refused ones, is audited with the person and a timestamp; exports record format, size and checksum. Not yet in the web UI: API only.",
+      "updated_at": "2026-12-22T00:00:00.000Z",
       "verification": {
         "state": "in_progress",
         "criteria_passed": 0,

@@ -13,7 +13,7 @@ import { listApplications, getApplication, saveApplication, setBudget, uploadAtt
 import { listAgreements, getAgreement, createAgreement, proposeAmendment, decideAmendment } from './agreements.mjs';
 import { reportMeta, runReport, listReports, saveReport, updateReport, runSavedReport } from './reports.mjs';
 import { getDashboard, customizeDashboard } from './dashboards.mjs';
-import { requestPayment, listPayments, viewPayment, submitPayment, syncPayments } from './payments.mjs';
+import { requestPayment, listPayments, viewPayment, submitPayment, syncPayments, generateInvoice, exportInvoice } from './payments.mjs';
 
 export function buildRoutes({ devSignIn = true, gw } = {}) {
   const r = router();
@@ -89,6 +89,10 @@ export function buildRoutes({ devSignIn = true, gw } = {}) {
   r.add('POST', '/api/payments/sync', async ({ db, user }) => ({ __status: 200, __body: await syncPayments(db, gw, user) }));
   r.add('GET', '/api/payments/:id', ({ db, user, params }) => viewPayment(db, user, params.id));
   r.add('POST', '/api/payments/:id/submit', async ({ db, user, params, body }) => ({ __status: 200, __body: await submitPayment(db, gw, user, params.id, body) }));
+
+  // Invoices (STORY-018): generated from a payment's billing information, exported as PDF, CSV or JSON.
+  r.add('POST', '/api/payments/:id/invoice', ({ db, user, params, body }) => generateInvoice(db, user, params.id, body));
+  r.add('GET', '/api/invoices/:id/export', ({ db, user, params, query }) => ({ __file: exportInvoice(db, user, params.id, query.format) }));
 
   // Role-based dashboard (STORY-011): widgets for the role's work; layout is the person's own.
   r.add('GET', '/api/dashboard', ({ db, user }) => getDashboard(db, user));

@@ -123,6 +123,13 @@ export function handler(db, r, { staticRoot, log = console } = {}) {
       }
       const ctx = { db, user, body, params: hit.params, query: Object.fromEntries(url.searchParams), req };
       const out = await hit.route.handler(ctx);
+      // A handler may return a file ({ __file: { type, name, body, sha256 } }): sent as a download, never rendered.
+      if (out && out.__file) {
+        const f = out.__file;
+        res.writeHead(200, { 'Content-Type': f.type, 'Content-Length': f.body.length, 'Content-Disposition': `attachment; filename="${String(f.name).replace(/[^\w.\-]/g, '_')}"`,
+          'Cache-Control': 'no-store', ...(f.sha256 ? { 'X-Content-SHA256': f.sha256 } : {}), ...SECURITY_HEADERS });
+        return res.end(f.body);
+      }
       const status = (out && out.__status) || (req.method === 'POST' ? 201 : 200);
       const headers = (out && out.__headers) || {};
       const payload = out && out.__body !== undefined ? out.__body : out;

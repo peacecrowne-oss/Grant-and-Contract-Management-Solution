@@ -198,6 +198,7 @@ export function generateInvoice(db, actor, paymentId, body) {
   try {
     const p = getPayment(db, actor, paymentId);
     if (p.kind === 'refund') throw bad('Refunds do not get invoices');
+    if (p.status === 'rejected') throw conflict('A rejected payment request is not invoiced');
     const billing = body.billing && typeof body.billing === 'object' ? body.billing : {};
     const missing = BILLING_REQUIRED.filter((k) => typeof billing[k] !== 'string' || !billing[k].trim());
     if (missing.length) throw bad(`Billing information is incomplete: ${missing.map((k) => k.replace(/_/g, ' ')).join(', ')}`, { missing });
