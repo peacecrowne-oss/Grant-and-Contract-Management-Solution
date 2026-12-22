@@ -10,6 +10,7 @@ import { generateDocument, editAreas, readVersion, TEMPLATES } from './generate.
 import { inbox, markRead } from './notify.mjs';
 import { routeForSignature, mySignatures, signOrDecline, documentSignatures } from './signatures.mjs';
 import { listApplications, getApplication, saveApplication, setBudget, uploadAttachment, submitApplication, addNote, editNote, MAX_UPLOAD } from './applications.mjs';
+import { listAgreements, getAgreement, createAgreement, proposeAmendment, decideAmendment } from './agreements.mjs';
 
 export function buildRoutes({ devSignIn = true, gw } = {}) {
   const r = router();
@@ -71,7 +72,14 @@ export function buildRoutes({ devSignIn = true, gw } = {}) {
   r.add('POST', '/api/applications/:id/notes', ({ db, user, params, body }) => addNote(db, user, params.id, body));
   r.add('PATCH', '/api/notes/:id', ({ db, user, params, body }) => editNote(db, user, params.id, body));
 
-  r.add('GET', '/api/workflows',({ db, user }) => listWorkflows(db, user));
+  // Agreements and amendments (STORY-017): proposed against a revision, decided by someone else.
+  r.add('GET', '/api/agreements', ({ db, user }) => listAgreements(db, user));
+  r.add('POST', '/api/agreements', ({ db, user, body }) => createAgreement(db, user, body));
+  r.add('GET', '/api/agreements/:id', ({ db, user, params }) => getAgreement(db, user, params.id));
+  r.add('POST', '/api/agreements/:id/amendments', ({ db, user, params, body }) => proposeAmendment(db, user, params.id, body));
+  r.add('POST', '/api/amendments/:id/decision', ({ db, user, params, body }) => ({ __status: 200, __body: decideAmendment(db, user, params.id, body) }));
+
+  r.add('GET', '/api/workflows', ({ db, user }) => listWorkflows(db, user));
   r.add('POST', '/api/workflows', ({ db, user, body }) => defineWorkflow(db, user, body));
   r.add('GET', '/api/reviews/mine', ({ db, user }) => myReviews(db, user));
   r.add('POST', '/api/reviews/:id/decision', ({ db, user, params, body }) => ({ __status: 200, __body: decideReview(db, user, params.id, body) }));

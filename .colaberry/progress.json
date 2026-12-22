@@ -756,21 +756,26 @@
       "criteria": [
         {
           "text": "Given an agreement, when an amendment is made, then it should be saved and reflected in the system.",
-          "passed": false
+          "passed": true
         },
         {
           "text": "Given an invalid amendment, when it is submitted, then an error message should be displayed.",
-          "passed": false
+          "passed": true
         },
         {
           "text": "Trust: The system must log each amendment with a timestamp and user details.",
-          "passed": false
+          "passed": true
         }
       ],
-      "files_touched": [],
-      "tests_added": [],
-      "notes": null,
-      "updated_at": null,
+      "files_touched": [
+        "app/lib/agreements.mjs",
+        "app/lib/routes.mjs"
+      ],
+      "tests_added": [
+        "app/test/amendments.test.mjs"
+      ],
+      "notes": "An amendment (value, start or end date, prime contractor) is proposed against the agreement's current revision and saved in review with its before and after values; when someone other than the proposer approves it, the agreement takes the new terms, is marked amended and moves to the next revision, and the proposer is notified. Rejections need a note and change nothing. Refused with a message: negative or non-money values, fields that cannot be amended, an end date before the start, a no-op change, bad dates, missing reason or effective date (422), a value below what has already been paid (409), and anything written against an older revision (409). Fixed: the in-review and revision checks ran before the writes, so two approvals racing could both apply; both writes now check their own preconditions in the transaction. Proposals, approvals, rejections and refused attempts are audited with the person and a timestamp, approvals with before and after. Not yet in the web UI: API only.",
+      "updated_at": "2026-12-22T00:00:00.000Z",
       "verification": {
         "state": "in_progress",
         "criteria_passed": 0,
