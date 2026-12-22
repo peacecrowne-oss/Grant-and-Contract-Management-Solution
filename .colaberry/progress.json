@@ -1130,21 +1130,28 @@
       "criteria": [
         {
           "text": "Given data is available, when a report is generated, then it should reflect real-time insights.",
-          "passed": false
+          "passed": true
         },
         {
           "text": "Given outdated data, when a report is generated, then a warning should be displayed.",
-          "passed": false
+          "passed": true
         },
         {
           "text": "Trust: The system must log each report generation with a timestamp and user details.",
-          "passed": false
+          "passed": true
         }
       ],
-      "files_touched": [],
-      "tests_added": [],
-      "notes": null,
-      "updated_at": null,
+      "files_touched": [
+        "app/lib/insights.mjs",
+        "app/lib/routes.mjs",
+        "app/public/app.js",
+        "app/public/styles.css"
+      ],
+      "tests_added": [
+        "app/test/insights.test.mjs"
+      ],
+      "notes": "GET /api/insights computes live KPIs and chart series (documents, applications, agreements, payments) in one read snapshot, scoped to the person's district and field permissions; nothing is cached. When payments await settlement and the last PeopleSoft sync is older than INSIGHTS_STALE_MINUTES (default 60) or never ran, a stale_data warning is returned and the affected figures are marked; the Insights page shows it. POST /api/insights/refresh syncs PeopleSoft first (finance only); a network failure still returns the report with refresh_failed + stale warnings. Contradictory records raise data_mismatch warnings. Database errors return 503 and are audited; unauthorized access is 403 and audited. Each generation is audited (insights.generate) with timestamp, user id, name, role and district.",
+      "updated_at": "2026-12-22T00:00:00.000Z",
       "verification": {
         "state": "in_progress",
         "criteria_passed": 0,

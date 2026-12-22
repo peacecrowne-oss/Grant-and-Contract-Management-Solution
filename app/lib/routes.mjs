@@ -14,6 +14,7 @@ import { listApplications, getApplication, saveApplication, setBudget, uploadAtt
 import { listAgreements, getAgreement, createAgreement, proposeAmendment, decideAmendment } from './agreements.mjs';
 import { reportMeta, runReport, listReports, saveReport, updateReport, runSavedReport } from './reports.mjs';
 import { getDashboard, customizeDashboard } from './dashboards.mjs';
+import { generateInsights } from './insights.mjs';
 import { listDeadlines, setDeadline, documentRequirements, attachToDocument, runMissingDocumentAlerts } from './deadlines.mjs';
 import { requestPayment, listPayments, viewPayment, submitPayment, syncPayments, generateInvoice, exportInvoice, ledger } from './payments.mjs';
 
@@ -114,6 +115,9 @@ export function buildRoutes({ devSignIn = true, gw } = {}) {
   // Role-based dashboard (STORY-011): widgets for the role's work; layout is the person's own.
   r.add('GET', '/api/dashboard', ({ db, user }) => getDashboard(db, user));
   r.add('PUT', '/api/dashboard', ({ db, user, body }) => customizeDashboard(db, user, body));
+  // Real-time insights (STORY-025): live figures and chart series, with a warning when data is out of date.
+  r.add('GET', '/api/insights', ({ db, user }) => generateInsights(db, gw, user));
+  r.add('POST', '/api/insights/refresh', async ({ db, user }) => ({ __status: 200, __body: await generateInsights(db, gw, user, { refresh: true }) }));
 
   // Dynamic reporting (STORY-010): build a query from named parts, run it, save and customize it.
   r.add('GET', '/api/reports/meta', ({ db, user }) => reportMeta(db, user));

@@ -61,6 +61,7 @@
       can('review.decide') && ['reviews', 'My reviews' + b(c.reviews)],
       ['tasks', 'My tasks' + b(c.tasks)],
       ['inbox', 'Inbox' + b(c.inbox)],
+      can('report.run') && ['insights', 'Insights'],
       can('document.search') && ['routes', 'Approval routes'],
       can('role.manage') && ['admin', 'Roles and permissions'],
       can('audit.read') && ['audit', 'Audit trail'],
@@ -210,6 +211,23 @@
       </tbody></table></div>` : '<div class="panel empty">No messages.</div>'}`;
   }
 
+  // Real-time insights (STORY-025): figures computed on request; out-of-date or conflicting data is called out.
+  const num = (v, unit) => (unit === 'USD' ? Number(v).toLocaleString(undefined, { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }) : Number(v).toLocaleString());
+  function barChart(c) {
+    if (!c.series.length) return '<p class="muted small">No data yet.</p>';
+    const max = Math.max(...c.series.map((s) => Math.abs(s.value)), 1);
+    return `<table class="bars" aria-label="${esc(c.title)}"><tbody>${c.series.map((s) => `<tr><th scope="row">${esc(cap(s.label))}</th>
+      <td><progress class="bar" max="100" value="${Math.max(2, Math.round((Math.abs(s.value) / max) * 100))}" aria-hidden="true"></progress></td><td class="num">${esc(num(s.value, c.unit))}</td></tr>`).join('')}</tbody></table>`;
+  }
+  async function insights(data) {
+    const d = data || await api('GET', '/api/insights');
+    $app.innerHTML = `<div class="actions"><h1>Insights</h1>${can('payment.submit') ? `<button type="button" data-action="insights-refresh">Refresh from PeopleSoft</button>` : ''}<button type="button" class="secondary" data-action="insights-reload">Regenerate</button></div>
+      <p class="muted">Computed from live data at ${when(d.generated_at)} for ${esc(d.generated_by.name)}. Payment settlement last synced from PeopleSoft: ${d.sources.peoplesoft.last_synced_at ? when(d.sources.peoplesoft.last_synced_at) : 'never'}.</p>
+      ${d.warnings.map((w) => `<div class="warn" role="alert">⚠ ${esc(w.message)}</div>`).join('')}
+      <div class="kpis">${d.kpis.map((k) => `<div class="panel kpi${k.stale ? ' stale' : ''}"><div class="small muted">${esc(k.label)}${k.stale ? ' · may be out of date' : ''}</div><div class="kpi-value">${esc(num(k.value, k.unit))}</div></div>`).join('')}</div>
+      ${d.charts.map((c) => `<div class="panel"><h3>${esc(c.title)}${c.stale ? ' <span class="small muted">· may be out of date</span>' : ''}</h3>${barChart(c)}</div>`).join('')}`;
+  }
+
   async function routes() {
     const list = await api('GET', '/api/workflows');
     const roles = can('workflow.manage') ? await api('GET', '/api/roles').catch(() => S.meta.people.map((p) => ({ id: p.role_id, name: p.role }))) : [];
@@ -272,6 +290,7 @@
       if (top === 'reviews') return await reviews();
       if (top === 'tasks') return await tasks();
       if (top === 'inbox') return await inbox();
+      if (top === 'insights') return await insights();
       if (top === 'routes') return await routes();
       if (top === 'admin') return await admin();
       if (top === 'audit') return await auditPage(q);
@@ -347,6 +366,8 @@
       flash(r.opened.length ? `Sent for review: ${r.opened.map((o) => `${o.step} → ${o.reviewer}`).join(', ')}.` : 'Sent for review.'); render();
     });
     if (a === 'advance') return busy(el, async () => { const r = await api('POST', `/api/documents/${el.dataset.id}/advance`, {}); flash(r.opened.length ? 'Routing resumed.' : 'Nothing to route: the current tier is still under review.'); render(); });
+    if (a === 'insights-reload') return busy(el, () => insights());
+    if (a === 'insights-refresh') return busy(el, async () => { const d = await api('POST', '/api/insights/refresh', {}); await insights(d); flash(d.refreshed.ok ? 'Refreshed from PeopleSoft.' : 'PeopleSoft could not be fully refreshed; see the warning.', d.refreshed.ok ? 'ok' : 'err'); });
     if (a === 'read') { busy(null, () => api('POST', `/api/messages/${el.dataset.id}/read`, {})).then(() => { if (el.dataset.href) location.hash = el.dataset.href; else render(); }); return; }
     if (!a && el.dataset.href && !e.target.closest('a')) location.hash = el.dataset.href;
   });
