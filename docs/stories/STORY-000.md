@@ -8,7 +8,7 @@ As a builder, I want one page that shows what I am building and how far along it
 
 ## What the platform understands about this project
 
-Built from revision 1 of what you confirmed. If you correct
+Built from revision 2 of what you confirmed. If you correct
 something later, this section is regenerated and the plan records the newer revision.
 
 ### Found in your build, not yet confirmed by you
@@ -20,6 +20,17 @@ something later, this section is regenerated and the plan records the newer revi
 - **What it has to live with.** Data is as of the last sync; system connection indicators stay grey because nothing in the repo can reach PeopleSoft or MuleSoft.
 - **What it has to live with.** The page must be served over HTTP; opened directly as a file, the browser blocks it from reading the data files.
 - **What it has to live with.** The Knowledge base question box is a local keyword search over the loaded files, not a language model.
+- **The data it works on.** Seven document types can be initiated: project programming, grant, RFQ, RFP, contract, work authorization and compliance.
+- **The data it works on.** Every initiated document starts in draft status and gets version 1 with a SHA-256 checksum of its content.
+- **What a person checks before it acts.** An initiated document picks up the active approval route defined for its document type.
+- **What it must protect.** Initiation needs the document.create permission and searching needs document.search; users only see and create documents inside their own district or division.
+- **What it has to work with.** Documents, versions and the audit trail are stored in a local SQLite database through node:sqlite, with no external database server.
+- **What it has to live with.** A search with no matches returns 200 with an empty list and a message, not an error. (because No results is a normal outcome for a search, not a failure.)
+- **What it has to live with.** Failed initiations are refused with the failing field, write nothing, and are still written to the audit log. (because The trust criterion requires every initiation attempt to be traceable to a user, including the rejected ones.)
+- **What it has to live with.** Initiation is idempotent on the Idempotency-Key header: a retry with the same key returns the first document instead of creating a second. (because Every side effect must be idempotent so a retried request cannot double-create.)
+- **What it has to live with.** There is no endpoint to edit a document's title or fields after initiation; documents can be created and retrieved but not edited.
+- **What it has to live with.** The initiation test covers six of the seven document types; work authorization is accepted by the code but not exercised by a test.
+- **What it has to live with.** No test covers a database failure during initiation.
 
 ### Still unanswered
 
@@ -27,11 +38,8 @@ None of these blocks the build, and none of them is a mistake. They are listed
 because a gap you can see on day one is cheaper than the same gap found by a
 story in week six.
 
-- nobody has said what a person should check before this acts
-- the systems it must read from and write to are not settled
 - what it does when it is uncertain is undecided
 - there is no baseline, so nothing can be measured against it later
-- what it would take to let this run on its own is unstated
 - the call being handed over has not been described
 - who actually uses this is unrecorded
 - what starts it, and how often, is unknown
