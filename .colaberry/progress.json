@@ -1175,21 +1175,29 @@
       "criteria": [
         {
           "text": "Given data is available, when a custom report is generated, then it should be exportable in multiple formats.",
-          "passed": false
+          "passed": true
         },
         {
           "text": "Given an unsupported export format, when it is selected, then an error message should be displayed.",
-          "passed": false
+          "passed": true
         },
         {
           "text": "Trust: The system must log each custom report generation and export with a timestamp and user details.",
-          "passed": false
+          "passed": true
         }
       ],
-      "files_touched": [],
-      "tests_added": [],
-      "notes": null,
-      "updated_at": null,
+      "files_touched": [
+        "app/lib/reports.mjs",
+        "app/lib/exporters.mjs",
+        "app/lib/http.mjs",
+        "app/lib/routes.mjs",
+        "app/public/app.js"
+      ],
+      "tests_added": [
+        "app/test/report-export.test.mjs"
+      ],
+      "notes": "Custom reports (saved: GET /api/reports/:id/export?format=; built on the spot: POST /api/reports/export) export as csv, xlsx (written without libraries, inline strings so no formulas), json or pdf, all rendered from the same rows; a saved report has a default export_format. Each file carries X-Content-SHA256 and X-Row-Count, and is read back before sending to prove it holds exactly the rows generated (data_mismatch otherwise). Unsupported formats return 422 with the list of formats, are audited, and the Reports page shows the message. Database errors return 503 and are audited; no reporting right is 403; another person's report is 404. Downloads are streamed with backpressure, so a connection cut off part-way is audited as report.export.delivery failed; CSV/xlsx are deterministic so a retry gives the same file, and the page checks the SHA-256 before saving. report.run and report.export audits record timestamp, user id, name, role and district.",
+      "updated_at": "2026-12-22T00:00:00.000Z",
       "verification": {
         "state": "in_progress",
         "criteria_passed": 0,

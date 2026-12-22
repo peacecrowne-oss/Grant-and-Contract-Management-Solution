@@ -3,8 +3,19 @@
 // allow-list and every value is a bound parameter. Results are limited to the user's part of
 // TxDOT. Reports can be saved and customized; each save carries a revision so a stale edit is
 // refused. Every run, save and change is audited with the person.
+// STORY-026: a custom report can be exported as CSV, Excel, JSON or PDF; each export is audited.
+import { createHash } from 'node:crypto';
 import { newId, nowIso, one, all, run, tx } from './db.mjs';
 import { AppError, audit, requirePerm, bad, notFound, conflict, str, scopeSql, fieldAccess } from './core.mjs';
+import { toCsv, toPdf } from './payments.mjs';
+import { toXlsx, readZipStored } from './exporters.mjs';
+
+export const EXPORT_FORMATS = ['csv', 'xlsx', 'json', 'pdf'];
+// Who generated it, for the audit trail: id is the row's actor; name and role are recorded as they were.
+const who = (db, actor) => {
+  const role = one(db, 'SELECT name FROM role WHERE id = ?', actor.role_id);
+  return { id: actor.id, name: actor.name, role: role ? role.name : null, segment: actor.org_segment_id || null };
+};
 
 // What can be reported on. `segment` is the column data segregation applies to.
 export const SOURCES = {
@@ -145,7 +156,7 @@ export function runReport(db, actor, body) {
   try {
     const c = compile(db, actor, body.query);
     const out = execute(db, c);
-    audit(db, { actor, action: 'report.run', detail: { query: c.clean, row_count: out.row_count, truncated: out.truncated } });
+    audit(db, { actor, action: 'report.run', detail: { query: c.clean, row_count: out.row_count, truncated: out.truncated, generated_at: out.generated_at, user: who(db, actor) } });
     return out;
   } catch (err) { fail(db, actor, 'report.run', err); throw err; }
 }
@@ -155,7 +166,7 @@ function loadOwn(db, actor, id) {
   if (!r || r.owner_id !== actor.id) throw notFound('Report'); // reports are their owner's own
   return r;
 }
-const shape = (r) => ({ id: r.id, name: r.name, query: JSON.parse(r.query), chart: r.chart, created_at: r.created_at, updated_at: r.updated_at, revision: r.revision });
+const shape = (r) => ({ id: r.id, name: r.name, query: JSON.parse(r.query), chart: r.chart, export_format: r.export_format || 'csv', created_at: r.created_at, updated_at: r.updated_at, revision: r.revision });
 const chartOf = (body) => {
   if (body.chart === undefined || body.chart === null) return 'table';
   if (!CHARTS.includes(body.chart)) throw bad(`chart must be one of ${CHARTS.join(', ')}`, { field: 'chart' });
@@ -173,11 +184,12 @@ export function saveReport(db, actor, body) {
     const name = str(body, 'name', { max: 120 });
     const c = compile(db, actor, body.query);
     const chart = chartOf(body);
+    const fmt = formatOf(body.export_format);
     return tx(db, () => {
       if (one(db, 'SELECT 1 FROM saved_report WHERE owner_id = ? AND name = ?', actor.id, name)) throw conflict(`You already have a report called "${name}"`);
       const id = newId('rp'); const at = nowIso();
-      run(db, 'INSERT INTO saved_report (id, name, owner_id, query, chart, created_at, updated_at, revision) VALUES (?,?,?,?,?,?,?,1)', id, name, actor.id, JSON.stringify(c.clean), chart, at, at);
-      audit(db, { actor, action: 'report.save', entity: 'saved_report', entityId: id, detail: { name, query: c.clean, chart } });
+      run(db, 'INSERT INTO saved_report (id, name, owner_id, query, chart, export_format, created_at, updated_at, revision) VALUES (?,?,?,?,?,?,?,?,1)', id, name, actor.id, JSON.stringify(c.clean), chart, fmt, at, at);
+      audit(db, { actor, action: 'report.save', entity: 'saved_report', entityId: id, detail: { name, query: c.clean, chart, export_format: fmt } });
       return shape(one(db, 'SELECT * FROM saved_report WHERE id = ?', id));
     });
   } catch (err) { fail(db, actor, 'report.save', err); throw err; }
@@ -191,9 +203,10 @@ export function updateReport(db, actor, id, body) {
     const name = body.name !== undefined ? str(body, 'name', { max: 120 }) : r.name;
     const query = body.query !== undefined ? compile(db, actor, body.query).clean : JSON.parse(r.query);
     const chart = body.chart !== undefined ? chartOf(body) : r.chart;
+    const fmt = body.export_format !== undefined ? formatOf(body.export_format) : (r.export_format || 'csv');
     return tx(db, () => {
       if (name !== r.name && one(db, 'SELECT 1 FROM saved_report WHERE owner_id = ? AND name = ? AND id <> ?', actor.id, name, id)) throw conflict(`You already have a report called "${name}"`);
-      const u = run(db, 'UPDATE saved_report SET name = ?, query = ?, chart = ?, updated_at = ?, revision = revision + 1 WHERE id = ? AND revision = ?', name, JSON.stringify(query), chart, nowIso(), id, Number(body.revision));
+      const u = run(db, 'UPDATE saved_report SET name = ?, query = ?, chart = ?, export_format = ?, updated_at = ?, revision = revision + 1 WHERE id = ? AND revision = ?', name, JSON.stringify(query), chart, fmt, nowIso(), id, Number(body.revision));
       if (Number(u.changes) !== 1) {
         const cur = one(db, 'SELECT revision FROM saved_report WHERE id = ?', id).revision;
         throw conflict(`This report was changed elsewhere (revision ${cur}). Reload it; your changes were not saved.`, { current_revision: cur });
@@ -202,6 +215,7 @@ export function updateReport(db, actor, id, body) {
       if (name !== r.name) changes.name = { from: r.name, to: name };
       if (JSON.stringify(query) !== r.query) changes.query = { from: JSON.parse(r.query), to: query };
       if (chart !== r.chart) changes.chart = { from: r.chart, to: chart };
+      if (fmt !== (r.export_format || 'csv')) changes.export_format = { from: r.export_format || 'csv', to: fmt };
       audit(db, { actor, action: 'report.update', entity: 'saved_report', entityId: id, detail: { revision: r.revision + 1, changes } });
       return shape(one(db, 'SELECT * FROM saved_report WHERE id = ?', id));
     });
@@ -215,7 +229,85 @@ export function runSavedReport(db, actor, id) {
     // Re-checked on every run: a saved query still only sees what the person may see today.
     const c = compile(db, actor, JSON.parse(r.query));
     const out = execute(db, c);
-    audit(db, { actor, action: 'report.run', entity: 'saved_report', entityId: id, detail: { name: r.name, row_count: out.row_count, truncated: out.truncated } });
+    audit(db, { actor, action: 'report.run', entity: 'saved_report', entityId: id, detail: { name: r.name, row_count: out.row_count, truncated: out.truncated, generated_at: out.generated_at, user: who(db, actor) } });
     return { report: shape(r), ...out };
   } catch (err) { fail(db, actor, 'report.run', err, id); throw err; }
+}
+
+// ---------- export (STORY-026) ----------
+function unsupportedFormat(format) {
+  return new AppError(422, 'unsupported_format', `Cannot export as "${format}". Choose one of: ${EXPORT_FORMATS.join(', ')}`, { field: 'format', formats: EXPORT_FORMATS });
+}
+function formatOf(v) {
+  if (v === undefined || v === null) return 'csv';
+  if (typeof v !== 'string' || !EXPORT_FORMATS.includes(v)) throw unsupportedFormat(v);
+  return v;
+}
+
+// Count records in what was written, to prove the file holds exactly the rows generated.
+export function exportedRowCount(format, body) {
+  if (format === 'json') return JSON.parse(body.toString('utf8')).rows.length;
+  if (format === 'csv') { // records end with CRLF outside quotes; minus the header
+    let n = 0; let q = false; const s = body.toString('utf8');
+    for (let i = 0; i < s.length; i++) { if (s[i] === '"') q = !q; else if (!q && s[i] === '\n') n++; }
+    return n - 1;
+  }
+  if (format === 'xlsx') return (readZipStored(body)['xl/worksheets/sheet1.xml'].toString('utf8').match(/<row /g) || []).length - 1;
+  return null; // a PDF is a printed page, not data to read back
+}
+export function verifyExport(format, body, expected) {
+  const got = exportedRowCount(format, body);
+  if (got !== null && got !== expected) throw new AppError(500, 'data_mismatch', `The ${format} file holds ${got} row(s) but the report produced ${expected}; nothing was exported. Try again.`);
+}
+
+function render(format, name, out, by) {
+  const header = out.columns; const cells = out.rows.map((r) => header.map((c) => r[c]));
+  const base = name.replace(/[^\w.\- ]/g, '').trim().replace(/\s+/g, '_').slice(0, 80) || 'report';
+  if (format === 'csv') return { type: 'text/csv; charset=utf-8', name: `${base}.csv`, body: Buffer.from(toCsv([header, ...cells])) };
+  if (format === 'xlsx') return { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', name: `${base}.xlsx`, body: toXlsx([header, ...cells], name) };
+  if (format === 'json') return { type: 'application/json', name: `${base}.json`, body: Buffer.from(JSON.stringify({ report: name, generated_at: out.generated_at, generated_by: { name: by.name, role: by.role }, columns: header, row_count: out.row_count, truncated: out.truncated, rows: out.rows }, null, 2)) };
+  const lines = [`Generated ${out.generated_at} by ${by.name} (${by.role})`, `${out.row_count} row(s)${out.truncated ? ' - more rows matched than the limit; raise the limit or narrow the filters' : ''}`, '', header.join(' | '), ...cells.map((r) => r.map((v) => (v == null ? '' : v)).join(' | '))];
+  return { type: 'application/pdf', name: `${base}.pdf`, body: toPdf(name, lines) };
+}
+
+function doExport(db, actor, { name, query, format, savedId = null }) {
+  const by = who(db, actor);
+  const entity = savedId ? 'saved_report' : null;
+  try {
+    if (typeof format !== 'string' || !EXPORT_FORMATS.includes(format)) throw unsupportedFormat(format);
+    const c = compile(db, actor, query);
+    let out;
+    try { out = execute(db, c); } catch (err) {
+      audit(db, { actor, action: 'report.export', entity, entityId: savedId, outcome: 'failed', detail: { reason: err.message, format, user: by } });
+      const e = new AppError(503, 'report_unavailable', 'The report could not be generated: the database did not answer. Nothing was exported; try again shortly.');
+      e.logged = true; throw e;
+    }
+    // Every row must carry exactly the report's columns, and the file must hold exactly those rows.
+    const off = out.rows.findIndex((r) => { const k = Object.keys(r); return k.length !== out.columns.length || k.some((x, i) => x !== out.columns[i]); });
+    if (off >= 0) throw new AppError(500, 'data_mismatch', `Row ${off + 1} does not match the report's columns; nothing was exported.`);
+    const file = render(format, name, out, by);
+    verifyExport(format, file.body, out.row_count);
+    file.sha256 = createHash('sha256').update(file.body).digest('hex');
+    file.headers = { 'X-Row-Count': String(out.row_count), 'X-Report-Truncated': String(out.truncated), 'X-Generated-At': out.generated_at };
+    audit(db, { actor, action: 'report.export', entity, entityId: savedId, detail: { name, format, query: c.clean, row_count: out.row_count, truncated: out.truncated, bytes: file.body.length, sha256: file.sha256, generated_at: out.generated_at, user: by } });
+    // If the connection drops before the file is fully sent, the trail says so: it was not received.
+    file.onAborted = () => audit(db, { actor, action: 'report.export.delivery', entity, entityId: savedId, outcome: 'failed', detail: { reason: 'connection closed before the file was fully sent', name, format, sha256: file.sha256, user: by } });
+    return file;
+  } catch (err) {
+    if (err instanceof AppError && !err.logged && ![401, 403, 404].includes(err.status)) audit(db, { actor, action: 'report.export', entity, entityId: savedId, outcome: 'failed', detail: { reason: err.message, format: typeof format === 'string' ? format.slice(0, 40) : format ?? null, user: by } });
+    throw err;
+  }
+}
+
+// Export a report built on the spot. body: { query, format, name? }
+export function exportReport(db, actor, body = {}) {
+  requirePerm(db, actor, 'report.run');
+  const name = typeof body.name === 'string' && body.name.trim() ? body.name.trim().slice(0, 120) : 'Custom report';
+  return doExport(db, actor, { name, query: body.query, format: body.format ?? 'csv' });
+}
+// Export a saved report, in the format asked for or its own default.
+export function exportSavedReport(db, actor, id, format) {
+  requirePerm(db, actor, 'report.run');
+  const r = loadOwn(db, actor, id);
+  return doExport(db, actor, { name: r.name, query: JSON.parse(r.query), format: format || r.export_format || 'csv', savedId: id });
 }

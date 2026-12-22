@@ -1,6 +1,7 @@
 // HTTP layer: routing, sessions, idempotency keys, JSON bodies and errors. No framework.
 import { randomBytes } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
+import { Readable, pipeline } from 'node:stream';
 import { extname, join, normalize, sep } from 'node:path';
 import { nowIso, one, run } from './db.mjs';
 import { AppError, audit, userById, publicUser } from './core.mjs';
@@ -127,8 +128,14 @@ export function handler(db, r, { staticRoot, log = console } = {}) {
       if (out && out.__file) {
         const f = out.__file;
         res.writeHead(200, { 'Content-Type': f.type, 'Content-Length': f.body.length, 'Content-Disposition': `attachment; filename="${String(f.name).replace(/[^\w.\-]/g, '_')}"`,
-          'Cache-Control': 'no-store', ...(f.sha256 ? { 'X-Content-SHA256': f.sha256 } : {}), ...SECURITY_HEADERS });
-        return res.end(f.body);
+          'Cache-Control': 'no-store', ...(f.sha256 ? { 'X-Content-SHA256': f.sha256 } : {}), ...(f.headers || {}), ...SECURITY_HEADERS });
+        // Sent in chunks at the pace the client reads, so a download cut off part-way fails the pipeline
+        // and is reported to the handler (e.g. to audit it) instead of passing as delivered.
+        const chunks = function* () { for (let i = 0; i < f.body.length; i += 65536) yield f.body.subarray(i, i + 65536); };
+        return pipeline(Readable.from(chunks()), res, (err) => {
+          if (!err) return;
+          if (f.onAborted) { try { f.onAborted(err); } catch (e) { log.error('download abort handler failed', e); } } else log.error('download cut off', err.code || err.message);
+        });
       }
       const status = (out && out.__status) || (req.method === 'POST' ? 201 : 200);
       const headers = (out && out.__headers) || {};

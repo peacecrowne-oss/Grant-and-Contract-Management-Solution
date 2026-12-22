@@ -62,6 +62,7 @@
       ['tasks', 'My tasks' + b(c.tasks)],
       ['inbox', 'Inbox' + b(c.inbox)],
       can('report.run') && ['insights', 'Insights'],
+      can('report.run') && ['reports', 'Reports'],
       can('document.search') && ['routes', 'Approval routes'],
       can('role.manage') && ['admin', 'Roles and permissions'],
       can('audit.read') && ['audit', 'Audit trail'],
@@ -228,6 +229,48 @@
       ${d.charts.map((c) => `<div class="panel"><h3>${esc(c.title)}${c.stale ? ' <span class="small muted">· may be out of date</span>' : ''}</h3>${barChart(c)}</div>`).join('')}`;
   }
 
+  // Custom reports and export (STORY-026). A download is checked against the server's SHA-256, so a
+  // file cut off by the network is reported rather than saved.
+  const FORMATS = { csv: 'CSV', xlsx: 'Excel', json: 'JSON', pdf: 'PDF' };
+  const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+  async function download(path) {
+    let res; let buf;
+    try { res = await fetch(path, { credentials: 'same-origin', signal: AbortSignal.timeout(30000) }); } catch (err) {
+      throw new Error(err.name === 'TimeoutError' ? 'The export did not finish in time. Nothing was saved; try again.' : 'The export was interrupted (' + err.message + '). Nothing was saved; try again.');
+    }
+    if (!res.ok) {
+      let msg = res.statusText;
+      try { msg = (await res.json()).message || msg; } catch (err) { console.error('unreadable error reply', err); }
+      throw new Error(msg);
+    }
+    try { buf = await res.arrayBuffer(); } catch (err) { throw new Error('The export was interrupted while downloading. Nothing was saved; try again.'); }
+    const want = res.headers.get('X-Content-SHA256');
+    if (want && crypto.subtle && hex(await crypto.subtle.digest('SHA-256', buf)) !== want) throw new Error('The downloaded file does not match what the server sent (it may have been cut off). Nothing was saved; try again.');
+    const name = (/filename="([^"]+)"/.exec(res.headers.get('Content-Disposition') || '') || [])[1] || 'report';
+    const url = URL.createObjectURL(new Blob([buf], { type: res.headers.get('Content-Type') || 'application/octet-stream' }));
+    const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+    return { name, rows: res.headers.get('X-Row-Count'), truncated: res.headers.get('X-Report-Truncated') === 'true' };
+  }
+  async function reports(result) {
+    const [list, meta] = await Promise.all([api('GET', '/api/reports'), api('GET', '/api/reports/meta')]);
+    $app.innerHTML = `<h1>Reports</h1><p class="muted">Your saved reports, limited to what your role may see. Export any of them as ${Object.values(FORMATS).join(', ')}.</p>
+      ${list.length ? `<div class="table-wrap"><table><thead><tr><th>Report</th><th>Source</th><th>Updated</th><th>Export</th></tr></thead><tbody>
+        ${list.map((r) => `<tr><td><a href="#/reports" data-action="report-run" data-id="${esc(r.id)}">${esc(r.name)}</a></td><td>${esc((meta.sources[r.query.source] || {}).label || r.query.source)}</td><td>${when(r.updated_at)}</td>
+          <td class="wrap">${Object.entries(FORMATS).map(([f, label]) => `<button type="button" class="secondary" data-action="report-export" data-id="${esc(r.id)}" data-format="${f}">${label}</button>`).join(' ')}</td></tr>`).join('')}
+      </tbody></table></div>` : '<div class="panel empty">No saved reports yet.</div>'}
+      <div id="report-out">${result ? reportTable(result) : ''}</div>
+      <form class="panel" data-form="report-new" data-key="${newKey()}"><h3>Save a report</h3><div class="row">
+        <div><label>Name<input name="name" required maxlength="120"></label></div>
+        <div><label>Source<select name="source">${Object.entries(meta.sources).map(([k, s]) => `<option value="${esc(k)}">${esc(s.label)}</option>`).join('')}</select></label></div>
+        <div><label>Default export<select name="export_format">${Object.entries(FORMATS).map(([f, l]) => `<option value="${f}">${l}</option>`).join('')}</select></label></div>
+        <div class="actions"><button type="submit">Save report</button></div></div></form>`;
+  }
+  function reportTable(r) {
+    return `<div class="panel"><h3>${esc(r.report.name)}</h3><p class="small muted">Generated ${when(r.generated_at)} · ${r.row_count} row(s)${r.truncated ? ' · more rows matched than the limit' : ''}</p>
+      <div class="table-wrap"><table><thead><tr>${r.columns.map((c) => `<th>${esc(cap(c))}</th>`).join('')}</tr></thead><tbody>${r.rows.map((row) => `<tr>${r.columns.map((c) => `<td>${esc(row[c])}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`;
+  }
+
   async function routes() {
     const list = await api('GET', '/api/workflows');
     const roles = can('workflow.manage') ? await api('GET', '/api/roles').catch(() => S.meta.people.map((p) => ({ id: p.role_id, name: p.role }))) : [];
@@ -291,6 +334,7 @@
       if (top === 'tasks') return await tasks();
       if (top === 'inbox') return await inbox();
       if (top === 'insights') return await insights();
+      if (top === 'reports') return await reports();
       if (top === 'routes') return await routes();
       if (top === 'admin') return await admin();
       if (top === 'audit') return await auditPage(q);
@@ -349,6 +393,9 @@
           if (want.join() !== [...r.permissions].sort().join()) await api('PUT', `/api/roles/${r.id}/permissions`, { permissions: want });
         }
         S.me = await api('GET', '/api/me'); flash('Permissions saved.'); render();
+      } else if (kind === 'report-new') {
+        await api('POST', '/api/reports', { name: v.name, query: { source: v.source }, export_format: v.export_format }, key);
+        flash('Report saved.'); render();
       } else if (kind === 'role') {
         await api('POST', '/api/roles', { name: v.name, description: v.description, permissions: [] }, key);
         flash('Role added. Tick its permissions above.'); render();
@@ -367,6 +414,8 @@
     });
     if (a === 'advance') return busy(el, async () => { const r = await api('POST', `/api/documents/${el.dataset.id}/advance`, {}); flash(r.opened.length ? 'Routing resumed.' : 'Nothing to route: the current tier is still under review.'); render(); });
     if (a === 'insights-reload') return busy(el, () => insights());
+    if (a === 'report-run') { e.preventDefault(); return busy(el, async () => reports(await api('POST', `/api/reports/${el.dataset.id}/run`, {}))); }
+    if (a === 'report-export') return busy(el, async () => { const d = await download(`/api/reports/${el.dataset.id}/export?format=${encodeURIComponent(el.dataset.format)}`); flash(`Exported ${d.name} (${d.rows} row(s))${d.truncated ? '. More rows matched than the report limit.' : '.'}`); });
     if (a === 'insights-refresh') return busy(el, async () => { const d = await api('POST', '/api/insights/refresh', {}); await insights(d); flash(d.refreshed.ok ? 'Refreshed from PeopleSoft.' : 'PeopleSoft could not be fully refreshed; see the warning.', d.refreshed.ok ? 'ok' : 'err'); });
     if (a === 'read') { busy(null, () => api('POST', `/api/messages/${el.dataset.id}/read`, {})).then(() => { if (el.dataset.href) location.hash = el.dataset.href; else render(); }); return; }
     if (!a && el.dataset.href && !e.target.closest('a')) location.hash = el.dataset.href;
