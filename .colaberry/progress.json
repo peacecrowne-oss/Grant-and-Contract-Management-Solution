@@ -1043,21 +1043,27 @@
       "criteria": [
         {
           "text": "Given a required document is missing, when the deadline approaches, then an alert should be sent to the user.",
-          "passed": false
+          "passed": true
         },
         {
           "text": "Given all required documents are submitted, when the deadline approaches, then no alert should be sent.",
-          "passed": false
+          "passed": true
         },
         {
           "text": "Trust: The system must log each alert sent with a timestamp and user details.",
-          "passed": false
+          "passed": true
         }
       ],
-      "files_touched": [],
-      "tests_added": [],
-      "notes": null,
-      "updated_at": null,
+      "files_touched": [
+        "app/server.mjs",
+        "app/lib/deadlines.mjs",
+        "app/lib/routes.mjs"
+      ],
+      "tests_added": [
+        "app/test/missing-alerts.test.mjs"
+      ],
+      "notes": "When a required document is missing and its deadline is within the time frame's alert window, the document's owner (and, for a document that came from an application, the applicant) gets a 'Due soon' alert in their inbox; once the deadline passes, one 'Overdue' alert follows. Documents with every required document attached get nothing, as do documents outside the window or no longer active (executed, closed, rejected). Each alert has a dedupe key per document, requirement, due date, stage and recipient, so the check can run any number of times and never repeats one (tested). The server runs the check hourly on its own (ALERT_EVERY_MS to change), logging and continuing past a failed run; coordinators can run it now with POST /api/deadlines/alerts. One document's failure does not stop the others and is recorded. Each alert sent is audited with the recipient, requirement, due date, stage and a timestamp, and with who ran the check (the system for scheduled runs). Alerts are in-app; they are not emailed. Not yet in the web UI: API only.",
+      "updated_at": "2026-12-22T00:00:00.000Z",
       "verification": {
         "state": "in_progress",
         "criteria_passed": 0,

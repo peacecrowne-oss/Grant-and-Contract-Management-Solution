@@ -14,7 +14,7 @@ import { listApplications, getApplication, saveApplication, setBudget, uploadAtt
 import { listAgreements, getAgreement, createAgreement, proposeAmendment, decideAmendment } from './agreements.mjs';
 import { reportMeta, runReport, listReports, saveReport, updateReport, runSavedReport } from './reports.mjs';
 import { getDashboard, customizeDashboard } from './dashboards.mjs';
-import { listDeadlines, setDeadline, documentRequirements, attachToDocument } from './deadlines.mjs';
+import { listDeadlines, setDeadline, documentRequirements, attachToDocument, runMissingDocumentAlerts } from './deadlines.mjs';
 import { requestPayment, listPayments, viewPayment, submitPayment, syncPayments, generateInvoice, exportInvoice, ledger } from './payments.mjs';
 
 export function buildRoutes({ devSignIn = true, gw } = {}) {
@@ -108,6 +108,8 @@ export function buildRoutes({ devSignIn = true, gw } = {}) {
   r.add('PUT', '/api/deadlines/:id', ({ db, user, params, body }) => setDeadline(db, user, params.id, body));
   r.add('GET', '/api/documents/:id/requirements', ({ db, user, params }) => documentRequirements(db, user, params.id));
   r.add('POST', '/api/documents/:id/attachments', ({ db, user, params, body }) => attachToDocument(db, user, params.id, body), { maxBody: Math.ceil(MAX_UPLOAD * 4 / 3) + 1024 * 1024 });
+  // Missing-document alerts (STORY-023): run hourly by the server; this runs them now.
+  r.add('POST', '/api/deadlines/alerts', ({ db, user }) => ({ __status: 200, __body: runMissingDocumentAlerts(db, user) }));
 
   // Role-based dashboard (STORY-011): widgets for the role's work; layout is the person's own.
   r.add('GET', '/api/dashboard', ({ db, user }) => getDashboard(db, user));
