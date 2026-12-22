@@ -518,21 +518,26 @@
       "criteria": [
         {
           "text": "Given a user role, when accessing the dashboard, then relevant information is displayed.",
-          "passed": false
+          "passed": true
         },
         {
           "text": "Given a dashboard, when customized, then changes are saved.",
-          "passed": false
+          "passed": true
         },
         {
           "text": "Trust: The system logs all dashboard actions with user details.",
-          "passed": false
+          "passed": true
         }
       ],
-      "files_touched": [],
-      "tests_added": [],
-      "notes": null,
-      "updated_at": null,
+      "files_touched": [
+        "app/lib/dashboards.mjs",
+        "app/lib/routes.mjs"
+      ],
+      "tests_added": [
+        "app/test/dashboards.test.mjs"
+      ],
+      "notes": "New dashboards module. GET /api/dashboard returns the widgets the person's role grants (each widget belongs to a permission), each with a count and up to 10 items, filled only with data inside the person's part of TxDOT: unread messages, open tasks, pending reviews, signatures waiting, own applications (external partners), submitted applications to review, documents due in 14 days, amendments in review (approvers, excluding their own), payments to approve (finance), access denials (auditors), saved reports. Tested for coordinator, external partner, finance, auditor and a coordinator in another district. PUT /api/dashboard saves the person's order, hidden widgets and pinned reports as their own preference with a revision, so a stale save is refused (409); unknown or not-granted widgets, duplicates, hiding everything and pinning someone else's report are refused with a message (422). A widget the role loses disappears even from a saved layout. Views and customizations (with before and after) and refused attempts are audited with the person and a timestamp. The information is returned by the API; there is no web screen yet to display it.",
+      "updated_at": "2026-12-22T00:00:00.000Z",
       "verification": {
         "state": "in_progress",
         "criteria_passed": 0,

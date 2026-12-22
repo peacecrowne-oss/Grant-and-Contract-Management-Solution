@@ -12,6 +12,7 @@ import { routeForSignature, mySignatures, signOrDecline, documentSignatures } fr
 import { listApplications, getApplication, saveApplication, setBudget, uploadAttachment, submitApplication, addNote, editNote, MAX_UPLOAD } from './applications.mjs';
 import { listAgreements, getAgreement, createAgreement, proposeAmendment, decideAmendment } from './agreements.mjs';
 import { reportMeta, runReport, listReports, saveReport, updateReport, runSavedReport } from './reports.mjs';
+import { getDashboard, customizeDashboard } from './dashboards.mjs';
 
 export function buildRoutes({ devSignIn = true, gw } = {}) {
   const r = router();
@@ -79,6 +80,10 @@ export function buildRoutes({ devSignIn = true, gw } = {}) {
   r.add('GET', '/api/agreements/:id', ({ db, user, params }) => getAgreement(db, user, params.id));
   r.add('POST', '/api/agreements/:id/amendments', ({ db, user, params, body }) => proposeAmendment(db, user, params.id, body));
   r.add('POST', '/api/amendments/:id/decision', ({ db, user, params, body }) => ({ __status: 200, __body: decideAmendment(db, user, params.id, body) }));
+
+  // Role-based dashboard (STORY-011): widgets for the role's work; layout is the person's own.
+  r.add('GET', '/api/dashboard', ({ db, user }) => getDashboard(db, user));
+  r.add('PUT', '/api/dashboard', ({ db, user, body }) => customizeDashboard(db, user, body));
 
   // Dynamic reporting (STORY-010): build a query from named parts, run it, save and customize it.
   r.add('GET', '/api/reports/meta', ({ db, user }) => reportMeta(db, user));
