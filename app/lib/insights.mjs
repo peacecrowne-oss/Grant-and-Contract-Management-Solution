@@ -76,9 +76,12 @@ function compute(db, actor) {
   const limit = staleAfterMinutes();
   const stale = awaiting > 0 && (syncedAt === null || ageMin > limit);
   if (stale) {
+    const age = ageMin < 120 ? `${ageMin} minutes` : ageMin < 2880 ? `${Math.floor(ageMin / 60)} hours` : `${Math.floor(ageMin / 1440)} days`;
+    const pay = awaiting === 1 ? '1 payment sent to PeopleSoft' : `${awaiting} payments sent to PeopleSoft`;
+    // The sync time itself is in sources.peoplesoft.last_synced_at; the message says what it means.
     warnings.push({ code: 'stale_data', source: 'peoplesoft', message: syncedAt
-      ? `Payment settlement was last synced from PeopleSoft ${ageMin} minutes ago (${syncedAt}), more than the ${limit} allowed. ${awaiting} payment(s) may have been paid since; paid and awaiting figures may be out of date.`
-      : `Payment settlement has never been synced from PeopleSoft. ${awaiting} payment(s) sent; paid and awaiting figures may be out of date.` });
+      ? `Payment settlement was last synced from PeopleSoft ${age} ago, longer than the ${limit} minutes allowed. ${pay} may have been paid since, so the paid and awaiting figures may be out of date.`
+      : `Payment settlement has never been synced from PeopleSoft. ${pay} may have been paid, so the paid and awaiting figures may be out of date.` });
     for (const x of [...kpis, ...charts]) if (x.source === 'peoplesoft') x.stale = true;
   }
 

@@ -10,6 +10,8 @@
   const pill = (s) => `<span class="pill ${esc(s)}">${esc(cap(s))}</span>`;
   const when = (iso) => { if (!iso) return '—'; const d = new Date(iso); return Number.isNaN(d.getTime()) ? esc(iso) : d.toLocaleString(undefined, { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' }); };
   const day = (iso) => { if (!iso) return '—'; const d = new Date(iso.length === 10 ? iso + 'T12:00:00' : iso); return Number.isNaN(d.getTime()) ? esc(iso) : d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }); };
+  // Shorten before escaping: cutting escaped text can split an entity and show "&quo".
+  const short = (s, n) => (s.length > n ? s.slice(0, n - 1) + '…' : s);
   const can = (p) => !!(S.me && S.me.permissions.includes(p));
   const typeLabel = (t) => ({ rfq: 'RFQ', rfp: 'RFP' }[t] || cap(t));
   const person = (id) => (S.meta.people.find((p) => p.id === id) || {}).name || id;
@@ -217,7 +219,7 @@
   function barChart(c) {
     if (!c.series.length) return '<p class="muted small">No data yet.</p>';
     const max = Math.max(...c.series.map((s) => Math.abs(s.value)), 1);
-    return `<table class="bars" aria-label="${esc(c.title)}"><tbody>${c.series.map((s) => `<tr><th scope="row">${esc(cap(s.label))}</th>
+    return `<table class="bars" aria-label="${esc(c.title)}"><tbody>${c.series.map((s) => `<tr><th scope="row">${esc(typeLabel(s.label))}</th>
       <td><progress class="bar" max="100" value="${Math.max(2, Math.round((Math.abs(s.value) / max) * 100))}" aria-hidden="true"></progress></td><td class="num">${esc(num(s.value, c.unit))}</td></tr>`).join('')}</tbody></table>`;
   }
   async function insights(data) {
@@ -259,16 +261,27 @@
         ${list.map((r) => `<tr><td><a href="#/reports" data-action="report-run" data-id="${esc(r.id)}">${esc(r.name)}</a></td><td>${esc((meta.sources[r.query.source] || {}).label || r.query.source)}</td><td>${when(r.updated_at)}</td>
           <td class="wrap">${Object.entries(FORMATS).map(([f, label]) => `<button type="button" class="secondary" data-action="report-export" data-id="${esc(r.id)}" data-format="${f}">${label}</button>`).join(' ')}</td></tr>`).join('')}
       </tbody></table></div>` : '<div class="panel empty">No saved reports yet.</div>'}
-      <div id="report-out">${result ? reportTable(result) : ''}</div>
+      <div id="report-out">${result ? reportTable(result, meta) : ''}</div>
       <form class="panel" data-form="report-new" data-key="${newKey()}"><h3>Save a report</h3><div class="row">
         <div><label>Name<input name="name" required maxlength="120"></label></div>
         <div><label>Source<select name="source">${Object.entries(meta.sources).map(([k, s]) => `<option value="${esc(k)}">${esc(s.label)}</option>`).join('')}</select></label></div>
         <div><label>Default export<select name="export_format">${Object.entries(FORMATS).map(([f, l]) => `<option value="${f}">${l}</option>`).join('')}</select></label></div>
         <div class="actions"><button type="submit">Save report</button></div></div></form>`;
   }
-  function reportTable(r) {
+  // Show values the way people read them; exports keep the raw values.
+  const CODED = ['status', 'document_type', 'agreement_type'];
+  function cellView(v, col, type) {
+    if (v === null || v === undefined || v === '') return '—';
+    if (type === 'date') return String(v).length > 10 ? when(v) : day(v);
+    if (type === 'number' || typeof v === 'number') return esc(/budget|value|amount|total/.test(col) && !/^count/.test(col) ? num(v, 'USD') : num(v));
+    if (CODED.includes(col)) return esc(typeLabel(v));
+    return esc(v);
+  }
+  function reportTable(r, meta) {
+    const fields = ((meta && meta.sources[r.report.query.source]) || {}).fields || {};
+    const numeric = (c) => fields[c] === 'number' || /^(count|sum_|avg_|min_|max_)/.test(c);
     return `<div class="panel"><h3>${esc(r.report.name)}</h3><p class="small muted">Generated ${when(r.generated_at)} · ${r.row_count} row(s)${r.truncated ? ' · more rows matched than the limit' : ''}</p>
-      <div class="table-wrap"><table><thead><tr>${r.columns.map((c) => `<th>${esc(cap(c))}</th>`).join('')}</tr></thead><tbody>${r.rows.map((row) => `<tr>${r.columns.map((c) => `<td>${esc(row[c])}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`;
+      <div class="table-wrap"><table><thead><tr>${r.columns.map((c) => `<th${numeric(c) ? ' class="num"' : ''}>${esc(cap(c))}</th>`).join('')}</tr></thead><tbody>${r.rows.map((row) => `<tr>${r.columns.map((c) => `<td${numeric(c) ? ' class="num"' : ''}>${cellView(row[c], c, fields[c])}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`;
   }
 
   async function routes() {
@@ -305,7 +318,7 @@
         <div><label>Outcome<select name="outcome"><option value="">Any</option>${['ok', 'allowed', 'denied', 'failed'].map((o) => `<option${o === q.outcome ? ' selected' : ''}>${o}</option>`).join('')}</select></label></div>
         <div class="actions"><button type="submit">Filter</button></div></div></form>
       <div class="table-wrap"><table><thead><tr><th>When</th><th>Who</th><th>Action</th><th>Outcome</th><th>Detail</th></tr></thead><tbody>
-      ${list.map((a) => `<tr><td>${when(a.at)}</td><td>${esc(a.actor_name || 'System')}</td><td>${esc(a.action)}${a.document_id ? `<br><a class="small" href="#/doc/${esc(a.document_id)}">document</a>` : ''}</td><td>${pill(a.outcome)}</td><td class="small">${esc(JSON.stringify(a.detail)).slice(0, 220)}</td></tr>`).join('')}
+      ${list.map((a) => `<tr><td>${when(a.at)}</td><td>${esc(a.actor_name || 'System')}</td><td>${esc(a.action)}${a.document_id ? `<br><a class="small" href="#/doc/${esc(a.document_id)}">document</a>` : ''}</td><td>${pill(a.outcome)}</td><td class="small" title="${esc(JSON.stringify(a.detail))}">${esc(short(JSON.stringify(a.detail), 220))}</td></tr>`).join('')}
       </tbody></table></div>`;
   }
 

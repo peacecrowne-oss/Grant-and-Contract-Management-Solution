@@ -56,7 +56,8 @@ test('outdated PeopleSoft data produces a warning, and the affected figures are 
   assert.equal(r.status, 200);
   const w = r.body.warnings.find((x) => x.code === 'stale_data');
   assert.ok(w, JSON.stringify(r.body.warnings));
-  assert.match(w.message, /last synced from PeopleSoft 180 minutes ago/);
+  assert.match(w.message, /last synced from PeopleSoft 3 hours ago, longer than the 60 minutes allowed\. 1 payment sent to PeopleSoft may have been paid since/);
+  assert.ok(Math.abs(Date.parse(r.body.sources.peoplesoft.last_synced_at) - (Date.now() - 3 * 3600000)) < 5000, 'the exact time is in the data');
   assert.equal(r.body.sources.peoplesoft.stale, true);
   assert.equal(kpi(r.body, 'payments_awaiting_settlement').stale, true);
   assert.equal(chart(r.body, 'payments_by_status').stale, true);
